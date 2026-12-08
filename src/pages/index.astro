@@ -4,15 +4,9 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import WhoWeAre from '../components/WhoWeAre.astro';
 import Industries from '../components/Industries.astro';
-import Capabilities from '../components/Capabilities.astro';
 import WhyTrust from '../components/WhyTrust.astro';
-import FeaturedSolutions from '../components/FeaturedSolutions.astro';
-import EngineeringStories from '../components/EngineeringStories.astro';
-import Blogs from '../components/Blogs.astro';
-import Media from '../components/Media.astro';
 import FinalCTA from '../components/FinalCTA.astro';
 import Footer from '../components/Footer.astro';
-import EngineerDrawer from '../components/EngineerDrawer.astro';
 ---
 <BaseLayout>
   <Navbar />
@@ -20,25 +14,16 @@ import EngineerDrawer from '../components/EngineerDrawer.astro';
     <Hero />
     <WhoWeAre />
     <Industries />
-    <Capabilities />
     <WhyTrust />
-    <FeaturedSolutions />
-    <EngineeringStories />
-    <Blogs />
-    <Media />
     <FinalCTA />
   </main>
   <Footer />
-  <EngineerDrawer />
 
   <script>
     const updateHomepageHeadings = () => {
       const updates = [
         { section: '#industries', label: 'Industries We Serve', heading: 'Engineering that Powers Progress' },
-        { section: '#capabilities', label: 'Engineering Capabilities', heading: 'Deep Engineering Across the Power Electronics Stack' },
         { section: '#trust', label: 'Why Customers Trust Zepco', heading: 'Built on Engineering. Proven Through Execution.' },
-        { section: '#solutions', label: 'Featured Solutions', heading: 'Solutions that Power Innovation' },
-        { section: '#stories', label: 'Engineering Stories', heading: 'Proof, Not Promises' },
       ];
       updates.forEach(({ section, label, heading }) => {
         const root = document.querySelector(section);
@@ -62,22 +47,9 @@ import EngineerDrawer from '../components/EngineerDrawer.astro';
 
   <style is:global>
     #industries > div.relative > div.flex.flex-col > p,
-    #capabilities > div > div.flex.flex-col > p,
-    #trust > div > div.grid > div:last-child > p:first-child,
-    #solutions > div > div.flex.flex-col > p,
-    #stories > div > div.flex.flex-col > a {
+    #trust > div > div.grid > div:last-child > p:first-child {
       display: none !important;
     }
 
-    /* Homepage: use title-style capitalization instead of all-caps,
-       while keeping the hero banner and the Industries tagline unchanged. */
-    #main-content .uppercase {
-      text-transform: capitalize;
-    }
-
-    #main-content .hero .uppercase,
-    #main-content #industries p.uppercase {
-      text-transform: uppercase;
-    }
   </style>
 </BaseLayout>

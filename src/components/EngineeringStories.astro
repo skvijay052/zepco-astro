@@ -8,13 +8,13 @@ import { site } from '../data/site';
       <div class="max-w-7xl mx-auto px-6">
         <div class="flex items-center gap-3 mb-4">
           <div class="h-px w-8" style={{ background: "var(--color-gold-500)" }} />
-          <span class="text-[10px] tracking-[0.3em] uppercase" style={{ color: "var(--color-gold-500)" }}>Engineering Stories</span>
+          <span class="text-[10px] tracking-[0.3em] capitalize" style={{ color: "var(--color-gold-500)" }}>Engineering Stories</span>
         </div>
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
-          <h2 class="font-display font-bold uppercase text-5xl leading-tight" style={{ letterSpacing: "0.02em" }}>
+          <h2 class="font-display font-bold capitalize text-5xl leading-tight" style={{ letterSpacing: "0.02em" }}>
             Proof,<br />Not Promises
           </h2>
-          <Link href={site.links.allStories} class="text-xs tracking-widest uppercase font-medium transition-colors duration-200 flex items-center gap-2" style={{ color: "var(--color-gold-500)" }}>
+          <Link href={site.links.allStories} class="text-xs tracking-widest capitalize font-medium transition-colors duration-200 flex items-center gap-2" style={{ color: "var(--color-gold-500)" }}>
             All Stories
             <Icon class="w-4 h-4" />
           </Link>
@@ -30,14 +30,14 @@ import { site } from '../data/site';
                   style={{ transform: "scale(1)", filter: "brightness(0.45) saturate(0.25)" }}
                 />
                 <div class="absolute top-4 left-4">
-                  <span class="text-[10px] tracking-widest uppercase font-semibold px-3 py-1.5"
+                  <span class="text-[10px] tracking-widest capitalize font-semibold px-3 py-1.5"
                     style={{ background: "var(--color-gold-500)", color: "white" }}>
                     {s.tag}
                   </span>
                 </div>
               </div>
               <div class="pt-2">
-                <div class="text-[10px] tracking-widest uppercase mb-3 font-light" style={{ color: "#018ac1" }}>{s.date}</div>
+                <div class="text-[10px] tracking-widest capitalize mb-3 font-light" style={{ color: "#018ac1" }}>{s.date}</div>
                 <h3 class="font-display font-bold text-xl leading-tight transition-colors duration-200" style={{ letterSpacing: "0.03em", color: "#ffffff" }}>
                   {s.title}
                 </h3>

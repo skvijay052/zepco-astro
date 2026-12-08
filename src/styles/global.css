@@ -14,18 +14,18 @@ body { height: 100%; }
   --color-gold-500: #018AC1;
   --color-gold-600: #018AC1;
   --color-slate-blue: #8B9BB4;
-  --font-display: 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-sans: 'Barlow', sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+  --font-sans: Arial, Helvetica, sans-serif;
 }
 
 * { box-sizing: border-box; letter-spacing: normal; }
-body { font-family: 'Inter', sans-serif; background-color: #03091A; color: #ffffff; -webkit-font-smoothing: antialiased; }
+body { font-family: Arial, Helvetica, sans-serif; background-color: #03091A; color: #ffffff; -webkit-font-smoothing: antialiased; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #060F26; }
 ::-webkit-scrollbar-thumb { background: #1A305F; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #018AC1; }
-.font-display { font-family: 'Inter', sans-serif; }
+.font-display { font-family: Arial, Helvetica, sans-serif; }
 .text-gold { color: #018AC1; }
 .bg-gold { background-color: #018AC1; }
 .border-gold { border-color: #018AC1; }
@@ -112,7 +112,6 @@ html[data-theme='light'] .hero-content .text-slate-blue { color: #8B9BB4 !import
 html[data-theme='light'] .section-about,
 html[data-theme='light'] .section-capabilities,
 html[data-theme='light'] .section-solutions { background: #FFFFFF !important; color: #111111 !important; }
-html[data-theme='light'] .section-industries,
 html[data-theme='light'] .section-trust,
 html[data-theme='light'] .section-stories { background: #F0F7FC !important; color: #111111 !important; }
 html[data-theme='light'] .section-contact { background: #FFFFFF !important; color: #111111 !important; }
@@ -233,3 +232,6 @@ html[data-theme='light'] .industry-backdrop { opacity: 0; visibility: hidden; }
 html[data-theme='light'] .industry-backdrop.active { opacity: .34; visibility: visible; }
 html[data-theme='light'] .industry-photo { filter: brightness(1.22) saturate(1.08) !important; }
 html[data-theme='light'] .industry-vignette { background: linear-gradient(90deg, rgba(247,247,247,.72) 0%, rgba(247,247,247,.42) 48%, rgba(247,247,247,.62) 100%) !important; }
+/* V3: Arial typography and white Industries surface. */
+html[data-theme='light'] .section-industries { background: #fff !important; }
+button, input, select, textarea { font-family: Arial, Helvetica, sans-serif; }
