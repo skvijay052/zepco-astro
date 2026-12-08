@@ -14,13 +14,8 @@ import FinalCTA from '../components/FinalCTA.astro';
 
   <main id="main-content" tabindex="-1" class="contact-page">
     <section class="story-hero contact-hero" data-reveal>
-      <img class="contact-map-art" src="/images/contact-map-banner.svg" alt="" aria-hidden="true" fetchpriority="high" />
-      <div class="hero-overlay"></div>
-      <svg class="contact-map-pin" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <ellipse cx="120" cy="283" rx="70" ry="11" fill="#000" opacity=".16" />
-        <path d="M120 12C62 12 16 58 16 115c0 74 104 166 104 166s104-92 104-166C224 58 178 12 120 12Z" fill="#ce202b" stroke="#97121d" stroke-width="5" />
-        <circle cx="120" cy="112" r="32" fill="#fff" />
-      </svg>
+      <iframe class="contact-map-background" title="Zepco Technologies location map banner" src="https://www.google.com/maps?q=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062&output=embed" loading="eager" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
+      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
           <h1>Let's build<br /><em>what's next.</em></h1>
@@ -91,13 +86,12 @@ import FinalCTA from '../components/FinalCTA.astro';
   .story-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
   .story-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
   .contact-hero { min-height:90vh; position:relative; display:flex; align-items:center; background:#dedfe1; color:#111; overflow:hidden; }
-  .contact-map-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; pointer-events:none; }
-  .contact-hero .hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.9) 32%,rgba(255,255,255,.45) 58%,transparent 82%); pointer-events:none; }
-  .contact-map-pin { position:absolute; z-index:1; right:9%; top:50%; transform:translateY(-50%); width:clamp(140px,22vw,340px); height:auto; pointer-events:none; }
+  .contact-map-background { display:block; position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:none; }
+  .contact-hero .hero-overlay { position:absolute; inset:0 0 36px; background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.87) 28%,rgba(255,255,255,.22) 48%,transparent 65%); pointer-events:none; }
   :global(html[data-theme='dark']) .contact-hero { background:#03091a; color:#fff; }
-  :global(html[data-theme='dark']) .contact-map-art { filter:invert(.9) hue-rotate(180deg) brightness(.85); }
-  :global(html[data-theme='dark']) .contact-hero .hero-overlay { background:linear-gradient(90deg,#03091a 0%,rgba(3,9,26,.93) 32%,rgba(3,9,26,.65) 58%,rgba(3,9,26,.12) 100%); }
-  .contact-hero .hero-inner{position:absolute;inset-inline:0;bottom:40px;z-index:2;width:100%;padding:0 24px}.contact-hero .hero-copy{max-width:min(850px,62%)}.contact-hero .eyebrow,.section-kicker{display:flex;align-items:center;gap:.75rem;color:#c49a2e;font-size:10px;letter-spacing:.28em;text-transform:capitalize;font-weight:600}.contact-hero .eyebrow span,.section-kicker i{display:block;width:32px;height:1px;background:#c49a2e}.contact-hero .hero-copy h1{margin:1.6rem 0 1.75rem;font-size:clamp(3rem,7.5vw,6.2rem);line-height:.95;text-transform:capitalize;letter-spacing:.02em;font-weight:700}.contact-hero .hero-copy h1 em,h2 em{color:#c49a2e;font-style:normal}.contact-hero .hero-copy p{max-width:650px;color:#303944;font-size:1rem;line-height:1.75;font-weight:300}.contact-hero .hero-scroll{position:absolute;right:32px;bottom:38px;z-index:2;color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.25em;text-transform:capitalize;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}.contact-hero .hero-scroll span{width:1px;height:48px;background:#c49a2e}
+  :global(html[data-theme='dark']) .contact-map-background { filter:brightness(.78); }
+  :global(html[data-theme='dark']) .contact-hero .hero-overlay { background:linear-gradient(90deg,#03091a 0%,rgba(3,9,26,.90) 28%,rgba(3,9,26,.3) 48%,transparent 65%); }
+  .contact-hero .hero-inner{position:absolute;inset-inline:0;bottom:64px;z-index:2;width:100%;padding:0 24px}.contact-hero .hero-copy{max-width:min(850px,62%)}.contact-hero .eyebrow,.section-kicker{display:flex;align-items:center;gap:.75rem;color:#c49a2e;font-size:10px;letter-spacing:.28em;text-transform:capitalize;font-weight:600}.contact-hero .eyebrow span,.section-kicker i{display:block;width:32px;height:1px;background:#c49a2e}.contact-hero .hero-copy h1{margin:1.6rem 0 1.75rem;font-size:clamp(3rem,7.5vw,6.2rem);line-height:.95;text-transform:capitalize;letter-spacing:.02em;font-weight:700}.contact-hero .hero-copy h1 em,h2 em{color:#c49a2e;font-style:normal}.contact-hero .hero-copy p{max-width:650px;color:#303944;font-size:1rem;line-height:1.75;font-weight:300}.contact-hero .hero-scroll{position:absolute;right:32px;bottom:38px;z-index:2;color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.25em;text-transform:capitalize;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}.contact-hero .hero-scroll span{width:1px;height:48px;background:#c49a2e}
   :global(html[data-theme='dark']) .contact-hero .hero-copy p { color:#d6dde8; }
   .contact-main { padding:7rem 0; }
   .contact-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:5rem; align-items:start; }
@@ -144,7 +138,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   html[data-theme='dark'] .map-card { border-color:rgba(196,154,46,.18); }
   html[data-theme='dark'] .map-card iframe { filter:brightness(.72) saturate(.7) contrast(.95); }
   @media(max-width:1599px) and (min-width:901px) { .contact-hero h1 { font-size:clamp(3rem,7.5vw,6.2rem); } }
-  @media(max-width:767px) { .contact-hero .hero-copy { max-width:100%; } .contact-map-pin { top:24%; right:7%; width:clamp(95px,25vw,180px); } .contact-hero .hero-overlay { background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.94) 30%,rgba(255,255,255,.45) 65%,transparent 100%); } :global(html[data-theme='dark']) .contact-hero .hero-overlay { background:linear-gradient(0deg,#03091a 0%,rgba(3,9,26,.95) 30%,rgba(3,9,26,.45) 65%,rgba(3,9,26,.1) 100%); } }
+  @media(max-width:767px) { .contact-hero .hero-copy { max-width:100%; } .contact-hero .hero-overlay { background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.94) 30%,rgba(255,255,255,.45) 65%,transparent 100%); } :global(html[data-theme='dark']) .contact-hero .hero-overlay { background:linear-gradient(0deg,#03091a 0%,rgba(3,9,26,.95) 30%,rgba(3,9,26,.45) 65%,rgba(3,9,26,.1) 100%); } }
   @media(max-width:900px) { .contact-grid { grid-template-columns:1fr; gap:4rem; } .contact-form-card { padding:2rem; } }
   @media(max-width:600px) {  .contact-hero { min-height:90vh; } .contact-hero .hero-inner { padding:0 24px; } .contact-hero h1 { font-size:clamp(2.8rem,12vw,5rem); line-height:.95; } .contact-main { padding:5rem 0; } .contact-form-card { padding:1.5rem; } .map-section { padding-bottom:5rem; } .map-card,.map-card iframe { min-height:380px; height:380px; } .map-label { left:.75rem; right:.75rem; bottom:.75rem; } }
 </style>
