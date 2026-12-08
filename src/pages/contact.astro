@@ -15,7 +15,6 @@ import FinalCTA from '../components/FinalCTA.astro';
   <main id="main-content" tabindex="-1" class="contact-page">
     <section class="story-hero contact-hero" data-reveal>
       <iframe class="contact-map-background" title="Zepco Technologies location map banner" src="https://www.google.com/maps?q=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062&output=embed" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
           <h1>Let's build<br /><em>what's next.</em></h1>
@@ -80,11 +79,9 @@ import FinalCTA from '../components/FinalCTA.astro';
   .story-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
   .contact-hero { min-height:90vh; position:relative; display:flex; align-items:center; background:#dedfe1; color:#111; overflow:hidden; }
   .contact-map-background { display:block; position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:auto; }
-  .contact-hero .hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.87) 28%,rgba(255,255,255,.22) 48%,transparent 65%); pointer-events:none; }
   :global(html[data-theme='dark']) .contact-hero { background:#03091a; color:#fff; }
-  :global(html[data-theme='dark']) .contact-map-background { filter:brightness(.78); }
-  :global(html[data-theme='dark']) .contact-hero .hero-overlay { background:linear-gradient(90deg,#03091a 0%,rgba(3,9,26,.90) 28%,rgba(3,9,26,.3) 48%,transparent 65%); }
-  .contact-hero .hero-inner{position:absolute;inset-inline:0;bottom:0;z-index:2;width:100%;padding:0 24px 32px;pointer-events:none}.contact-hero .hero-copy{max-width:min(850px,62%);pointer-events:none}.contact-hero .eyebrow,.section-kicker{display:flex;align-items:center;gap:.75rem;color:#c49a2e;font-size:10px;letter-spacing:.28em;text-transform:capitalize;font-weight:600}.contact-hero .eyebrow span,.section-kicker i{display:block;width:32px;height:1px;background:#c49a2e}.contact-hero .hero-copy h1{margin:1.6rem 0 1.75rem;font-size:clamp(3rem,7.5vw,6.2rem);line-height:.95;text-transform:capitalize;letter-spacing:.02em;font-weight:700}.contact-hero .hero-copy h1 em,h2 em{color:#c49a2e;font-style:normal}.contact-hero .hero-copy p{max-width:650px;color:#303944;font-size:1rem;line-height:1.75;font-weight:300}.contact-hero .hero-scroll{position:absolute;right:32px;bottom:38px;z-index:2;color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.25em;text-transform:capitalize;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}.contact-hero .hero-scroll span{width:1px;height:48px;background:#c49a2e}
+  .contact-hero .hero-inner{position:absolute;inset-inline:0;bottom:0;z-index:2;width:100%;padding:0 24px 32px;pointer-events:none}.contact-hero .hero-copy{max-width:min(850px,62%);pointer-events:none;width:fit-content;padding:16px 20px;background:rgba(255,255,255,.92);color:#111}.contact-hero .eyebrow,.section-kicker{display:flex;align-items:center;gap:.75rem;color:#c49a2e;font-size:10px;letter-spacing:.28em;text-transform:capitalize;font-weight:600}.contact-hero .eyebrow span,.section-kicker i{display:block;width:32px;height:1px;background:#c49a2e}.contact-hero .hero-copy h1{margin:1.6rem 0 1.75rem;font-size:clamp(3rem,7.5vw,6.2rem);line-height:.95;text-transform:capitalize;letter-spacing:.02em;font-weight:700}.contact-hero .hero-copy h1 em,h2 em{color:#c49a2e;font-style:normal}.contact-hero .hero-copy p{max-width:650px;color:#303944;font-size:1rem;line-height:1.75;font-weight:300}.contact-hero .hero-scroll{position:absolute;right:32px;bottom:38px;z-index:2;color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.25em;text-transform:capitalize;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}.contact-hero .hero-scroll span{width:1px;height:48px;background:#c49a2e}
+  :global(html[data-theme='dark']) .contact-hero .hero-copy { background:rgba(3,9,26,.92);color:#fff; }
   :global(html[data-theme='dark']) .contact-hero .hero-copy p { color:#d6dde8; }
   .contact-main { padding:7rem 0; }
   .contact-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:5rem; align-items:start; }
@@ -121,7 +118,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   html[data-theme='dark'] .detail-list > div { border-color:rgba(196,154,46,.18); }
   html[data-theme='dark'] .detail-list a { color:#fff; }
   @media(max-width:1599px) and (min-width:901px) { .contact-hero h1 { font-size:clamp(3rem,7.5vw,6.2rem); } }
-  @media(max-width:767px) { .contact-hero .hero-copy { max-width:100%; } .contact-hero .hero-overlay { background:linear-gradient(0deg,#fff 0%,rgba(255,255,255,.94) 30%,rgba(255,255,255,.45) 65%,transparent 100%); } :global(html[data-theme='dark']) .contact-hero .hero-overlay { background:linear-gradient(0deg,#03091a 0%,rgba(3,9,26,.95) 30%,rgba(3,9,26,.45) 65%,rgba(3,9,26,.1) 100%); } }
+  @media(max-width:767px) { .contact-hero .hero-copy { max-width:100%; } }
   @media(max-width:900px) { .contact-grid { grid-template-columns:1fr; gap:4rem; } .contact-form-card { padding:2rem; } }
   @media(max-width:600px) {  .contact-hero { min-height:90vh; } .contact-hero .hero-inner { padding:0 16px 32px; } .contact-hero h1 { font-size:clamp(2.8rem,12vw,5rem); line-height:.95; } .contact-main { padding:5rem 0; } .contact-form-card { padding:1.5rem; } }
 </style>
