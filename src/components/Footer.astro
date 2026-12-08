@@ -8,7 +8,12 @@ const companyLinks = [
   { label: 'Leadership', href: '#' },
   { label: 'Careers', href: '#' },
 ];
-const technologyLinks = [CAPABILITIES[0], CAPABILITIES[1], CAPABILITIES[2], CAPABILITIES[5]];
+const technologyLinks = [
+  { ...CAPABILITIES[0], href: '/technology#power' },
+  { ...CAPABILITIES[1], href: '/technology#propulsion' },
+  { ...CAPABILITIES[2], href: '/technology#services' },
+  { ...CAPABILITIES[5], href: '/technology#power' },
+];
 const solutionLinks = [
   { label: 'Drone Propulsion', href: '/technology#propulsion' },
   { label: 'Power Supplies', href: '/technology#power' },
@@ -29,7 +34,7 @@ const connectLinks = [
 ];
 const columns = [
   { title: 'Company', links: companyLinks },
-  { title: 'Technologies', links: technologyLinks.map((item) => ({ label: item.title.replace(' & ATE', ''), href: item.href ?? '/#capabilities' })) },
+  { title: 'Technologies', links: technologyLinks.map((item) => ({ label: item.title.replace(' & ATE', ''), href: item.href })) },
   { title: 'Solutions', links: solutionLinks },
   { title: 'Resources', links: resourceLinks },
   { title: 'Connect', links: connectLinks },

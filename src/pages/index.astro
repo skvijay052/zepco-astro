@@ -4,7 +4,6 @@ import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import WhoWeAre from '../components/WhoWeAre.astro';
 import Industries from '../components/Industries.astro';
-import Capabilities from '../components/Capabilities.astro';
 import WhyTrust from '../components/WhyTrust.astro';
 import FinalCTA from '../components/FinalCTA.astro';
 import Footer from '../components/Footer.astro';
@@ -16,7 +15,6 @@ import EngineerDrawer from '../components/EngineerDrawer.astro';
     <Hero />
     <WhoWeAre />
     <Industries />
-    <Capabilities />
     <WhyTrust />
     <FinalCTA />
   </main>
@@ -34,7 +32,6 @@ import EngineerDrawer from '../components/EngineerDrawer.astro';
     const updateHomepageHeadings = () => {
       const updates = [
         { section: '#industries', label: 'Industries We Serve', heading: 'Engineering that Powers Progress' },
-        { section: '#capabilities', label: 'Engineering Capabilities', heading: 'Deep Engineering Across the Power Electronics Stack' },
         { section: '#trust', label: 'Why Customers Trust Zepco', heading: 'Built on Engineering. Proven Through Execution.' },
       ];
       updates.forEach(({ section, label, heading }) => {
@@ -59,7 +56,6 @@ import EngineerDrawer from '../components/EngineerDrawer.astro';
 
   <style is:global>
     #industries > div.relative > div.flex.flex-col > p,
-    #capabilities > div > div.flex.flex-col > p,
     #trust > div > div.grid > div:last-child > p:first-child {
       display: none !important;
     }
