@@ -1,0 +1,11 @@
+---
+import EngineerDrawer from './EngineerDrawer.astro';
+---
+<button type="button" class="engineer-widget" data-open-engineer aria-controls="engineer-drawer" aria-expanded="false">Talk to an Engineer</button>
+<EngineerDrawer />
+<style>
+  .engineer-widget { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 70; writing-mode: vertical-rl; padding: 20px 12px; min-width: 44px; border: 0; border-radius: 6px 0 0 6px; background: #006e9f; color: #fff; font: 600 14px/1.2 Arial, Helvetica, sans-serif; cursor: pointer; box-shadow: 0 4px 18px #0003; }
+  .engineer-widget:hover { background: #005a82; }
+  :global(html.drawer-open) .engineer-widget { visibility: hidden; }
+  @media (max-width: 640px) { .engineer-widget { padding: 14px 8px; font-size: 12px; } }
+</style>
