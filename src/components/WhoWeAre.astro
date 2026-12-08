@@ -1,37 +1,29 @@
 ---
-import Icon from './Icon.astro';
-import Link from './Link.astro';
-import { site } from '../data/site';
+const metrics = [
+  { value: '300+', label: 'Years of Combined Leadership Experience' },
+  { value: '45+', label: 'Design Engineers' },
+  { value: '360°', label: 'Concept-to-Manufacturing Engineering' },
+  { value: '5', label: 'Core Industries' },
+];
 ---
-<section data-reveal id="about" class="section-about py-28" style={{ background: "var(--color-navy-950)" }}>
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-start">
-          <div class="md:col-span-5">
-            <div class="flex items-center gap-3 mb-6">
-              <div class="h-px w-8" style={{ background: "var(--color-gold-500)" }} />
-              <span class="text-[10px] tracking-[0.3em] uppercase" style={{ color: "var(--color-gold-500)" }}>Who We Are</span>
-            </div>
-            <h2 class="font-display font-bold text-5xl leading-tight" style={{ letterSpacing: "0.02em" }}>
-              Every company begins<br />with an idea.<br /><span style={{ color: "var(--color-gold-500)" }}>Zepco began</span><br />with a conviction.
-            </h2>
-            <Link href={site.links.companyStory} class="inline-flex items-center gap-2 mt-10 text-xs tracking-widest uppercase font-medium transition-colors duration-200" style={{ color: "var(--color-gold-500)" }}>
-              Read The Zepco Story
-              <Icon class="w-4 h-4" />
-            </Link>
-          </div>
-          <div class="md:col-span-7 md:pl-16" style={{ borderLeft: "1px solid rgba(196,154,46,0.15)" }}>
-            <p class="text-base leading-relaxed mb-6 font-light" style={{ color: "var(--color-slate-blue)" }}>
-              In 2022, Zepco started with three people working from a two-bedroom apartment in Bengaluru — not a large factory or an impressive customer list, but a conviction that advanced power electronics and electric propulsion would become foundational technologies of the future, and that they deserved uncompromising engineering.
-            </p>
-            <p class="text-base leading-relaxed font-light" style={{ color: "var(--color-slate-blue)" }}>
-              That conviction still guides every product we develop, every engineering challenge we take on and every partnership we build. Zepco Technologies is an engineering company specialising in advanced power electronics and electric propulsion systems, combining deep engineering expertise, indigenous product development and global industry experience to deliver reliable technology for aerospace, defence, industrial, mobility and energy applications.
-            </p>
-            <div class="mt-12 p-6" style={{ background: "var(--color-navy-900)", borderLeft: "3px solid #C49A2E" }}>
-              <p class="text-sm italic leading-relaxed" style={{ color: "#ffffff" }}>
-                "We believe advanced power electronics and electric propulsion should be engineered without compromise."
-              </p>
-            </div>
-          </div>
-        </div>
+<section id="about" class="section-about zepco-metrics" aria-label="Zepco in numbers">
+  <dl class="metrics-grid">
+    {metrics.map(({ value, label }) => (
+      <div class="metric">
+        <dt>{label}</dt>
+        <dd>{value}</dd>
       </div>
-    </section>
+    ))}
+  </dl>
+</section>
+<style>
+  .zepco-metrics { background: #03091a; color: #60b9fa; padding: clamp(3rem, 6vw, 6rem) 0; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: space-between; column-gap: clamp(1.5rem, 8vw, 8rem); row-gap: clamp(2rem, 4vw, 4rem); max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .metric { display: flex; flex-direction: column; align-items: flex-start; }
+  .metric:nth-child(even) { justify-self: end; width: min(100%, 240px); }
+  .metric dd { order: -1; margin: 0 0 12px; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; font-weight: 500; }
+  .metric dt { max-width: 320px; font-size: clamp(.875rem, 1.45vw, 1.2rem); line-height: 1.4; font-weight: 500; color: #aeb8c8; }
+  :global(html[data-theme='light']) .zepco-metrics { background: #fff !important; color: #006e9f !important; }
+  :global(html[data-theme='light']) .metric dt { color: #006e9f; }
+  @media (max-width: 640px) { .metrics-grid { padding-inline: 20px; column-gap: 18px; } .metric:nth-child(even) { justify-self: start; width: auto; } .metric dd { font-size: clamp(2.5rem, 10vw, 3.5rem); } }
+</style>

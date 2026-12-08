@@ -99,20 +99,20 @@ import FinalCTA from '../components/FinalCTA.astro';
   .contact-hero .hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(3,9,26,.93) 0%,rgba(3,9,26,.76) 45%,rgba(3,9,26,.35) 100%)}
   .contact-hero .hero-bottom-shade{position:absolute;bottom:0;left:0;right:0;height:12rem;background:linear-gradient(to bottom,transparent,#03091a)}
   .contact-hero .hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(196,154,46,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(196,154,46,.03) 1px,transparent 1px);background-size:80px 80px}
-  .contact-hero .hero-inner{position:absolute;inset-inline:0;bottom:40px;z-index:2;width:100%;padding:0 24px}.contact-hero .hero-copy{max-width:850px}.contact-hero .eyebrow,.section-kicker{display:flex;align-items:center;gap:.75rem;color:#c49a2e;font-size:10px;letter-spacing:.28em;text-transform:uppercase;font-weight:600}.contact-hero .eyebrow span,.section-kicker i{display:block;width:32px;height:1px;background:#c49a2e}.contact-hero .hero-copy h1{margin:1.6rem 0 1.75rem;font-size:clamp(3rem,7.5vw,6.2rem);line-height:.95;text-transform:uppercase;letter-spacing:.02em;font-weight:700}.contact-hero .hero-copy h1 em,h2 em{color:#c49a2e;font-style:normal}.contact-hero .hero-copy p{max-width:650px;color:#aeb8c8;font-size:1rem;line-height:1.75;font-weight:300}.contact-hero .hero-scroll{position:absolute;right:32px;bottom:38px;z-index:2;color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.25em;text-transform:uppercase;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}.contact-hero .hero-scroll span{width:1px;height:48px;background:#c49a2e}
+  .contact-hero .hero-inner{position:absolute;inset-inline:0;bottom:40px;z-index:2;width:100%;padding:0 24px}.contact-hero .hero-copy{max-width:850px}.contact-hero .eyebrow,.section-kicker{display:flex;align-items:center;gap:.75rem;color:#c49a2e;font-size:10px;letter-spacing:.28em;text-transform:capitalize;font-weight:600}.contact-hero .eyebrow span,.section-kicker i{display:block;width:32px;height:1px;background:#c49a2e}.contact-hero .hero-copy h1{margin:1.6rem 0 1.75rem;font-size:clamp(3rem,7.5vw,6.2rem);line-height:.95;text-transform:capitalize;letter-spacing:.02em;font-weight:700}.contact-hero .hero-copy h1 em,h2 em{color:#c49a2e;font-style:normal}.contact-hero .hero-copy p{max-width:650px;color:#aeb8c8;font-size:1rem;line-height:1.75;font-weight:300}.contact-hero .hero-scroll{position:absolute;right:32px;bottom:38px;z-index:2;color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.25em;text-transform:capitalize;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}.contact-hero .hero-scroll span{width:1px;height:48px;background:#c49a2e}
   .contact-main { padding:7rem 0; }
   .contact-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:5rem; align-items:start; }
   .contact-form-card { padding:3rem; background:#f7f7f7; border:1px solid #e3e3e3; }
-  .contact-form-card h2,.contact-details h2,.map-heading h2 { margin:1.25rem 0 1rem; font-size:3rem; line-height:1.25; text-transform:uppercase; letter-spacing:.02em; font-weight:700; }
+  .contact-form-card h2,.contact-details h2,.map-heading h2 { margin:1.25rem 0 1rem; font-size:3rem; line-height:1.25; text-transform:capitalize; letter-spacing:.02em; font-weight:700; }
   .intro,.detail-copy { color:#666; line-height:1.75; font-size:.95rem; font-weight:300; }
   .contact-form { display:grid; gap:1.2rem; margin-top:2.2rem; }
   .contact-form label { display:grid; gap:.45rem; }
-  .contact-form label span,.detail-list span { color:#8a8a8a; font-size:10px; font-weight:600; letter-spacing:.17em; text-transform:uppercase; }
+  .contact-form label span,.detail-list span { color:#8a8a8a; font-size:10px; font-weight:600; letter-spacing:.17em; text-transform:capitalize; }
   .contact-form input,.contact-form textarea { width:100%; border:1px solid #d8d8d8; outline:0; background:#fff; color:#111; padding:.9rem 1rem; font:inherit; font-size:.9rem; transition:border-color .2s,box-shadow .2s; }
   .contact-form textarea { resize:vertical; min-height:145px; }
   .contact-form input::placeholder,.contact-form textarea::placeholder { color:#aaa; }
   .contact-form input:focus,.contact-form textarea:focus { border-color:#c49a2e; box-shadow:0 0 0 2px rgba(196,154,46,.1); }
-  .contact-form button { display:flex; align-items:center; justify-content:space-between; margin-top:.3rem; padding:1rem 1.2rem; border:0; background:#c49a2e; color:#fff; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; cursor:pointer; }
+  .contact-form button { display:flex; align-items:center; justify-content:space-between; margin-top:.3rem; padding:1rem 1.2rem; border:0; background:#c49a2e; color:#fff; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:capitalize; cursor:pointer; }
   .contact-form button:hover { background:#d4a93a; }
   .form-status { min-height:1.25rem; margin:0; color:#9b7620; font-size:.8rem; }
   .contact-details { padding:2rem 0 0; }
@@ -122,7 +122,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   .detail-list strong { font-size:.9rem; line-height:1.65; font-weight:400; }
   .detail-list a { color:#111; text-decoration:none; font-size:.95rem; }
   .detail-list a:hover { color:#9b7620; }
-  .directions-link { display:inline-flex; align-items:center; gap:.75rem; margin-top:1.8rem; color:#9b7620; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; }
+  .directions-link { display:inline-flex; align-items:center; gap:.75rem; margin-top:1.8rem; color:#9b7620; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:capitalize; text-decoration:none; }
   .directions-link:hover { color:#c49a2e; }
   .map-section { padding:0 0 7rem; }
   .map-heading { display:flex; align-items:end; justify-content:space-between; gap:3rem; margin-bottom:2.5rem; }
@@ -132,7 +132,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   .map-label { position:absolute; left:1.5rem; bottom:1.5rem; display:flex; align-items:center; gap:.8rem; padding:.9rem 1.1rem; background:rgba(3,9,26,.94); color:#fff; box-shadow:0 12px 35px rgba(0,0,0,.2); }
   .map-pin { color:#c49a2e; font-size:14px; }
   .map-label strong,.map-label small { display:block; }
-  .map-label strong { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; }
+  .map-label strong { font-size:.75rem; text-transform:capitalize; letter-spacing:.08em; }
   .map-label small { margin-top:.25rem; color:#9ba9bc; font-size:.68rem; }
   html[data-theme='dark'] .contact-page { background:#03091a; color:#fff; }
   html[data-theme='dark'] .contact-main { background:#03091a; }

@@ -10,16 +10,13 @@ const companyLinks = [
 ];
 const technologyLinks = [CAPABILITIES[0], CAPABILITIES[1], CAPABILITIES[2], CAPABILITIES[5]];
 const solutionLinks = [
-  { label: 'Drone Propulsion', href: '#solution-drone-propulsion' },
-  { label: 'Power Supplies', href: '#solution-power-conversion' },
-  { label: 'Motor Controllers', href: '#solution-motor-controllers' },
-  { label: 'Automated Test Equipment', href: '#solution-automatic-test-equipment' },
+  { label: 'Drone Propulsion', href: '/technology#propulsion' },
+  { label: 'Power Supplies', href: '/technology#power' },
+  { label: 'Motor Controllers', href: '/technology#propulsion' },
+  { label: 'Automated Test Equipment', href: '/technology#services' },
 ];
 const resourceLinks = [
   { label: 'Downloads', href: '#' },
-  { label: 'Insights', href: '#stories' },
-  { label: 'Blogs', href: '#stories' },
-  { label: 'Media', href: '#stories' },
 ];
 const connectLinks = [
   { label: 'Contact', href: site.links.contact },
@@ -32,7 +29,7 @@ const connectLinks = [
 ];
 const columns = [
   { title: 'Company', links: companyLinks },
-  { title: 'Technologies', links: technologyLinks.map((item) => ({ label: item.title.replace(' & ATE', ''), href: item.href ?? '#capabilities' })) },
+  { title: 'Technologies', links: technologyLinks.map((item) => ({ label: item.title.replace(' & ATE', ''), href: item.href ?? '/#capabilities' })) },
   { title: 'Solutions', links: solutionLinks },
   { title: 'Resources', links: resourceLinks },
   { title: 'Connect', links: connectLinks },
@@ -55,7 +52,7 @@ const columns = [
     </div>
 
     <div class="footer-bottom pt-4 mt-4">
-      <p class="text-[10px] tracking-widest uppercase font-light">© {new Date().getFullYear()} Zepco Technologies Pvt. Ltd.</p>
+      <p class="text-[10px] tracking-widest capitalize font-light">© {new Date().getFullYear()} Zepco Technologies Pvt. Ltd.</p>
     </div>
   </div>
 </footer>

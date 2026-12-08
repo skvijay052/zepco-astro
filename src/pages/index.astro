@@ -6,10 +6,6 @@ import WhoWeAre from '../components/WhoWeAre.astro';
 import Industries from '../components/Industries.astro';
 import Capabilities from '../components/Capabilities.astro';
 import WhyTrust from '../components/WhyTrust.astro';
-import FeaturedSolutions from '../components/FeaturedSolutions.astro';
-import EngineeringStories from '../components/EngineeringStories.astro';
-import Blogs from '../components/Blogs.astro';
-import Media from '../components/Media.astro';
 import FinalCTA from '../components/FinalCTA.astro';
 import Footer from '../components/Footer.astro';
 import EngineerDrawer from '../components/EngineerDrawer.astro';
@@ -22,14 +18,17 @@ import EngineerDrawer from '../components/EngineerDrawer.astro';
     <Industries />
     <Capabilities />
     <WhyTrust />
-    <FeaturedSolutions />
-    <EngineeringStories />
-    <Blogs />
-    <Media />
     <FinalCTA />
   </main>
   <Footer />
+  <button type="button" class="engineer-widget" data-open-engineer aria-controls="engineer-drawer" aria-expanded="false">Talk to an Engineer</button>
   <EngineerDrawer />
+  <style>
+    .engineer-widget { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 70; writing-mode: vertical-rl; padding: 20px 12px; min-width: 44px; border: 0; border-radius: 6px 0 0 6px; background: #006e9f; color: #fff; font: 600 14px/1.2 Arial, Helvetica, sans-serif; cursor: pointer; box-shadow: 0 4px 18px #0003; }
+    .engineer-widget:hover { background: #005a82; }
+    :global(html.drawer-open) .engineer-widget { visibility: hidden; }
+    @media (max-width: 640px) { .engineer-widget { padding: 14px 8px; font-size: 12px; } }
+  </style>
 
   <script>
     const updateHomepageHeadings = () => {
@@ -37,8 +36,6 @@ import EngineerDrawer from '../components/EngineerDrawer.astro';
         { section: '#industries', label: 'Industries We Serve', heading: 'Engineering that Powers Progress' },
         { section: '#capabilities', label: 'Engineering Capabilities', heading: 'Deep Engineering Across the Power Electronics Stack' },
         { section: '#trust', label: 'Why Customers Trust Zepco', heading: 'Built on Engineering. Proven Through Execution.' },
-        { section: '#solutions', label: 'Featured Solutions', heading: 'Solutions that Power Innovation' },
-        { section: '#stories', label: 'Engineering Stories', heading: 'Proof, Not Promises' },
       ];
       updates.forEach(({ section, label, heading }) => {
         const root = document.querySelector(section);
@@ -63,21 +60,9 @@ import EngineerDrawer from '../components/EngineerDrawer.astro';
   <style is:global>
     #industries > div.relative > div.flex.flex-col > p,
     #capabilities > div > div.flex.flex-col > p,
-    #trust > div > div.grid > div:last-child > p:first-child,
-    #solutions > div > div.flex.flex-col > p,
-    #stories > div > div.flex.flex-col > a {
+    #trust > div > div.grid > div:last-child > p:first-child {
       display: none !important;
     }
 
-    /* Homepage: use title-style capitalization instead of all-caps,
-       while keeping the hero banner and the Industries tagline unchanged. */
-    #main-content .uppercase {
-      text-transform: capitalize;
-    }
-
-    #main-content .hero .uppercase,
-    #main-content #industries p.uppercase {
-      text-transform: uppercase;
-    }
   </style>
 </BaseLayout>
