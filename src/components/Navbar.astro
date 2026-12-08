@@ -12,10 +12,19 @@ import { navigation } from '../data/site';
     </nav>
     <div class="header-actions items-center gap-3">
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-        <span class="theme-icon theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5 7 7 0 0 0 20.5 14.8Z"/></svg></span><span class="theme-toggle-label">Dark</span>
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" focusable="false" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5 7 7 0 0 0 20.5 14.8Z"></path></svg>
+          <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </span><span class="theme-toggle-label">Dark</span>
       </button>
       <a href="#contact" data-open-engineer class="header-cta items-center px-5 py-2 text-xs tracking-widest capitalize font-semibold transition-all duration-200">Talk to an Engineer</a>
     </div>
+    <button class="theme-toggle compact-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">
+          <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" focusable="false" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5 7 7 0 0 0 20.5 14.8Z"></path></svg>
+          <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </span><span class="theme-toggle-label">Dark</span>
+    </button>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation" hidden>
       <span class="menu-open-icon"><Icon name="menu" /></span>
       <span class="menu-close-icon" hidden><Icon name="close" /></span>
@@ -24,7 +33,10 @@ import { navigation } from '../data/site';
   <nav id="mobile-navigation" aria-label="Mobile navigation" class="mobile-navigation px-6 pb-6">
     <NavigationItems items={navigation} variant="mobile" />
     <button class="theme-toggle mobile-theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
-      <span class="theme-icon theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5 7 7 0 0 0 20.5 14.8Z"/></svg></span><span class="theme-toggle-label">Dark mode</span>
+      <span class="theme-icon" aria-hidden="true">
+          <svg class="theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none" focusable="false" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5 7 7 0 0 0 20.5 14.8Z"></path></svg>
+          <svg class="theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+        </span><span class="theme-toggle-label">Dark mode</span>
     </button>
     <a class="mobile-cta text-xs tracking-widest capitalize font-semibold" href="#contact" data-open-engineer>Talk to an Engineer</a>
   </nav>
@@ -50,14 +62,6 @@ import { navigation } from '../data/site';
       button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
       const label = button.querySelector('.theme-toggle-label') as HTMLElement | null;
       if (label) label.textContent = dark ? (button.classList.contains('mobile-theme-toggle') ? 'Light mode' : 'Light') : (button.classList.contains('mobile-theme-toggle') ? 'Dark mode' : 'Dark');
-      const icon = button.querySelector('.theme-icon') as HTMLElement | null;
-      if (icon) {
-        icon.classList.toggle('theme-icon-sun', dark);
-        icon.classList.toggle('theme-icon-moon', !dark);
-        icon.innerHTML = dark
-          ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="#FFFFFF" stroke-width="2"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path></svg>'
-          : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5 7 7 0 0 0 20.5 14.8Z"></path></svg>'
-      }
     });
     const metaTheme = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
     if (metaTheme) metaTheme.content = theme === 'dark' ? '#03091A' : '#FFFFFF';
@@ -131,11 +135,13 @@ import { navigation } from '../data/site';
     document.addEventListener('click', (event) => {
       if (event.target instanceof Node && !header.contains(event.target)) setOpen(false);
     });
-    desktop.addEventListener('change', () => setOpen(false));
+    const handleDesktopChange = () => setOpen(false);
+    if (typeof desktop.addEventListener === 'function') desktop.addEventListener('change', handleDesktopChange);
+    else if (typeof desktop.addListener === 'function') desktop.addListener(handleDesktopChange);
   }
 </script>
 <style>
-  .site-header { background: rgba(3,9,26,.95); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(196,154,46,.15); }
+  .site-header { background: rgba(3,9,26,.95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(196,154,46,.15); }
   .desktop-navigation, .header-actions { display: none; }
   .desktop-navigation { position: absolute; left: 50%; transform: translateX(-50%); padding-right: 1.5rem; }
   @media (min-width: 1200px) { .header-actions { gap: 1rem; } }
@@ -144,10 +150,18 @@ import { navigation } from '../data/site';
   .header-cta:hover { background: var(--color-gold-500); color: var(--color-navy-950); }
   .theme-toggle { min-height: 36px; padding: .5rem .7rem; border: 0; color: var(--color-slate-blue); background: transparent; cursor: pointer; font-size: .625rem; font-weight: 600; letter-spacing: .12em; text-transform: capitalize; transition: color .2s, background .2s; }
   .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--color-gold-500); }
-  .theme-icon { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; }
-  .theme-icon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .theme-icon-sun svg { color:#FFFFFF !important; stroke:#FFFFFF !important; fill:none !important; }
-  .theme-icon-moon svg { fill:currentColor; stroke:none; }
+  .theme-toggle { -webkit-appearance: none; appearance: none; }
+  .theme-icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: 0 0 22px; vertical-align: middle; color: #5f5f5f; }
+  .theme-icon svg { display: block; width: 22px; height: 22px; flex: 0 0 22px; overflow: visible; }
+  .theme-icon .theme-icon-moon { fill: currentColor; stroke: none; }
+  .theme-icon .theme-icon-sun { display: none; fill: none; stroke: currentColor; }
+  :global(html[data-theme='dark']) .theme-icon { color: #fff; }
+  :global(html[data-theme='dark']) .theme-icon .theme-icon-moon { display: none; }
+  :global(html[data-theme='dark']) .theme-icon .theme-icon-sun { display: block; }
+  .theme-toggle:hover .theme-icon, .theme-toggle:focus-visible .theme-icon { color: #018ac1; }
+  .compact-theme-toggle { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 44px; margin-left: auto; padding: 0; }
+  .compact-theme-toggle .theme-toggle-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  @media (min-width: 1200px) { .compact-theme-toggle { display: none; } }
   @media (min-width: 1200px) { .header-actions .theme-toggle { width:40px; min-width:40px; height:36px; padding:.4rem; display:inline-flex; align-items:center; justify-content:center; } .header-actions .theme-toggle .theme-toggle-label { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; } }
   .menu-toggle { color: var(--color-gold-500); width: 44px; height: 44px; align-items: center; justify-content: center; cursor: pointer; }
   .menu-toggle:not([hidden]) { display: flex; }
