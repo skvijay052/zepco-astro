@@ -6,6 +6,8 @@ import FinalCTA from '../components/FinalCTA.astro';
 
 const storyBanner = '/images/our-story-banner.webp';
 const imageTwo = '/images/engineering-compromise.png';
+const compromiseImage = '/images/photo-1518770660439-4636190af475-450.jpg';
+const todayImage = '/images/photo-1581091226825-a6a2a5aee158-450.jpg';
 ---
 
 <BaseLayout
@@ -69,14 +71,14 @@ const imageTwo = '/images/engineering-compromise.png';
           </div>
         </div>
         <figure class="feature-image">
-          <img src={imageTwo} alt="Engineer working with an electronics prototype" loading="lazy" decoding="async" />
+          <img src={compromiseImage} alt="Close-up of an electronic circuit board and integrated components" loading="lazy" decoding="async" />
           <figcaption><span>Engineering in practice</span><strong>Knowledge transferred.<br />Problems solved.</strong></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="today-section" data-reveal>
-      <div class="today-image"><img src={imageTwo} alt="Zepco engineering work" loading="lazy" decoding="async" /><div class="today-image-overlay"></div></div>
+      <div class="today-image"><img src={todayImage} alt="Engineer working at a computer in an industrial engineering laboratory" loading="lazy" decoding="async" /><div class="today-image-overlay"></div></div>
       <div class="today-content">
         <div class="section-kicker light">04 <i></i> Zepco Today</div>
         <h2>Zepco Today</h2>
