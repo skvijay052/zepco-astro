@@ -1,0 +1,16 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import '../styles/products.css';
+interface Props { title: string; description: string }
+---
+<BaseLayout title={Astro.props.title + ' | Zepco Technologies'} description={Astro.props.description}>
+  <Navbar />
+  <main id="main-content" tabindex="-1">
+    <div class="catalog"><slot /></div>
+    <FinalCTA />
+  </main>
+  <Footer />
+</BaseLayout>

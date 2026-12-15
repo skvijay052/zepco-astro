@@ -1,0 +1,68 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductVisual from '../../components/ProductVisual.astro';
+import { products } from '../../data/products';
+export function getStaticPaths() {
+  return products.map(product => ({params:{slug:product.slug},props:{product}}));
+}
+const {product:p} = Astro.props;
+---
+<ProductLayout title={p.title+' · '+p.model} description={p.description}>
+  <div class="wrap detail">
+    <a class="back" href="/products/">← All products</a>
+    <div class="overview">
+      <ProductVisual product={p} eager />
+      <div>
+        <p class="eyebrow">{p.category}</p>
+        <h1>{p.title}</h1>
+        <p class="model">{p.model}</p>
+        <p class="summary">{p.description}</p>
+        <h2>Key specifications</h2>
+        <dl>{p.specs.map(([key,value])=><div><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
+      </div>
+    </div>
+    <section class="resources" aria-labelledby="documents">
+      <h2 id="documents">Product documents</h2>
+      <div>{p.documents.map(doc=>(
+        <div class="resource">
+          <div><strong>{doc.label}</strong><p>{doc.name} · {doc.kb} KB</p></div>
+          <button type="button" data-document={doc.name} aria-label={'Download PDF: '+doc.label}>Download PDF <span aria-hidden="true">↓</span></button>
+        </div>
+      ))}</div>
+    </section>
+    <dialog id="download" aria-labelledby="dialog-title">
+      <form method="dialog">
+        <button type="button" aria-label="Close" id="dismiss">×</button>
+        <h2 id="dialog-title">Download PDF</h2>
+        <label>PDF filename<textarea rows="2" id="filename" readonly></textarea></label>
+        <label>Full name<input required autofocus autocomplete="name" pattern=".*\S.*" maxlength="120" /></label>
+        <label>Email address<input required type="email" autocomplete="email" maxlength="254" /></label>
+        <p>Your details stay in this browser and are cleared when you close this form.</p>
+        <button type="submit">Submit & download</button>
+      </form>
+    </dialog>
+  </div>
+</ProductLayout>
+<script>
+  const modal = document.querySelector<HTMLDialogElement>('#download')!;
+  const form = modal.querySelector('form')!;
+  const filename = modal.querySelector('textarea')!;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-document]')) {
+    button.addEventListener('click',()=>{
+      filename.value = button.dataset.document!;
+      modal.showModal();
+    });
+  }
+  modal.querySelector('#dismiss')!.addEventListener('click',()=>modal.close());
+  modal.addEventListener('close',()=>form.reset());
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const link = document.createElement('a');
+    link.href = '/zepco-assets/DATASHEETS_FOR_WEBSITE/'+encodeURIComponent(filename.value);
+    link.download = filename.value;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    modal.close();
+  });
+</script>

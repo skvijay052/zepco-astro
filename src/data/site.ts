@@ -62,5 +62,6 @@ export const navigation: readonly NavigationItem[] = [
       { label: 'Custom Solutions', href: site.links.contact },
     ],
   },
+  { id: 'products', label: 'Products', href: '/products' },
   { id: 'contact', label: 'Contact', href: site.links.contact },
 ];

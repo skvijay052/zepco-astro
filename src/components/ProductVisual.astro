@@ -1,0 +1,10 @@
+---
+import type { products } from '../data/products';
+interface Props { product: typeof products[number]; eager?: boolean }
+const {product, eager} = Astro.props;
+---
+<div class="product-art">
+  {product.image ?
+    <img loading={eager ? 'eager' : 'lazy'} src={product.image} alt={product.model + (product.image.includes('ajn-') ? ' diagram' : '')} /> :
+    <div class="rating"><small>{product.specs[0][0]}</small><strong>{product.specs[0][1]}</strong></div>}
+</div>

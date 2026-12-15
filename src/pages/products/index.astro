@@ -1,0 +1,61 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+import ProductVisual from '../../components/ProductVisual.astro';
+import { products } from '../../data/products';
+const categories = [...new Set(products.map(p => p.category))].sort();
+---
+<ProductLayout title="Products" description="Explore Zepco power supplies, rectifiers, converters, motors and controllers by model and specification.">
+  <div class="catalog-banner">
+    <div class="wrap">
+      <p>Power electronics & electric propulsion</p>
+      <h1>Our <em>products.</em></h1>
+    </div>
+  </div>
+  <div class="wrap inventory">
+    <div class="filters">
+      <label>Search products<input type="search" id="query" placeholder="Product, model or rating" /></label>
+      <label>Category<select id="category">
+        <option value="">All categories</option>
+        {categories.map(c => <option>{c}</option>)}
+      </select></label>
+      <button id="reset" type="button" hidden>Clear filters</button>
+    </div>
+    <p role="status" id="count">{products.length} products</p>
+    <div class="products-grid">
+      {products.map((p,i) => (
+        <a class="product-card" href={'/products/'+p.slug+'/'} data-category={p.category}
+           data-search={[p.title,p.model,p.category,...p.specs.flat()].join(' ')}>
+          <ProductVisual product={p} eager={i<3}/>
+          <div class="card-copy">
+            <p class="eyebrow">{p.category}</p>
+            <h2>{p.title}</h2>
+            <p class="model">{p.model}</p>
+          </div>
+          <span class="view">View product <span aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</ProductLayout>
+<script>
+  const query = document.querySelector<HTMLInputElement>('#query')!;
+  const category = document.querySelector<HTMLSelectElement>('#category')!;
+  const reset = document.querySelector<HTMLButtonElement>('#reset')!;
+  const cards = document.querySelectorAll<HTMLElement>('.product-card');
+  const normalize = (s:string) => s.toLowerCase().replace(/[\s–-]+/g,'');
+  function filter() {
+    let count = 0;
+    const terms = query.value.trim().split(/\s+/).map(normalize);
+    for (const card of cards) {
+      const search = normalize(card.dataset.search!);
+      card.hidden = (!!category.value && card.dataset.category !== category.value) || !terms.every(t => search.includes(t));
+      if (!card.hidden) count++;
+    }
+    reset.hidden = !query.value && !category.value;
+    document.querySelector('#count')!.textContent = count ? count + (count === 1 ? ' product' : ' products') : 'No products found. Try another model or clear the filters.';
+  }
+  query.addEventListener('input',filter);
+  category.addEventListener('change',filter);
+  reset.addEventListener('click',()=>{query.value = category.value = '';filter();query.focus()});
+  window.addEventListener('pageshow',filter);
+</script>
