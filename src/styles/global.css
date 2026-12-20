@@ -232,6 +232,6 @@ html[data-theme='light'] .industry-backdrop { opacity: 0; visibility: hidden; }
 html[data-theme='light'] .industry-backdrop.active { opacity: .34; visibility: visible; }
 html[data-theme='light'] .industry-photo { filter: brightness(1.22) saturate(1.08) !important; }
 html[data-theme='light'] .industry-vignette { background: linear-gradient(90deg, rgba(247,247,247,.72) 0%, rgba(247,247,247,.42) 48%, rgba(247,247,247,.62) 100%) !important; }
-/* V3: Arial typography and white Industries surface. */
+/* Global Inter typography and white Industries surface. */
 html[data-theme='light'] .section-industries { background: #fff !important; }
 button, input, select, textarea { font-family: 'Inter', sans-serif; }
