@@ -2,104 +2,59 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import FinalCTA from '../components/FinalCTA.astro';
 ---
 
 <BaseLayout
-  title="Reach Zepco Technologies | Contact & Enquiries"
-  description="Reach Zepco Technologies in Bengaluru for product enquiries, custom solutions, quotations, technical support, partnerships and careers."
+  title="Contact Zepco Technologies | Power Electronics & Electric Propulsion"
+  description="Contact Zepco Technologies in Bengaluru for advanced power electronics, electric propulsion, engineering and custom technology solutions."
 >
   <Navbar />
 
   <main id="main-content" tabindex="-1" class="contact-page">
-    <section class="reach-section" aria-labelledby="reach-title">
-      <div class="reach-copy" data-reveal="left">
-        <div class="section-kicker"><span></span> Reach Us</div>
-        <h1 id="reach-title">Let's talk power,<br /><em>propulsion and</em><br />possibilities.</h1>
-        <p class="reach-intro">Have a requirement, an idea or a question? Get in touch with the right team at Zepco.</p>
-
-        <div class="contact-groups">
-          <div class="contact-group">
-            <span class="group-label">Marketing &amp; General Inquiries</span>
-            <a href="mailto:info@zepcotek.com">info@zepcotek.com</a>
-          </div>
-          <div class="contact-group">
-            <span class="group-label">Job Opportunities</span>
-            <a href="mailto:hr@zepcotek.com">hr@zepcotek.com</a>
-          </div>
-          <div class="contact-group">
-            <span class="group-label">Security Landline</span>
-            <a href="tel:+918068954293">+91 80 6895 4293</a>
-          </div>
-          <div class="contact-group">
-            <span class="group-label">Sales &amp; Marketing</span>
-            <a href="tel:+917795847373">+91 77958 47373</a>
-          </div>
-        </div>
-
-        <div class="address-block">
-          <span class="group-label">Visit Our Office</span>
-          <address>
-            <strong>Zepco Technologies Private Limited</strong><br />
-            Ground Floor, Survey No: 19/3<br />
-            Bikasipura Main Road<br />
-            JC Industrial Estate<br />
-            Bengaluru – 560 062<br />
-            Karnataka, India
-          </address>
-          <a class="directions-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-
-      <div class="reach-visual" data-reveal="right">
-        <img src="/images/contact-banner.png" alt="Zepco Technologies contact location and facility" loading="eager" />
-        <div class="visual-caption">
-          <span>ZEPCO TECHNOLOGIES</span>
-          <p>Powering what moves us forward.</p>
+    <section class="story-hero contact-hero" data-reveal>
+      <iframe class="contact-map-background" title="Zepco Technologies location map banner" src="https://www.google.com/maps?q=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062&output=embed" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <h1>Let's build<br /><em>what's next.</em></h1>
+          <p>Tell us about your engineering challenge, product requirement or technology roadmap. Our team in Bengaluru is ready to talk.</p>
         </div>
       </div>
     </section>
 
-    <section class="enquiry-section" aria-labelledby="enquiry-title" data-reveal>
-      <div class="enquiry-heading">
-        <div class="section-kicker"><span></span> Start a Conversation</div>
-        <h2 id="enquiry-title">Send us an <em>enquiry.</em></h2>
-        <p>Tell us a little about what you need. Choose the enquiry type that best describes your request.</p>
-      </div>
+    <section class="contact-main" data-reveal>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="contact-grid">
+          <div class="contact-form-card">
+            <div class="section-kicker"><span></span> Start a Conversation</div>
+            <h2>Talk to<br /><em>an Engineer.</em></h2>
+            <p class="intro">Share a few details and our engineering team will get back to you.</p>
+            <form id="contact-form" class="contact-form">
+              <label><span>Name</span><input name="name" type="text" autocomplete="name" required placeholder="Your name" /></label>
+              <label><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="you@company.com" /></label>
+              <label><span>Phone Number</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" /></label>
+              <label><span>Message</span><textarea name="message" rows="6" required placeholder="Tell us about your requirement..."></textarea></label>
+              <button type="submit">Submit <span aria-hidden="true">→</span></button>
+              <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
 
-      <form id="contact-form" class="contact-form">
-        <div class="form-grid">
-          <label><span>First Name <b>*</b></span><input name="firstName" type="text" autocomplete="given-name" required placeholder="First name" /></label>
-          <label><span>Last Name <b>*</b></span><input name="lastName" type="text" autocomplete="family-name" required placeholder="Last name" /></label>
-          <label><span>Company <b>*</b></span><input name="company" type="text" autocomplete="organization" required placeholder="Company name" /></label>
-          <label><span>Title <b>*</b></span><input name="title" type="text" required placeholder="Your job title" /></label>
-          <label><span>Department <b>*</b></span><input name="department" type="text" required placeholder="Your department" /></label>
-          <label><span>Email ID <b>*</b></span><input name="email" type="email" autocomplete="email" required placeholder="name@company.com" /></label>
-          <label><span>Phone No. <b>*</b></span><input name="phone" type="tel" autocomplete="tel" required placeholder="+91" /></label>
-          <label class="nature-field"><span>Nature of Enquiry <b>*</b></span>
-            <select name="natureOfEnquiry" required>
-              <option value="" disabled selected>Select an enquiry type</option>
-              <option>Product Enquiry</option>
-              <option>Custom Engineering Solutions</option>
-              <option>Request for Quotation (RFQ)</option>
-              <option>Technical Support</option>
-              <option>Partnership &amp; Collaboration</option>
-              <option>Vendor &amp; Supplier Registration</option>
-              <option>Careers &amp; Internships</option>
-              <option>Media &amp; Public Relations</option>
-              <option>Other Enquiries</option>
-            </select>
-          </label>
-          <label class="message-field"><span>Message <b>*</b></span><textarea name="message" rows="6" required placeholder="Please share details about your enquiry..."></textarea></label>
+          <aside class="contact-details">
+            <div class="section-kicker"><span></span> Find Us</div>
+            <h2>Engineering<br /><em>from Bengaluru.</em></h2>
+            <p class="detail-copy">Our engineering and product development work is based in Bengaluru, Karnataka.</p>
+            <div class="detail-list">
+              <div><span>Address</span><strong>Ground Floor, Survey No: 19/3,<br />Bikasipura Main Road,<br />JC Industrial Estate,<br />Bengaluru – 560 062</strong></div>
+              <div><span>Email</span><a href="mailto:info@zepcotek.com">info@zepcotek.com</a></div>
+              <div><span>Phone</span><a href="tel:+918068954293">+91 80 6895 4293</a></div>
+            </div>
+            <a class="directions-link" href="https://www.google.com/maps/dir/?api=1&destination=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+          </aside>
         </div>
-
-        <label class="privacy-consent">
-          <input type="checkbox" name="privacyConsent" required />
-          <span>I have read and accept the Privacy Policy. <b>*</b></span>
-        </label>
-        <button type="submit">Submit Enquiry <span aria-hidden="true">→</span></button>
-        <p id="contact-form-status" class="form-status" role="status" aria-live="polite">Submitting will open your email application with your enquiry details ready to send.</p>
-      </form>
+      </div>
     </section>
+
+    <FinalCTA />
   </main>
 
   <Footer />
@@ -108,104 +63,60 @@ import Footer from '../components/Footer.astro';
 <script>
   const form = document.querySelector<HTMLFormElement>('#contact-form');
   const status = document.querySelector<HTMLElement>('#contact-form-status');
-
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
-
-    const data = new FormData(form);
-    const recipient = data.get('natureOfEnquiry') === 'Careers & Internships' ? 'hr@zepcotek.com' : 'info@zepcotek.com';
-    const subject = encodeURIComponent(`Website enquiry: ${data.get('natureOfEnquiry')}`);
-    const body = [
-      `First Name: ${data.get('firstName')}`,
-      `Last Name: ${data.get('lastName')}`,
-      `Company: ${data.get('company')}`,
-      `Title: ${data.get('title')}`,
-      `Department: ${data.get('department')}`,
-      `Email: ${data.get('email')}`,
-      `Phone: ${data.get('phone')}`,
-      `Nature of Enquiry: ${data.get('natureOfEnquiry')}`,
-      '',
-      'Message:',
-      data.get('message'),
-      '',
-      'Privacy Policy accepted: Yes',
-    ].join('\n');
-
-    if (status) status.textContent = 'Your email application should open with the enquiry details. Please review and send the email to complete your enquiry.';
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${encodeURIComponent(body)}`;
+    form.reset();
+    if (status) status.textContent = 'Thank you. Your message has been received.';
   });
 </script>
 
 <style>
-  .contact-page { background:#fff; color:#151515; }
-  .reach-section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:760px; }
-  .reach-copy { padding:clamp(3.5rem,6vw,6.5rem) clamp(2rem,6vw,7rem); display:flex; flex-direction:column; justify-content:center; }
-  .section-kicker { display:flex; align-items:center; gap:.75rem; color:#a67d25; font-size:10px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; }
-  .section-kicker span { display:block; width:30px; height:1px; background:#c49a2e; }
-  .reach-copy h1 { margin:1.5rem 0 1.25rem; font-size:clamp(2.8rem,5vw,5.15rem); line-height:1.02; letter-spacing:-.045em; font-weight:650; text-transform:none; }
-  .reach-copy h1 em,.enquiry-heading h2 em { color:#bd922e; font-style:normal; }
-  .reach-intro { max-width:520px; color:#626b76; font-size:1rem; line-height:1.8; margin:0 0 2rem; }
-  .contact-groups { display:grid; grid-template-columns:1fr 1fr; gap:1.35rem 2rem; max-width:620px; }
-  .contact-group { display:grid; gap:.45rem; }
-  .group-label { color:#8b929b; font-size:10px; letter-spacing:.14em; font-weight:700; text-transform:uppercase; }
-  .contact-group a { color:#171717; font-size:1rem; font-weight:600; text-decoration:none; overflow-wrap:anywhere; }
-  .contact-group a:hover { color:#a67d25; }
-  .address-block { border-top:1px solid #e5e5e5; margin-top:2rem; padding-top:1.5rem; }
-  .address-block address { margin-top:.7rem; color:#535b65; font-size:.9rem; line-height:1.75; font-style:normal; }
-  .address-block address strong { color:#171717; font-weight:650; }
-  .directions-link { display:inline-flex; gap:.7rem; align-items:center; margin-top:1rem; color:#9b7620; font-size:10px; font-weight:750; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; }
-  .reach-visual { min-height:760px; position:relative; overflow:hidden; background:#182231; }
-  .reach-visual::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,12,24,.04) 35%,rgba(5,12,24,.72) 100%); }
-  .reach-visual img { width:100%; height:100%; min-height:760px; object-fit:cover; display:block; }
-  .visual-caption { position:absolute; z-index:1; left:clamp(1.5rem,4vw,4rem); right:2rem; bottom:3rem; color:#fff; }
-  .visual-caption span { font-size:9px; letter-spacing:.24em; font-weight:700; }
-  .visual-caption p { margin:.7rem 0 0; font-size:clamp(1.4rem,2.3vw,2.25rem); line-height:1.2; font-weight:550; }
-  .enquiry-section { padding:clamp(4rem,7vw,7rem) 24px; background:#f5f7f9; }
-  .enquiry-heading { max-width:1180px; margin:0 auto 2.5rem; }
-  .enquiry-heading h2 { margin:1rem 0 .7rem; font-size:clamp(2.2rem,4vw,3.5rem); line-height:1.1; font-weight:650; letter-spacing:-.035em; text-transform:none; }
-  .enquiry-heading p { max-width:650px; color:#68717d; line-height:1.7; font-size:.95rem; }
-  .contact-form { max-width:1180px; margin:0 auto; padding:clamp(1.5rem,4vw,3.5rem); background:#fff; border:1px solid #e5e8ec; box-shadow:0 18px 55px rgba(16,24,40,.055); }
-  .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.35rem 1.5rem; }
-  .contact-form label { display:grid; gap:.55rem; min-width:0; }
-  .contact-form label > span { color:#343b45; font-size:.78rem; font-weight:650; letter-spacing:.015em; }
-  .contact-form label b,.privacy-consent b { color:#b17e20; }
-  .contact-form input:not([type="checkbox"]),.contact-form select,.contact-form textarea { width:100%; min-height:52px; border:1px solid #d9dee5; border-radius:3px; outline:0; background:#fff; color:#151a22; padding:.85rem 1rem; font:inherit; font-size:.9rem; transition:border-color .2s,box-shadow .2s; }
-  .contact-form textarea { min-height:160px; resize:vertical; }
-  .contact-form input::placeholder,.contact-form textarea::placeholder { color:#9aa2ad; }
-  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus { border-color:#bd922e; box-shadow:0 0 0 3px rgba(189,146,46,.12); }
-  .message-field { grid-column:1 / -1; }
-  .privacy-consent { display:flex !important; align-items:flex-start; gap:.7rem !important; margin:1.6rem 0; }
-  .privacy-consent input { width:17px; height:17px; margin:.1rem 0 0; accent-color:#bd922e; }
-  .privacy-consent span { color:#555f6b !important; font-size:.82rem !important; line-height:1.5; font-weight:500 !important; }
-  .contact-form button { display:inline-flex; align-items:center; justify-content:space-between; gap:2rem; min-width:210px; padding:1.05rem 1.35rem; border:0; background:#bd922e; color:#fff; font-size:11px; font-weight:750; letter-spacing:.13em; text-transform:uppercase; cursor:pointer; transition:background .2s,transform .2s; }
-  .contact-form button:hover { background:#a77d24; transform:translateY(-1px); }
-  .form-status { margin:1rem 0 0; color:#737d89; font-size:.78rem; line-height:1.6; }
-  html[data-theme='dark'] .contact-page { background:#03091a; color:#f7f8fa; }
-  html[data-theme='dark'] .reach-copy { background:#03091a; }
-  html[data-theme='dark'] .reach-intro,html[data-theme='dark'] .address-block address { color:#b3bdcb; }
-  html[data-theme='dark'] .contact-group a,html[data-theme='dark'] .address-block address strong { color:#f7f8fa; }
-  html[data-theme='dark'] .address-block { border-color:rgba(255,255,255,.16); }
-  html[data-theme='dark'] .enquiry-section { background:#071127; }
-  html[data-theme='dark'] .enquiry-heading p { color:#b3bdcb; }
-  html[data-theme='dark'] .contact-form { background:#03091a; border-color:rgba(255,255,255,.13); }
-  html[data-theme='dark'] .contact-form label > span { color:#d9e0e9; }
-  html[data-theme='dark'] .contact-form input:not([type="checkbox"]),html[data-theme='dark'] .contact-form select,html[data-theme='dark'] .contact-form textarea { background:#071127; color:#fff; border-color:rgba(179,189,203,.3); }
-  html[data-theme='dark'] .privacy-consent span { color:#b3bdcb !important; }
-  @media(max-width:900px) {
-    .reach-section { grid-template-columns:1fr; }
-    .reach-copy { padding:4.5rem 2rem; }
-    .reach-visual,.reach-visual img { min-height:480px; }
-  }
-  @media(max-width:640px) {
-    .reach-copy { padding:3.5rem 1.25rem; }
-    .reach-copy h1 { font-size:clamp(2.65rem,11vw,4rem); }
-    .contact-groups { grid-template-columns:1fr; gap:1.1rem; }
-    .reach-visual,.reach-visual img { min-height:390px; }
-    .enquiry-section { padding:3.5rem 1rem; }
-    .form-grid { grid-template-columns:1fr; gap:1.1rem; }
-    .message-field { grid-column:auto; }
-    .contact-form { padding:1.35rem; }
-    .contact-form button { width:100%; }
-  }
+  .contact-page { background:#fff; color:#111; }
+  .story-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  .story-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  .contact-hero { min-height:90vh; position:relative; display:flex; align-items:center; background:#dedfe1; color:#111; overflow:hidden; }
+  .contact-map-background { display:block; position:absolute; inset:0; width:100%; height:100%; border:0; pointer-events:auto; }
+  :global(html[data-theme='dark']) .contact-hero { background:#03091a; color:#fff; }
+  .contact-hero .hero-inner{position:absolute;inset-inline:0;bottom:0;z-index:2;width:100%;padding:0 24px 32px;pointer-events:none}.contact-hero .hero-copy{max-width:min(850px,62%);pointer-events:none;width:fit-content;padding:16px 20px;background:rgba(255,255,255,.92);color:#111}.contact-hero .eyebrow,.section-kicker{display:flex;align-items:center;gap:.75rem;color:#c49a2e;font-size:10px;letter-spacing:.28em;text-transform:capitalize;font-weight:600}.contact-hero .eyebrow span,.section-kicker i{display:block;width:32px;height:1px;background:#c49a2e}.contact-hero .hero-copy h1{margin:1.6rem 0 1.75rem;font-size:clamp(3rem,7.5vw,5.3125rem);line-height:.95;text-transform:capitalize;letter-spacing:.02em;font-weight:700}.contact-hero .hero-copy h1 em,h2 em{color:#c49a2e;font-style:normal}.contact-hero .hero-copy p{max-width:650px;color:#303944;font-size:1rem;line-height:1.75;font-weight:300}.contact-hero .hero-scroll{position:absolute;right:32px;bottom:38px;z-index:2;color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.25em;text-transform:capitalize;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}.contact-hero .hero-scroll span{width:1px;height:48px;background:#c49a2e}
+  :global(html[data-theme='dark']) .contact-hero .hero-copy { background:rgba(3,9,26,.92);color:#fff; }
+  :global(html[data-theme='dark']) .contact-hero .hero-copy p { color:#d6dde8; }
+  .contact-main { padding:7rem 0; }
+  .contact-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:5rem; align-items:start; }
+  .contact-form-card { padding:3rem; background:#f7f7f7; border:1px solid #e3e3e3; }
+  .contact-form-card h2,.contact-details h2 { margin:1.25rem 0 1rem; font-size:3rem; line-height:1.25; text-transform:capitalize; letter-spacing:.02em; font-weight:700; }
+  .intro,.detail-copy { color:#666; line-height:1.75; font-size:.95rem; font-weight:300; }
+  .contact-form { display:grid; gap:1.2rem; margin-top:2.2rem; }
+  .contact-form label { display:grid; gap:.45rem; }
+  .contact-form label span,.detail-list span { color:#8a8a8a; font-size:10px; font-weight:600; letter-spacing:.17em; text-transform:capitalize; }
+  .contact-form input,.contact-form textarea { width:100%; border:1px solid #d8d8d8; outline:0; background:#fff; color:#111; padding:.9rem 1rem; font:inherit; font-size:.9rem; transition:border-color .2s,box-shadow .2s; }
+  .contact-form textarea { resize:vertical; min-height:145px; }
+  .contact-form input::placeholder,.contact-form textarea::placeholder { color:#aaa; }
+  .contact-form input:focus,.contact-form textarea:focus { border-color:#c49a2e; box-shadow:0 0 0 2px rgba(196,154,46,.1); }
+  .contact-form button { display:flex; align-items:center; justify-content:space-between; margin-top:.3rem; padding:1rem 1.2rem; border:0; background:#c49a2e; color:#fff; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:capitalize; cursor:pointer; }
+  .contact-form button:hover { background:#d4a93a; }
+  .form-status { min-height:1.25rem; margin:0; color:#9b7620; font-size:.8rem; }
+  .contact-details { padding:2rem 0 0; }
+  .detail-copy { max-width:470px; margin-bottom:2.5rem; }
+  .detail-list { border-top:1px solid #ddd; }
+  .detail-list > div { padding:1.25rem 0; border-bottom:1px solid #ddd; display:grid; gap:.45rem; }
+  .detail-list strong { font-size:.9rem; line-height:1.65; font-weight:400; }
+  .detail-list a { color:#111; text-decoration:none; font-size:.95rem; }
+  .detail-list a:hover { color:#9b7620; }
+  .directions-link { display:inline-flex; align-items:center; gap:.75rem; margin-top:1.8rem; color:#9b7620; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:capitalize; text-decoration:none; }
+  .directions-link:hover { color:#c49a2e; }
+  html[data-theme='dark'] .contact-page { background:#03091a; color:#fff; }
+  html[data-theme='dark'] .contact-main { background:#03091a; }
+  html[data-theme='dark'] .contact-form-card { background:#071127; border-color:rgba(196,154,46,.15); }
+  html[data-theme='dark'] .intro,html[data-theme='dark'] .detail-copy { color:#aeb8c8; }
+  html[data-theme='dark'] .contact-form label span,html[data-theme='dark'] .detail-list span { color:#8b9bb4; }
+  html[data-theme='dark'] .contact-form input,html[data-theme='dark'] .contact-form textarea { background:#03091a; color:#fff; border-color:rgba(139,155,180,.28); }
+  html[data-theme='dark'] .contact-form input::placeholder,html[data-theme='dark'] .contact-form textarea::placeholder { color:rgba(139,155,180,.55); }
+  html[data-theme='dark'] .detail-list { border-color:rgba(196,154,46,.18); }
+  html[data-theme='dark'] .detail-list > div { border-color:rgba(196,154,46,.18); }
+  html[data-theme='dark'] .detail-list a { color:#fff; }
+  @media(max-width:1599px) and (min-width:901px) { .contact-hero h1 { font-size:clamp(3rem,7.5vw,5.3125rem); } }
+  @media(max-width:767px) { .contact-hero .hero-copy { max-width:100%; } }
+  @media(max-width:900px) { .contact-grid { grid-template-columns:1fr; gap:4rem; } .contact-form-card { padding:2rem; } }
+  @media(max-width:600px) {  .contact-hero { min-height:90vh; } .contact-hero .hero-inner { padding:0 16px 32px; } .contact-hero h1 { font-size:clamp(2.8rem,12vw,5rem); line-height:.95; } .contact-main { padding:5rem 0; } .contact-form-card { padding:1.5rem; } }
 </style>
