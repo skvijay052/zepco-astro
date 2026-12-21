@@ -30,10 +30,31 @@ import FinalCTA from '../components/FinalCTA.astro';
             <h2>Talk to<br /><em>an Engineer.</em></h2>
             <p class="intro">Share a few details and our engineering team will get back to you.</p>
             <form id="contact-form" class="contact-form">
-              <label><span>Name</span><input name="name" type="text" autocomplete="name" required placeholder="Your name" /></label>
-              <label><span>Email</span><input name="email" type="email" autocomplete="email" required placeholder="you@company.com" /></label>
-              <label><span>Phone Number</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" /></label>
-              <label><span>Message</span><textarea name="message" rows="6" required placeholder="Tell us about your requirement..."></textarea></label>
+              <div class="form-fields-grid">
+                <label><span>First Name*</span><input name="firstName" type="text" autocomplete="given-name" required placeholder="First name" /></label>
+                <label><span>Last Name*</span><input name="lastName" type="text" autocomplete="family-name" required placeholder="Last name" /></label>
+                <label><span>Company*</span><input name="company" type="text" autocomplete="organization" required placeholder="Company name" /></label>
+                <label><span>Title*</span><input name="title" type="text" autocomplete="organization-title" required placeholder="Your job title" /></label>
+                <label><span>Department*</span><input name="department" type="text" required placeholder="Your department" /></label>
+                <label><span>Email id*</span><input name="email" type="email" autocomplete="email" required placeholder="you@company.com" /></label>
+                <label><span>Phone No*</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+91 98765 43210" /></label>
+                <label><span>Nature of Enquiry*</span>
+                  <select name="enquiryType" required>
+                    <option value="" disabled selected>Select an enquiry type</option>
+                    <option value="Product Enquiry">Product Enquiry</option>
+                    <option value="Custom Engineering Solutions">Custom Engineering Solutions</option>
+                    <option value="Request for Quotation (RFQ)">Request for Quotation (RFQ)</option>
+                    <option value="Technical Support">Technical Support</option>
+                    <option value="Partnership & Collaboration">Partnership & Collaboration</option>
+                    <option value="Vendor & Supplier Registration">Vendor & Supplier Registration</option>
+                    <option value="Careers & Internships">Careers & Internships</option>
+                    <option value="Media & Public Relations">Media & Public Relations</option>
+                    <option value="Other Enquiries">Other Enquiries</option>
+                  </select>
+                </label>
+                <label class="form-message-field"><span>Message*</span><textarea name="message" rows="6" required placeholder="Tell us about your requirement..."></textarea></label>
+              </div>
+              <label class="privacy-consent"><input name="privacyPolicy" type="checkbox" required /><span>I accept the <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>*</span></label>
               <button type="submit">Submit <span aria-hidden="true">→</span></button>
               <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
             </form>
@@ -86,7 +107,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   .contact-form-card { padding:3rem; background:#f7f7f7; border:1px solid #e3e3e3; }
   .contact-form-card h2,.contact-details h2 { margin:1.25rem 0 1rem; font-size:3rem; line-height:1.25; text-transform:capitalize; letter-spacing:.02em; font-weight:700; }
   .intro,.detail-copy { color:#666; line-height:1.75; font-size:.95rem; font-weight:300; }
-  .contact-form { display:grid; gap:1.2rem; margin-top:2.2rem; }
+  .contact-form { display:grid; gap:1.2rem; margin-top:2.2rem; }\n  .form-fields-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }\n  .form-message-field { grid-column:1 / -1; }\n  .contact-form select { width:100%; min-height:48px; border:1px solid #d8d8d8; outline:0; background:#fff; color:#111; padding:.9rem 1rem; font:inherit; font-size:.9rem; }\n  .contact-form select:focus { border-color:#c49a2e; box-shadow:0 0 0 2px rgba(196,154,46,.1); }\n  .privacy-consent { display:flex !important; grid-template-columns:none !important; align-items:flex-start; gap:.7rem !important; color:#666; font-size:.85rem; line-height:1.5; }\n  .privacy-consent input { width:16px; height:16px; margin:.1rem 0 0; accent-color:#c49a2e; flex:0 0 auto; }\n  .privacy-consent a { color:#9b7620; text-decoration:underline; }
   .contact-form label { display:grid; gap:.45rem; }
   .contact-form label span,.detail-list span { color:#8a8a8a; font-size:10px; font-weight:600; letter-spacing:.17em; text-transform:capitalize; }
   .contact-form input,.contact-form textarea { width:100%; border:1px solid #d8d8d8; outline:0; background:#fff; color:#111; padding:.9rem 1rem; font:inherit; font-size:.9rem; transition:border-color .2s,box-shadow .2s; }
@@ -110,13 +131,13 @@ import FinalCTA from '../components/FinalCTA.astro';
   html[data-theme='dark'] .contact-form-card { background:#071127; border-color:rgba(196,154,46,.15); }
   html[data-theme='dark'] .intro,html[data-theme='dark'] .detail-copy { color:#aeb8c8; }
   html[data-theme='dark'] .contact-form label span,html[data-theme='dark'] .detail-list span { color:#8b9bb4; }
-  html[data-theme='dark'] .contact-form input,html[data-theme='dark'] .contact-form textarea { background:#03091a; color:#fff; border-color:rgba(139,155,180,.28); }
+  html[data-theme='dark'] .contact-form input,html[data-theme='dark'] .contact-form textarea,html[data-theme='dark'] .contact-form select { background:#03091a; color:#fff; border-color:rgba(139,155,180,.28); }\n  html[data-theme='dark'] .privacy-consent { color:#aeb8c8; }
   html[data-theme='dark'] .contact-form input::placeholder,html[data-theme='dark'] .contact-form textarea::placeholder { color:rgba(139,155,180,.55); }
   html[data-theme='dark'] .detail-list { border-color:rgba(196,154,46,.18); }
   html[data-theme='dark'] .detail-list > div { border-color:rgba(196,154,46,.18); }
   html[data-theme='dark'] .detail-list a { color:#fff; }
   @media(max-width:1599px) and (min-width:901px) { .contact-hero h1 { font-size:clamp(3rem,7.5vw,5.3125rem); } }
   @media(max-width:767px) { .contact-hero .hero-copy { max-width:100%; } }
-  @media(max-width:900px) { .contact-grid { grid-template-columns:1fr; gap:4rem; } .contact-form-card { padding:2rem; } }
+  @media(max-width:900px) { .contact-grid { grid-template-columns:1fr; gap:4rem; } .contact-form-card { padding:2rem; } }\n  @media(max-width:600px) { .form-fields-grid { grid-template-columns:1fr; } .form-message-field { grid-column:auto; } }
   @media(max-width:600px) {  .contact-hero { min-height:90vh; } .contact-hero .hero-inner { padding:0 16px 32px; } .contact-hero h1 { font-size:clamp(2.8rem,12vw,5rem); line-height:.95; } .contact-main { padding:5rem 0; } .contact-form-card { padding:1.5rem; } }
 </style>
