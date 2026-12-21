@@ -16,21 +16,35 @@ const { items, variant } = Astro.props;
             <span>{item.label}</span><span class="chevron" aria-hidden="true"></span>
           </summary>
           <div class="submenu-panel mega-menu-panel">
-            <div id={`${variant}-${item.id}-submenu`} class="mega-menu-grid">
-              {item.megaGroups.map((group, groupIndex) => (
-                <section class:list={['mega-menu-column', { 'mega-mobility-column': group.label === 'Mobility' }]}>
-                  <h3><span class="mega-column-number">{String(groupIndex + 1).padStart(2, '0')}</span>{group.label}</h3>
-                  <ul>
-                    {group.items.map(({ label, href }, index) => (
-                      <li class:list={{ 'mega-subgroup-label': label === 'Flying Mobility' || label === 'Rolling Mobility' }}>
-                        {label === 'Flying Mobility' || label === 'Rolling Mobility'
-                          ? <span class="mega-subgroup">{label}</span>
-                          : <a href={href}><span class="mega-item-dot" aria-hidden="true"></span><span>{label}</span></a>}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
+            <div id={`${variant}-${item.id}-submenu`} class="mega-menu-layout" data-mega-menu>
+              <div class="mega-category-list" role="tablist" aria-label="Whom we work for categories" aria-orientation="vertical">
+                {item.megaGroups.map((group, groupIndex) => (
+                  <button type="button" class:list={['mega-category-button', { active: groupIndex === 0 }]} id={`${variant}-mega-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`${variant}-mega-panel-${groupIndex}`} data-mega-tab={groupIndex}>
+                    <span class="mega-category-index">{String(groupIndex + 1).padStart(2, '0')}</span>
+                    <span>{group.label}</span>
+                    <span class="mega-category-arrow" aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+              <div class="mega-content-area">
+                {item.megaGroups.map((group, groupIndex) => (
+                  <section class="mega-content-panel" id={`${variant}-mega-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`${variant}-mega-tab-${groupIndex}`} data-mega-panel={groupIndex} hidden={groupIndex !== 0}>
+                    <div class="mega-content-heading">
+                      <span>Explore our capabilities</span>
+                      <h3>{group.label}</h3>
+                    </div>
+                    <ul class:list={['mega-product-list', { 'mega-mobility-list': group.label === 'Mobility' }]}>
+                      {group.items.map(({ label, href }) => (
+                        <li class:list={{ 'mega-subgroup-label': label === 'Flying Mobility' || label === 'Rolling Mobility' }}>
+                          {label === 'Flying Mobility' || label === 'Rolling Mobility'
+                            ? <span class="mega-subgroup">{label}</span>
+                            : <a href={href}><span class="mega-item-dot" aria-hidden="true"></span><span>{label}</span><span class="mega-link-arrow" aria-hidden="true">↗</span></a>}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
             </div>
           </div>
         </details>
@@ -87,30 +101,65 @@ const { items, variant } = Astro.props;
   .submenu-number { width: 1rem; flex-shrink: 0; color: rgba(196,154,46,.4); font-family: Arial, Helvetica, sans-serif; font-size: .625rem; text-align: center; }
   .desktop details[open] > summary { color: var(--color-gold-500); }
   .desktop .mega-navigation-group { position: static; }
-  .desktop .mega-menu-panel { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; width: min(1180px, calc(100vw - 48px)); max-width: none; padding-top: 0; }
-  .desktop .mega-menu-grid { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 0; padding: 1.65rem 1.8rem 1.8rem; background: #fff; border: 1px solid rgba(8,48,67,.1); border-top: 3px solid #0785a2; border-radius: 0 0 14px 14px; box-shadow: 0 22px 55px rgba(2,18,32,.2); color: #163c4d; max-height: min(76vh, 650px); overflow-y: auto; }
-  .desktop .mega-menu-column { min-width: 0; padding: 0 1.45rem; }
-  .desktop .mega-menu-column:first-child { padding-left: .25rem; }
-  .desktop .mega-menu-column + .mega-menu-column { border-left: 1px solid #e5edf0; }
-  .desktop .mega-menu-column h3 { display: flex; align-items: center; gap: .7rem; min-height: 42px; margin: 0 0 1rem; padding: .65rem .9rem; border-radius: 7px; background: #087f9d; color: #fff; font-size: .9rem; font-weight: 650; letter-spacing: .01em; text-transform: none; }
-  .desktop .mega-column-number { display: none; }
-  .desktop .mega-menu-column ul { list-style: none; display: flex; flex-direction: column; gap: .32rem; margin: 0; padding: 0; }
-  .desktop .mega-menu-column li a { display: flex; align-items: center; gap: .65rem; min-height: 36px; padding: .5rem .7rem; border-radius: 6px; color: #294958; font-size: .76rem; font-weight: 450; letter-spacing: 0; line-height: 1.35; text-transform: none; text-decoration: none; transition: background .18s, color .18s, transform .18s; }
-  .desktop .mega-menu-column li a:hover, .desktop .mega-menu-column li a:focus-visible { color: #006f8b; background: #eaf6f9; transform: translateX(2px); }
-  .mega-item-dot { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: #58aabd; }
-  .desktop .mega-subgroup { display: block; margin: .35rem 0 .12rem; padding: .55rem .7rem; border-radius: 6px; background: #dff2f6; color: #14546a; font-size: .78rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
-  .desktop .mega-mobility-column ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: .65rem; align-content: start; }
-  .desktop .mega-mobility-column .mega-subgroup-label { grid-column: 1 / -1; }
-  .mobile .mega-menu-panel { padding: .3rem 0 .9rem; }
-  .mobile .mega-menu-grid { display: grid; grid-template-columns: 1fr; gap: .65rem; }
-  .mobile .mega-menu-column { padding: .65rem .8rem; border-radius: 8px; background: rgba(255,255,255,.045); }
-  .mobile .mega-menu-column h3 { margin: 0 0 .45rem; color: #d5ad54; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .mobile .mega-column-number { display: inline-block; margin-right: .6rem; color: #8a9caf; font-size: .65rem; }
-  .mobile .mega-menu-column ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .12rem .5rem; list-style: none; margin: 0; padding: 0; }
-  .mobile .mega-menu-column li a { display: flex; align-items: flex-start; gap: .4rem; min-height: 34px; padding: .4rem .2rem; color: rgba(220,230,239,.8); font-size: .68rem; line-height: 1.4; letter-spacing: 0; text-transform: none; text-decoration: none; }
-  .mobile .mega-menu-column li a:hover, .mobile .mega-menu-column li a:focus-visible { color: #fff; }
-  .mobile .mega-subgroup-label { grid-column: 1 / -1; padding-top: .3rem; }
-  .mobile .mega-subgroup { display: block; padding: .35rem .45rem; border-left: 2px solid #1592ae; color: #fff; font-size: .7rem; font-weight: 700; }
-  @media (max-width: 1300px) and (min-width: 1200px) { .desktop .mega-menu-grid { padding: 1.2rem; } .desktop .mega-menu-column { padding: 0 .8rem; } .desktop .mega-menu-column li a { font-size: .7rem; } }
-  @media (max-width: 1199px) { .mobile .mega-menu-panel { max-height: 56vh; overflow-y: auto; } }
+  .desktop .mega-menu-panel { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; width: min(1120px, calc(100vw - 48px)); max-width: none; padding-top: 0; }
+  .mega-menu-layout { display: grid; grid-template-columns: 270px minmax(0,1fr); min-height: 390px; max-height: min(76vh,650px); overflow: hidden; background: #fff; border: 1px solid rgba(8,48,67,.1); border-top: 3px solid #0785a2; border-radius: 0 0 14px 14px; box-shadow: 0 22px 55px rgba(2,18,32,.2); color: #163c4d; }
+  .mega-category-list { display: flex; flex-direction: column; gap: .45rem; padding: 1.5rem 1rem; background: #f1f6f8; border-right: 1px solid #e1eaee; }
+  .mega-category-button { display: grid; grid-template-columns: 28px minmax(0,1fr) 18px; align-items: center; gap: .6rem; width: 100%; min-height: 64px; padding: .85rem .8rem; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #355361; text-align: left; font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; transition: background .18s,color .18s,border-color .18s; }
+  .mega-category-button:hover,.mega-category-button:focus-visible { background: #e5f1f4; outline: none; }
+  .mega-category-button.active { background: #087f9d; border-color: #087f9d; color: #fff; box-shadow: 0 7px 18px rgba(8,127,157,.18); }
+  .mega-category-index { color: #72909b; font-size: .66rem; font-weight: 700; }
+  .mega-category-button.active .mega-category-index { color: rgba(255,255,255,.72); }
+  .mega-category-arrow { justify-self: end; font-size: 1rem; opacity: .7; }
+  .mega-content-area { min-width: 0; padding: 2rem 2.2rem; overflow-y: auto; }
+  .mega-content-panel[hidden] { display: none; }
+  .mega-content-heading { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e6edf0; }
+  .mega-content-heading > span { color: #718993; font-size: .64rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+  .mega-content-heading h3 { margin: .45rem 0 0; color: #153f50; font-size: 1.45rem; font-weight: 700; }
+  .mega-product-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem .8rem; list-style: none; margin: 0; padding: 0; }
+  .mega-product-list li a { display: flex; align-items: center; gap: .65rem; min-height: 48px; padding: .65rem .7rem; border-radius: 6px; color: #294958; font-size: .8rem; line-height: 1.4; text-decoration: none; transition: background .18s,color .18s; }
+  .mega-product-list li a:hover,.mega-product-list li a:focus-visible { color: #006f8b; background: #eaf6f9; outline: none; }
+  .mega-item-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: #58aabd; }
+  .mega-link-arrow { margin-left: auto; color: #75a6b5; opacity: 0; transition: opacity .18s; }
+  .mega-product-list li a:hover .mega-link-arrow,.mega-product-list li a:focus-visible .mega-link-arrow { opacity: 1; }
+  .mega-subgroup-label { grid-column: 1 / -1; margin-top: .35rem; }
+  .mega-subgroup { display: block; padding: .55rem .7rem; border-radius: 5px; background: #dff2f6; color: #14546a; font-size: .78rem; font-weight: 700; }
+  .mobile .mega-menu-panel { padding: .35rem 0 .8rem; }
+  .mobile .mega-menu-layout { grid-template-columns: minmax(118px, .78fr) minmax(0,1.22fr); min-height: 0; max-height: 58vh; border: 1px solid rgba(196,154,46,.16); border-radius: 8px; background: #071a2b; color: #fff; }
+  .mobile .mega-category-list { gap: .35rem; padding: .65rem .45rem; background: #0b2235; border-right-color: rgba(255,255,255,.09); }
+  .mobile .mega-category-button { grid-template-columns: 18px minmax(0,1fr); gap: .35rem; min-height: 58px; padding: .55rem .45rem; color: rgba(220,230,239,.8); font-size: .67rem; line-height: 1.35; }
+  .mobile .mega-category-button.active { background: #087f9d; color: #fff; }
+  .mobile .mega-category-arrow { display: none; }
+  .mobile .mega-category-index { font-size: .58rem; }
+  .mobile .mega-content-area { padding: .9rem .65rem; }
+  .mobile .mega-content-heading { margin-bottom: .6rem; padding-bottom: .6rem; border-bottom-color: rgba(255,255,255,.12); }
+  .mobile .mega-content-heading > span { color: #8ea8b6; font-size: .52rem; letter-spacing: .08em; }
+  .mobile .mega-content-heading h3 { margin-top: .25rem; color: #fff; font-size: .85rem; }
+  .mobile .mega-product-list { grid-template-columns: 1fr; gap: .1rem; }
+  .mobile .mega-product-list li a { min-height: 36px; padding: .35rem .15rem; color: rgba(220,230,239,.84); font-size: .63rem; }
+  .mobile .mega-item-dot { width: 4px; height: 4px; flex-basis: 4px; }
+  .mobile .mega-subgroup { padding: .35rem .45rem; background: rgba(8,127,157,.22); color: #a8e0ec; font-size: .65rem; }
+  @media (max-width: 1300px) and (min-width: 1200px) { .desktop .mega-menu-panel { width: calc(100vw - 32px); } .desktop .mega-menu-layout { grid-template-columns: 240px minmax(0,1fr); } }
+  @media (max-width: 480px) { .mobile .mega-menu-layout { grid-template-columns: 104px minmax(0,1fr); } .mobile .mega-category-button { font-size: .61rem; } .mobile .mega-content-area { padding: .75rem .5rem; } }
 </style>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const tab = target.closest('[data-mega-tab]');
+    if (!tab) return;
+    const menu = tab.closest('[data-mega-menu]');
+    if (!menu) return;
+    const selected = tab.getAttribute('data-mega-tab');
+    menu.querySelectorAll('[data-mega-tab]').forEach((button) => {
+      const active = button === tab;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+      button.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    menu.querySelectorAll('[data-mega-panel]').forEach((panel) => {
+      panel.hidden = panel.getAttribute('data-mega-panel') !== selected;
+    });
+  });
+</script>
+
