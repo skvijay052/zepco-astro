@@ -10,7 +10,31 @@ const { items, variant } = Astro.props;
 <ul class:list={['navigation-list', variant]}>
   {items.map((item) => (
     <li class="navigation-item">
-      {item.children?.length ? (
+      {item.megaGroups?.length ? (
+        <details class="navigation-group mega-navigation-group" name={`${variant}-navigation`}>
+          <summary class="nav-link" aria-controls={`${variant}-${item.id}-submenu`}>
+            <span>{item.label}</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="submenu-panel mega-menu-panel">
+            <div id={`${variant}-${item.id}-submenu`} class="mega-menu-grid">
+              {item.megaGroups.map((group, groupIndex) => (
+                <section class:list={['mega-menu-column', { 'mega-mobility-column': group.label === 'Mobility' }]}>
+                  <h3><span class="mega-column-number">{String(groupIndex + 1).padStart(2, '0')}</span>{group.label}</h3>
+                  <ul>
+                    {group.items.map(({ label, href }, index) => (
+                      <li class:list={{ 'mega-subgroup-label': label === 'Flying Mobility' || label === 'Rolling Mobility' }}>
+                        {label === 'Flying Mobility' || label === 'Rolling Mobility'
+                          ? <span class="mega-subgroup">{label}</span>
+                          : <a href={href}><span class="mega-item-dot" aria-hidden="true"></span><span>{label}</span></a>}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        </details>
+      ) : item.children?.length ? (
         <details class="navigation-group" name={`${variant}-navigation`}>
           <summary class="nav-link" aria-controls={`${variant}-${item.id}-submenu`}>
             <span>{item.label}</span>
@@ -62,4 +86,31 @@ const { items, variant } = Astro.props;
   .desktop .submenu a:is(:hover, :focus-visible) { background: rgba(196,154,46,.06); }
   .submenu-number { width: 1rem; flex-shrink: 0; color: rgba(196,154,46,.4); font-family: Arial, Helvetica, sans-serif; font-size: .625rem; text-align: center; }
   .desktop details[open] > summary { color: var(--color-gold-500); }
+  .desktop .mega-navigation-group { position: static; }
+  .desktop .mega-menu-panel { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 60; width: min(1180px, calc(100vw - 48px)); max-width: none; padding-top: 0; }
+  .desktop .mega-menu-grid { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 0; padding: 1.65rem 1.8rem 1.8rem; background: #fff; border: 1px solid rgba(8,48,67,.1); border-top: 3px solid #0785a2; border-radius: 0 0 14px 14px; box-shadow: 0 22px 55px rgba(2,18,32,.2); color: #163c4d; max-height: min(76vh, 650px); overflow-y: auto; }
+  .desktop .mega-menu-column { min-width: 0; padding: 0 1.45rem; }
+  .desktop .mega-menu-column:first-child { padding-left: .25rem; }
+  .desktop .mega-menu-column + .mega-menu-column { border-left: 1px solid #e5edf0; }
+  .desktop .mega-menu-column h3 { display: flex; align-items: center; gap: .7rem; min-height: 42px; margin: 0 0 1rem; padding: .65rem .9rem; border-radius: 7px; background: #087f9d; color: #fff; font-size: .9rem; font-weight: 650; letter-spacing: .01em; text-transform: none; }
+  .desktop .mega-column-number { display: none; }
+  .desktop .mega-menu-column ul { list-style: none; display: flex; flex-direction: column; gap: .32rem; margin: 0; padding: 0; }
+  .desktop .mega-menu-column li a { display: flex; align-items: center; gap: .65rem; min-height: 36px; padding: .5rem .7rem; border-radius: 6px; color: #294958; font-size: .76rem; font-weight: 450; letter-spacing: 0; line-height: 1.35; text-transform: none; text-decoration: none; transition: background .18s, color .18s, transform .18s; }
+  .desktop .mega-menu-column li a:hover, .desktop .mega-menu-column li a:focus-visible { color: #006f8b; background: #eaf6f9; transform: translateX(2px); }
+  .mega-item-dot { width: 5px; height: 5px; flex: 0 0 5px; border-radius: 50%; background: #58aabd; }
+  .desktop .mega-subgroup { display: block; margin: .35rem 0 .12rem; padding: .55rem .7rem; border-radius: 6px; background: #dff2f6; color: #14546a; font-size: .78rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .desktop .mega-mobility-column ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: .65rem; align-content: start; }
+  .desktop .mega-mobility-column .mega-subgroup-label { grid-column: 1 / -1; }
+  .mobile .mega-menu-panel { padding: .3rem 0 .9rem; }
+  .mobile .mega-menu-grid { display: grid; grid-template-columns: 1fr; gap: .65rem; }
+  .mobile .mega-menu-column { padding: .65rem .8rem; border-radius: 8px; background: rgba(255,255,255,.045); }
+  .mobile .mega-menu-column h3 { margin: 0 0 .45rem; color: #d5ad54; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .mobile .mega-column-number { display: inline-block; margin-right: .6rem; color: #8a9caf; font-size: .65rem; }
+  .mobile .mega-menu-column ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .12rem .5rem; list-style: none; margin: 0; padding: 0; }
+  .mobile .mega-menu-column li a { display: flex; align-items: flex-start; gap: .4rem; min-height: 34px; padding: .4rem .2rem; color: rgba(220,230,239,.8); font-size: .68rem; line-height: 1.4; letter-spacing: 0; text-transform: none; text-decoration: none; }
+  .mobile .mega-menu-column li a:hover, .mobile .mega-menu-column li a:focus-visible { color: #fff; }
+  .mobile .mega-subgroup-label { grid-column: 1 / -1; padding-top: .3rem; }
+  .mobile .mega-subgroup { display: block; padding: .35rem .45rem; border-left: 2px solid #1592ae; color: #fff; font-size: .7rem; font-weight: 700; }
+  @media (max-width: 1300px) and (min-width: 1200px) { .desktop .mega-menu-grid { padding: 1.2rem; } .desktop .mega-menu-column { padding: 0 .8rem; } .desktop .mega-menu-column li a { font-size: .7rem; } }
+  @media (max-width: 1199px) { .mobile .mega-menu-panel { max-height: 56vh; overflow-y: auto; } }
 </style>
