@@ -201,4 +201,72 @@ import FinalCTA from '../components/FinalCTA.astro';
     .privacy-consent input { margin-top: .12rem; }
   }
 
+
+  /* Refined form controls and enquiry dropdown */
+  .contact-form-card { border-radius: 8px; box-shadow: 0 18px 48px rgba(17, 24, 39, .06); }
+  .contact-form label > span { color: #555; font-size: 11px; letter-spacing: .08em; }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #d5d8de;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #20242b;
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 13px 14px;
+  }
+  .contact-form input,
+  .contact-form select { min-height: 52px; }
+  .contact-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 44px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+  }
+  .contact-form select option {
+    background: #fff;
+    color: #20242b;
+    padding: 12px;
+  }
+  .contact-form select option:disabled { color: #7b8491; }
+  .contact-form input:focus-visible,
+  .contact-form select:focus-visible,
+  .contact-form textarea:focus-visible {
+    border-color: #b58b25;
+    outline: 3px solid rgba(181, 139, 37, .16);
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: #9299a4; opacity: 1; }
+  .contact-form textarea { min-height: 150px; resize: vertical; }
+  html[data-theme='dark'] .contact-form label > span { color: #c5cede; }
+  html[data-theme='dark'] .contact-form input,
+  html[data-theme='dark'] .contact-form select,
+  html[data-theme='dark'] .contact-form textarea {
+    background-color: #0b1830;
+    color: #f3f6fb;
+    border-color: #34435b;
+  }
+  html[data-theme='dark'] .contact-form select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c5cede' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  html[data-theme='dark'] .contact-form select option {
+    background: #0b1830;
+    color: #f3f6fb;
+  }
+  html[data-theme='dark'] .contact-form input::placeholder,
+  html[data-theme='dark'] .contact-form textarea::placeholder { color: #8e9bb0; }
+  @media (max-width: 600px) {
+    .contact-form-card { border-radius: 6px; }
+    .contact-form input, .contact-form select, .contact-form textarea { font-size: 16px; }
+  }
+
 </style>
