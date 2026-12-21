@@ -45,22 +45,5 @@ export const navigation: readonly NavigationItem[] = [
       { label: 'Engineering Services', href: '/technology#services' },
     ],
   },
-  {
-    id: 'solutions', label: 'Solutions', href: '/technology#power',
-    children: [
-      { label: 'Drone Motors', href: '/technology#propulsion' },
-      { label: 'Electronic Speed Controllers', href: '/technology#propulsion' },
-      { label: 'Motor Controllers', href: '/technology#propulsion' },
-      { label: 'Programmable Power Supplies', href: '/technology#power' },
-      { label: 'AC-DC Power Supplies', href: '/technology#power' },
-      { label: 'DC-DC Converters', href: '/technology#power' },
-      { label: 'Inverters', href: '/technology#power' },
-      { label: 'Rectifiers', href: '/technology#power' },
-      { label: 'Battery Management Systems', href: '/technology#power' },
-      { label: 'Battery Packs', href: '/technology#power' },
-      { label: 'Automatic Test Equipment', href: '/technology#services' },
-      { label: 'Custom Solutions', href: site.links.contact },
-    ],
-  },
   { id: 'contact', label: 'Contact', href: site.links.contact },
 ];
