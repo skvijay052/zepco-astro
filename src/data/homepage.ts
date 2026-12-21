@@ -1,10 +1,10 @@
 // Content and image identifiers preserved from the supplied Figma Make export.
 
 export const INDUSTRIES = [
-  { id: "industry-aerospace", background: "photo-1446776811953-b23d57bd21aa", title: "Aerospace", desc: "Reliable power conversion and propulsion technologies engineered for demanding airborne platforms.", icon: "aerospace" },
-  { id: "industry-defence", background: "photo-1564410267841-915d8e4d71ea", title: "Defence", desc: "Mission-ready power electronics designed to meet stringent performance and environmental requirements.", icon: "defence" },
-  { id: "industry-industrial", background: "photo-1565043589221-1a6fd9ae45c7", title: "Industrial", desc: "Custom power conversion solutions for automation, testing and high-performance industrial systems.", icon: "industrial" },
-  { id: "industry-unmanned", background: "photo-1508614999368-9260051292e5", title: "Unmanned Systems", desc: "High-performance propulsion and power electronics engineered for UAVs, drones and autonomous platforms.", icon: "unmanned" },
+  { id: "industry-aerospace", background: "photo-1446776811953-b23d57bd21aa", title: "Aerospace", desc: "Power conversion systems, electric motors and controllers for airborne and ground support applications.", icon: "aerospace" },
+  { id: "industry-defence", background: "photo-1564410267841-915d8e4d71ea", title: "Defence", desc: "Indigenous, ruggedised power electronics for radar, communication and other mission-critical defence systems.", icon: "defence" },
+  { id: "industry-industrial", background: "photo-1565043589221-1a6fd9ae45c7", title: "Industrial", desc: "Custom power converters, programmable power supplies and amplifiers for industrial automation, testing and manufacturing.", icon: "industrial" },
+  { id: "industry-unmanned", background: "photo-1508614999368-9260051292e5", title: "Unmanned Systems", desc: "High-performance electric motors, electronic speed controllers and power converters for unmanned platforms.", icon: "unmanned" },
   { id: "industry-mobility", background: "photo-1558618666-fcd25c85cd64", title: "Mobility", desc: "Advanced motor control and propulsion technologies accelerating the transition to electrified mobility.", icon: "mobility" },
   { id: "industry-energy", background: "photo-1466611653911-95081537e5b7", title: "Energy", desc: "Efficient power conversion platforms supporting next-generation energy systems.", icon: "energy" },
 ];
