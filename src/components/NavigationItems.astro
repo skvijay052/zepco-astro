@@ -19,7 +19,7 @@ const { items, variant } = Astro.props;
             <div id={`${variant}-${item.id}-submenu`} class="mega-menu-layout" data-mega-menu>
               <div class="mega-category-list" role="tablist" aria-label="Whom we work for categories" aria-orientation="vertical">
                 {item.megaGroups.map((group, groupIndex) => (
-                  <button type="button" class:list={['mega-category-button', { active: groupIndex === 0 }]} id={`${variant}-mega-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`${variant}-mega-panel-${groupIndex}`} data-mega-tab={groupIndex}>
+                  <button type="button" class:list={['mega-category-button', { active: groupIndex === 0 }]} id={`${variant}-mega-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`${variant}-mega-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-mega-tab={groupIndex}>
                     <span class="mega-category-index">{String(groupIndex + 1).padStart(2, '0')}</span>
                     <span>{group.label}</span>
                     <span class="mega-category-arrow" aria-hidden="true">→</span>
