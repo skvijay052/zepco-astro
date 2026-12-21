@@ -25,6 +25,20 @@ import FinalCTA from '../components/FinalCTA.astro';
     <section class="contact-main" data-reveal>
       <div class="max-w-7xl mx-auto px-6">
         <div class="contact-grid">
+          <aside class="contact-details">
+            <div class="section-kicker"><span></span> Reach Us</div>
+            <h2>Engineering<br /><em>from Bengaluru.</em></h2>
+            <p class="detail-copy">Our engineering and product development work is based in Bengaluru, Karnataka.</p>
+            <div class="detail-list">
+              <div><span>Address</span><strong>Zepco Technologies Private Limited<br />Ground Floor, Survey No: 19/3,<br />Bikasipura Main Road,<br />JC Industrial Estate,<br />Bengaluru – 560 062,<br />Karnataka, India</strong></div>
+              <div><span>Marketing &amp; General Inquiries</span><a href="mailto:info@zepcotek.com">info@zepcotek.com</a></div>
+              <div><span>Job Opportunities</span><a href="mailto:hr@zepcotek.com">hr@zepcotek.com</a></div>
+              <div><span>Security Land Line</span><a href="tel:+918068954293">+91 80 6895 4293</a></div>
+              <div><span>Sales &amp; Marketing</span><a href="tel:+917795847373">+91 77958 47373</a></div>
+            </div>
+            <a class="directions-link" href="https://www.google.com/maps/dir/?api=1&destination=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+          </aside>
+
           <div class="contact-form-card">
             <div class="section-kicker"><span></span> Start a Conversation</div>
             <h2>Talk to<br /><em>an Engineer.</em></h2>
@@ -60,19 +74,6 @@ import FinalCTA from '../components/FinalCTA.astro';
             </form>
           </div>
 
-          <aside class="contact-details">
-            <div class="section-kicker"><span></span> Reach Us</div>
-            <h2>Engineering<br /><em>from Bengaluru.</em></h2>
-            <p class="detail-copy">Our engineering and product development work is based in Bengaluru, Karnataka.</p>
-            <div class="detail-list">
-              <div><span>Address</span><strong>Zepco Technologies Private Limited<br />Ground Floor, Survey No: 19/3,<br />Bikasipura Main Road,<br />JC Industrial Estate,<br />Bengaluru – 560 062,<br />Karnataka, India</strong></div>
-              <div><span>Marketing &amp; General Inquiries</span><a href="mailto:info@zepcotek.com">info@zepcotek.com</a></div>
-              <div><span>Job Opportunities</span><a href="mailto:hr@zepcotek.com">hr@zepcotek.com</a></div>
-              <div><span>Security Land Line</span><a href="tel:+918068954293">+91 80 6895 4293</a></div>
-              <div><span>Sales &amp; Marketing</span><a href="tel:+917795847373">+91 77958 47373</a></div>
-            </div>
-            <a class="directions-link" href="https://www.google.com/maps/dir/?api=1&destination=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
-          </aside>
         </div>
       </div>
     </section>
@@ -105,7 +106,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   :global(html[data-theme='dark']) .contact-hero .hero-copy { background:rgba(3,9,26,.92);color:#fff; }
   :global(html[data-theme='dark']) .contact-hero .hero-copy p { color:#d6dde8; }
   .contact-main { padding:7rem 0; }
-  .contact-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:5rem; align-items:start; }
+  .contact-grid { display:grid; grid-template-columns:.88fr 1.12fr; gap:5rem; align-items:start; }
   .contact-form-card { padding:3rem; background:#f7f7f7; border:1px solid #e3e3e3; }
   .contact-form-card h2,.contact-details h2 { margin:1.25rem 0 1rem; font-size:3rem; line-height:1.25; text-transform:capitalize; letter-spacing:.02em; font-weight:700; }
   .intro,.detail-copy { color:#666; line-height:1.75; font-size:.95rem; font-weight:300; }
