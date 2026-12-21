@@ -269,4 +269,22 @@ import FinalCTA from '../components/FinalCTA.astro';
     .contact-form input, .contact-form select, .contact-form textarea { font-size: 16px; }
   }
 
+
+  /* Clear breathing room between consecutive form fields */
+  .form-fields-grid {
+    row-gap: 2rem;
+    column-gap: 1.35rem;
+  }
+  .contact-form label:not(.privacy-consent) {
+    margin-bottom: .15rem;
+  }
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    margin-bottom: .15rem;
+  }
+  @media (max-width: 600px) {
+    .form-fields-grid { row-gap: 1.65rem; }
+  }
+
 </style>
