@@ -25,9 +25,9 @@ export interface NavigationItem extends NavigationLink {
 }
 
 export const navigation: readonly NavigationItem[] = [
-  { id: 'story', label: 'Our Story', href: site.links.companyStory },
+  { id: 'story', label: 'Who We Are', href: site.links.companyStory },
   {
-    id: 'industries', label: 'Industries', href: '/#industries',
+    id: 'industries', label: 'Whom We Work For', href: '/#industries',
     children: [
       { label: 'Aerospace & Defence', href: '/aerospace-defence' },
       { label: 'Unmanned & Autonomous Systems', href: '/#industry-unmanned' },
@@ -37,7 +37,7 @@ export const navigation: readonly NavigationItem[] = [
     ],
   },
   {
-    id: 'technologies', label: 'Technologies', href: '/technology',
+    id: 'technologies', label: 'What We Do', href: '/technology',
     children: [
       { label: 'Advanced Power Electronics', href: '/technology' },
       { label: 'Electric Propulsion', href: '/technology#propulsion' },
