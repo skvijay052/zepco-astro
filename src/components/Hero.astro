@@ -20,14 +20,13 @@ import Icon from './Icon.astro';
         <span class="hero-headline hero-reveal" style="--reveal-delay: 360ms">and Electric</span>
         <span class="hero-headline hero-reveal" style="--reveal-delay: 480ms">Propulsion</span>
       </h1>
-      <p class="hero-reveal text-base leading-relaxed max-w-2xl mb-12 font-light mt-6 text-slate-blue" style="--reveal-delay: 600ms">
+      <p class="hero-reveal hero-description leading-relaxed max-w-2xl mb-12 font-light mt-6 text-slate-blue" style="--reveal-delay: 600ms">
         We engineer advanced power electronics and electric propulsion systems that power the future of aerospace, mobility, industry and energy.
       </p>
       <div class="hero-reveal flex flex-wrap gap-4" style="--reveal-delay: 720ms">
         <a href="/technology" class="hero-primary inline-flex items-center gap-2 px-8 py-3.5 text-xs tracking-widest capitalize font-semibold transition-all duration-200">
           Explore Solutions <Icon class="w-4 h-4" />
         </a>
-        <a href="#contact" data-open-engineer class="hero-secondary inline-flex items-center gap-2 px-8 py-3.5 text-xs tracking-widest capitalize font-semibold transition-all duration-200">Talk to an Engineer</a>
       </div>
     </div>
   </div>
@@ -80,7 +79,8 @@ import Icon from './Icon.astro';
   .hero-content:focus-within .hero-reveal { animation: none; }
   .hero-eyebrow-line { height: 1px; width: 48px; flex-shrink: 0; background: var(--color-gold-500); }
   .hero-intro { display: block; font-size: clamp(1.4rem, 3.2vw, 2.6rem); letter-spacing: .12em; color: var(--color-gold-500); margin-bottom: .15em; }
-  .hero-headline { display: block; font-size: clamp(3rem, 7.5vw, 6.2rem); letter-spacing: .02em; line-height: .95; }
+  .hero-description { font-size: clamp(1.125rem, 1.4vw, 1.25rem); }
+  .hero-headline { display: block; font-size: clamp(3rem, 7.5vw, 5.3125rem); letter-spacing: .02em; line-height: .95; }
   .hero-primary { background: var(--color-gold-500); color: #FFFFFF; }
   .hero-primary:hover { background: var(--color-gold-400); }
   .hero-secondary { border: 1px solid rgba(139,155,180,.4); color: white; }
@@ -92,7 +92,7 @@ import Icon from './Icon.astro';
   @keyframes hero-line-grow { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
   @keyframes hero-pulse { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
   @media (max-width: 1599px) and (min-width: 901px) {
-    .hero-headline { font-size: clamp(2.8rem, 6vw, 5.4rem); }
+    .hero-headline { font-size: clamp(2.8rem, 6vw, 5.3125rem); }
     .hero-intro { font-size: clamp(1.3rem, 2.7vw, 2.25rem); }
   }
   @media (prefers-reduced-motion: no-preference) {

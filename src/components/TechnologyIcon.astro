@@ -1,0 +1,86 @@
+---
+const paths = {
+  "acdc": [
+    "M2 12h2c2-6 4-6 6 0s4 6 6 0",
+    "M16 12h6",
+    "M18 8h4M18 16h4",
+    "M14 5v14"
+  ],
+  "dcdc": [
+    "M3 7h5M3 10h5M16 14h5M16 17h5",
+    "M9 4h6v16H9z",
+    "M11 9l2-2M13 15l-2 2"
+  ],
+  "inverter": [
+    "M2 8h5M2 12h5",
+    "M9 4h6v16H9z",
+    "M16 12c2-5 4-5 6 0M16 12c2 5 4 5 6 0"
+  ],
+  "rectifier": [
+    "M12 2l10 10-10 10L2 12z",
+    "M7 12h4l-2-3v6l2-3h3M15 9v6M15 12h2"
+  ],
+  "programmable": [
+    "M3 4h18v16H3z",
+    "M6 7h12v5H6z",
+    "M7 16h2m5 0h4M16 14v4"
+  ],
+  "amplifier": [
+    "M5 4l14 8-14 8zM2 9h3M2 15h3M19 12h3M7 9h3M8.5 7.5v3M7 15h3"
+  ],
+  "architecture": [
+    "M9 2h6v5H9zM2 17h6v5H2zM16 17h6v5h-6zM12 7v5M5 17v-5h14v5"
+  ],
+  "hardware": [
+    "M6 6h12v12H6zM9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"
+  ],
+  "firmware": [
+    "M3 4h18v16H3zM9 9l-3 3 3 3M15 9l3 3-3 3M13 8l-2 8"
+  ],
+  "control": [
+    "M4 3v18M12 3v18M20 3v18M2 8h4M10 15h4M18 10h4",
+    "M2 6h4v4H2zM10 13h4v4h-4zM18 8h4v4h-4z"
+  ],
+  "thermal": [
+    "M8 3a2 2 0 0 1 2 2v10a4 4 0 1 1-4 0V5a2 2 0 0 1 2-2zM8 9v9",
+    "M14 6c2-3 4 3 7 0M14 11c2-3 4 3 7 0M14 16c2-3 4 3 7 0"
+  ],
+  "simulation": [
+    "M3 3v18h18M6 16l4-5 4 3 6-8M17 6h3v3"
+  ],
+  "prototype": [
+    "M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"
+  ],
+  "testing": [
+    "M8 4h8M9 2h6v4H9zM8 4H4v18h16V4h-4M8 13l3 3 5-6"
+  ],
+  "manufacturing": [
+    "M3 21V10l6 4V8l6 4V3h4l2 18zM6 18h2m4 0h2m4 0h1"
+  ],
+  "drone": [
+    "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9C7 2 5 2 4 5c-1 3 3 5 5 7M15 12c7-5 7-7 4-8-3-1-5 3-7 5M12 15c5 7 7 7 8 4 1-3-3-5-5-7M9 12c-7 5-7 7-4 8 3 1 5-3 7-5"
+  ],
+  "esc": [
+    "M3 5h18v14H3zM6 9h3v6H6zM12 8h6M12 12h6M12 16h6M3 9H1M3 15H1M21 9h2M21 15h2"
+  ],
+  "motor": [
+    "M4 7h14v10H4zM18 12h4M2 9h2M2 15h2M7 10v4M11 10v4M15 10v4"
+  ],
+  "integrated": [
+    "M3 4h7v7H3zM14 13h7v7h-7zM10 7h7v6M14 17H7v-6M14 7h3M7 17h3"
+  ],
+  "optimization": [
+    "M3 19a9 9 0 1 1 18 0M12 12l5-5M12 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5 15h2M17 15h2M12 5v2"
+  ]
+} as const;
+interface Props { name: keyof typeof paths; }
+const { name } = Astro.props;
+---
+<svg class="technology-icon" xmlns="http://www.w3.org/2000/svg" width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {paths[name].map((d) => <path d={d} />)}
+</svg>
+<style>
+.technology-icon { display:block; flex-shrink:0; width:42px; height:42px; color:#018AC1; }
+@media(max-width:600px){.technology-icon{width:34px;height:34px}}
+:global(html[data-theme='dark']) .technology-icon { color:#63bcff; }
+</style>
