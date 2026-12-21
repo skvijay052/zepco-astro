@@ -143,4 +143,62 @@ import FinalCTA from '../components/FinalCTA.astro';
   @media(max-width:767px) { .contact-hero .hero-copy { max-width:100%; } }
   @media(max-width:900px) { .contact-grid { grid-template-columns:1fr; gap:4rem; } .contact-form-card { padding:2rem; } }\n  @media(max-width:600px) { .form-fields-grid { grid-template-columns:1fr; } .form-message-field { grid-column:auto; } }
   @media(max-width:600px) {  .contact-hero { min-height:90vh; } .contact-hero .hero-inner { padding:0 16px 32px; } .contact-hero h1 { font-size:clamp(2.8rem,12vw,5rem); line-height:.95; } .contact-main { padding:5rem 0; } .contact-form-card { padding:1.5rem; } }
+
+  /* Contact form spacing and consent alignment */
+  .contact-form { gap: 1.5rem; margin-top: 2.4rem; }
+  .form-fields-grid { column-gap: 1.25rem; row-gap: 1.65rem; }
+  .contact-form label { gap: .65rem; min-width: 0; }
+  .contact-form label > span { display: block; line-height: 1.4; letter-spacing: .12em; }
+  .contact-form input,
+  .contact-form select { min-height: 50px; border-radius: 3px; }
+  .contact-form textarea { border-radius: 3px; }
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select { transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+  .privacy-consent {
+    display: inline-flex !important;
+    flex-direction: row;
+    align-items: center !important;
+    justify-self: start;
+    width: fit-content;
+    max-width: 100%;
+    gap: .6rem !important;
+    margin-top: .15rem;
+    cursor: pointer;
+    white-space: normal;
+  }
+  .privacy-consent input {
+    display: block;
+    width: 17px;
+    height: 17px;
+    min-height: 17px;
+    margin: 0;
+    flex: 0 0 17px;
+    accent-color: #b58b25;
+    cursor: pointer;
+  }
+  .privacy-consent > span {
+    display: inline !important;
+    font-size: .88rem !important;
+    font-weight: 400 !important;
+    line-height: 1.5;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #555 !important;
+  }
+  .privacy-consent a { font-weight: 600; text-underline-offset: 3px; }
+  .contact-form button {
+    min-height: 52px;
+    border-radius: 3px;
+    padding: 1rem 1.35rem;
+    transition: background-color .2s ease, transform .2s ease;
+  }
+  .contact-form button:hover { transform: translateY(-1px); }
+  html[data-theme='dark'] .privacy-consent > span { color: #c3ccda !important; }
+  @media (max-width: 600px) {
+    .form-fields-grid { row-gap: 1.35rem; }
+    .privacy-consent { align-items: flex-start !important; }
+    .privacy-consent input { margin-top: .12rem; }
+  }
+
 </style>
