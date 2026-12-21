@@ -13,25 +13,48 @@ import Footer from '../components/Footer.astro';
   <main id="main-content" tabindex="-1" class="contact-page">
     <section class="reach-section" aria-labelledby="reach-title">
       <div class="reach-copy" data-reveal="left">
-        <div class="section-kicker"><span></span> Contact</div>
-        <h1 id="reach-title">Reach <em>Us.</em></h1>
-        <p class="reach-intro">Let's talk power, propulsion and possibilities.</p>
-      </div>
-      <div class="reach-details" data-reveal="right">
-        <div class="details-heading">
-          <span class="group-label">Get in touch</span>
-          <h2>Contact Information</h2>
-        </div>
+        <div class="section-kicker"><span></span> Reach Us</div>
+        <h1 id="reach-title">Let's talk power,<br /><em>propulsion and</em><br />possibilities.</h1>
+        <p class="reach-intro">Have a requirement, an idea or a question? Get in touch with the right team at Zepco.</p>
+
         <div class="contact-groups">
-          <div class="contact-group"><span class="group-label">Marketing &amp; General Inquiries</span><a href="mailto:info@zepcotek.com">info@zepcotek.com</a></div>
-          <div class="contact-group"><span class="group-label">Job Opportunities</span><a href="mailto:hr@zepcotek.com">hr@zepcotek.com</a></div>
-          <div class="contact-group"><span class="group-label">Security Landline</span><a href="tel:+918068954293">+91 80 6895 4293</a></div>
-          <div class="contact-group"><span class="group-label">Sales &amp; Marketing</span><a href="tel:+917795847373">+91 77958 47373</a></div>
+          <div class="contact-group">
+            <span class="group-label">Marketing &amp; General Inquiries</span>
+            <a href="mailto:info@zepcotek.com">info@zepcotek.com</a>
+          </div>
+          <div class="contact-group">
+            <span class="group-label">Job Opportunities</span>
+            <a href="mailto:hr@zepcotek.com">hr@zepcotek.com</a>
+          </div>
+          <div class="contact-group">
+            <span class="group-label">Security Landline</span>
+            <a href="tel:+918068954293">+91 80 6895 4293</a>
+          </div>
+          <div class="contact-group">
+            <span class="group-label">Sales &amp; Marketing</span>
+            <a href="tel:+917795847373">+91 77958 47373</a>
+          </div>
         </div>
+
         <div class="address-block">
           <span class="group-label">Visit Our Office</span>
-          <address><strong>Zepco Technologies Private Limited</strong><br />Ground Floor, Survey No: 19/3<br />Bikasipura Main Road<br />JC Industrial Estate<br />Bengaluru – 560 062<br />Karnataka, India</address>
+          <address>
+            <strong>Zepco Technologies Private Limited</strong><br />
+            Ground Floor, Survey No: 19/3<br />
+            Bikasipura Main Road<br />
+            JC Industrial Estate<br />
+            Bengaluru – 560 062<br />
+            Karnataka, India
+          </address>
           <a class="directions-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="reach-visual" data-reveal="right">
+        <img src="/images/contact-banner.png" alt="Zepco Technologies contact location and facility" loading="eager" />
+        <div class="visual-caption">
+          <span>ZEPCO TECHNOLOGIES</span>
+          <p>Powering what moves us forward.</p>
         </div>
       </div>
     </section>
@@ -116,11 +139,8 @@ import Footer from '../components/Footer.astro';
 
 <style>
   .contact-page { background:#fff; color:#151515; }
-  .reach-section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:560px; background:#f7f8fa; }
-  .reach-copy { padding:clamp(3.5rem,6vw,6.5rem) clamp(2rem,6vw,7rem); display:flex; flex-direction:column; justify-content:center; background:#fff; }
-  .reach-details { padding:clamp(3.5rem,6vw,6.5rem) clamp(2rem,5vw,5rem); display:flex; flex-direction:column; justify-content:center; }
-  .details-heading { margin-bottom:2rem; }
-  .details-heading h2 { margin:.7rem 0 0; color:#171717; font-size:clamp(1.6rem,2.4vw,2.2rem); line-height:1.15; font-weight:650; letter-spacing:-.03em; }
+  .reach-section { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:760px; }
+  .reach-copy { padding:clamp(3.5rem,6vw,6.5rem) clamp(2rem,6vw,7rem); display:flex; flex-direction:column; justify-content:center; }
   .section-kicker { display:flex; align-items:center; gap:.75rem; color:#a67d25; font-size:10px; letter-spacing:.24em; text-transform:uppercase; font-weight:700; }
   .section-kicker span { display:block; width:30px; height:1px; background:#c49a2e; }
   .reach-copy h1 { margin:1.5rem 0 1.25rem; font-size:clamp(2.8rem,5vw,5.15rem); line-height:1.02; letter-spacing:-.045em; font-weight:650; text-transform:none; }
@@ -135,6 +155,12 @@ import Footer from '../components/Footer.astro';
   .address-block address { margin-top:.7rem; color:#535b65; font-size:.9rem; line-height:1.75; font-style:normal; }
   .address-block address strong { color:#171717; font-weight:650; }
   .directions-link { display:inline-flex; gap:.7rem; align-items:center; margin-top:1rem; color:#9b7620; font-size:10px; font-weight:750; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; }
+  .reach-visual { min-height:760px; position:relative; overflow:hidden; background:#182231; }
+  .reach-visual::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,12,24,.04) 35%,rgba(5,12,24,.72) 100%); }
+  .reach-visual img { width:100%; height:100%; min-height:760px; object-fit:cover; display:block; }
+  .visual-caption { position:absolute; z-index:1; left:clamp(1.5rem,4vw,4rem); right:2rem; bottom:3rem; color:#fff; }
+  .visual-caption span { font-size:9px; letter-spacing:.24em; font-weight:700; }
+  .visual-caption p { margin:.7rem 0 0; font-size:clamp(1.4rem,2.3vw,2.25rem); line-height:1.2; font-weight:550; }
   .enquiry-section { padding:clamp(4rem,7vw,7rem) 24px; background:#f5f7f9; }
   .enquiry-heading { max-width:1180px; margin:0 auto 2.5rem; }
   .enquiry-heading h2 { margin:1rem 0 .7rem; font-size:clamp(2.2rem,4vw,3.5rem); line-height:1.1; font-weight:650; letter-spacing:-.035em; text-transform:none; }
@@ -156,9 +182,7 @@ import Footer from '../components/Footer.astro';
   .contact-form button:hover { background:#a77d24; transform:translateY(-1px); }
   .form-status { margin:1rem 0 0; color:#737d89; font-size:.78rem; line-height:1.6; }
   html[data-theme='dark'] .contact-page { background:#03091a; color:#f7f8fa; }
-  html[data-theme='dark'] .reach-copy,html[data-theme='dark'] .reach-details { background:#03091a; }
-  html[data-theme='dark'] .details-heading h2 { color:#f7f8fa; }
-  html[data-theme='dark'] .reach-section { background:#03091a; }
+  html[data-theme='dark'] .reach-copy { background:#03091a; }
   html[data-theme='dark'] .reach-intro,html[data-theme='dark'] .address-block address { color:#b3bdcb; }
   html[data-theme='dark'] .contact-group a,html[data-theme='dark'] .address-block address strong { color:#f7f8fa; }
   html[data-theme='dark'] .address-block { border-color:rgba(255,255,255,.16); }
@@ -170,12 +194,14 @@ import Footer from '../components/Footer.astro';
   html[data-theme='dark'] .privacy-consent span { color:#b3bdcb !important; }
   @media(max-width:900px) {
     .reach-section { grid-template-columns:1fr; }
-    .reach-copy,.reach-details { padding:3.5rem 2rem; }
+    .reach-copy { padding:4.5rem 2rem; }
+    .reach-visual,.reach-visual img { min-height:480px; }
   }
   @media(max-width:640px) {
-    .reach-copy,.reach-details { padding:3.5rem 1.25rem; }
+    .reach-copy { padding:3.5rem 1.25rem; }
     .reach-copy h1 { font-size:clamp(2.65rem,11vw,4rem); }
     .contact-groups { grid-template-columns:1fr; gap:1.1rem; }
+    .reach-visual,.reach-visual img { min-height:390px; }
     .enquiry-section { padding:3.5rem 1rem; }
     .form-grid { grid-template-columns:1fr; gap:1.1rem; }
     .message-field { grid-column:auto; }
