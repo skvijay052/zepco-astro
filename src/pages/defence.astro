@@ -46,7 +46,7 @@ const applications = [
     <section class="d-overview" id="overview" data-reveal>
       <div class="d-wrap">
         <div class="d-heading-split"><div><p class="d-eyebrow">01 / ZEPCO AT A GLANCE</p><h2>Engineering depth.<br /><em>Real-world execution.</em></h2></div><p>A multidisciplinary engineering company focused on advanced power electronics and electric propulsion — bringing design, development and manufacturing support together for demanding applications.</p></div>
-        <div class="d-stats">
+        <div class="d-stats" data-reveal>
           <article><strong data-count="370" data-suffix="+">370+</strong><b>Combined leadership experience</b><p>Deep engineering and industry experience.</p></article>
           <article><strong data-count="45" data-suffix="+">45+</strong><b>Design engineers</b><p>Multidisciplinary design and development.</p></article>
           <article><strong data-count="360" data-suffix="°">360°</strong><b>Concept to manufacturing</b><p>Engineering across the development lifecycle.</p></article>
@@ -78,27 +78,27 @@ const applications = [
       </div>
     </section>
 
-    <section class="d-products" id="products">
+    <section class="d-products" id="products" data-reveal>
       <div class="d-wrap">
         <div class="d-heading-split" data-reveal><div><p class="d-eyebrow">04 / TECHNOLOGY PORTFOLIO</p><h2>Products and systems<br />for <em>demanding work.</em></h2></div><p>Explore ZEPCO’s published technology areas. Product-level specifications and configuration details are shared against the relevant application and requirement.</p></div>
         <div class="d-filters" role="group" aria-label="Filter product categories">
           <button class="active" type="button" data-product-filter="All" aria-pressed="true">All <span>08</span></button><button type="button" data-product-filter="Power Conversion" aria-pressed="false">Power Conversion</button><button type="button" data-product-filter="Propulsion" aria-pressed="false">Propulsion</button><button type="button" data-product-filter="Engineering & Test" aria-pressed="false">Engineering &amp; Test</button><p class="d-result-count" aria-live="polite">08 technology areas</p>
         </div>
-        <div class="d-product-grid" aria-live="polite">{products.map((product,index)=><article data-product-card data-category={product.cat}><a href="/contact" aria-label={'Enquire about '+product.name}><div class="d-product-image"><img src={product.img} alt="" loading="lazy" decoding="async" /><span>0{index+1}</span><i>↗</i></div><div class="d-product-copy"><small>{product.cat}</small><h3>{product.name}</h3><p>{product.desc}</p><b>Enquire <i>→</i></b></div></a></article>)}</div>
+        <div class="d-product-grid" aria-live="polite">{products.map((product,index)=><article data-reveal data-product-card data-category={product.cat}><a href="/contact" aria-label={'Enquire about '+product.name}><div class="d-product-image"><img src={product.img} alt="" loading="lazy" decoding="async" /><span>0{index+1}</span><i>↗</i></div><div class="d-product-copy"><small>{product.cat}</small><h3>{product.name}</h3><p>{product.desc}</p><b>Enquire <i>→</i></b></div></a></article>)}</div>
         <p class="d-disclaimer">Product configurations, ratings and specifications depend on the application. Contact ZEPCO for requirement-specific information.</p>
       </div>
     </section>
 
-    <section class="d-engineering">
+    <section class="d-engineering" data-reveal>
       <div class="d-engineering-image"><img src="/images/engineering-compromise.png" alt="ZEPCO engineering and electronics development" loading="lazy" decoding="async" /></div>
       <div class="d-engineering-copy" data-reveal><p class="d-eyebrow">05 / ENGINEERING APPROACH</p><h2>From the first<br />design decision to<br /><em>the finished system.</em></h2><p>Complex applications need more than individual components. ZEPCO’s multidisciplinary team works across system architecture, electronics, embedded firmware, simulation, validation and manufacturing support to solve engineering challenges end to end.</p><div class="d-steps"><div><b>01</b> Understand requirements</div><div><b>02</b> Architect & design</div><div><b>03</b> Validate performance</div><div><b>04</b> Support manufacturing</div></div><a class="d-text-link" href="/technology">Explore our engineering capabilities <b>↗</b></a></div>
     </section>
 
-    <section class="d-assurance">
+    <section class="d-assurance" data-reveal>
       <div class="d-wrap d-assurance-grid"><div><p class="d-eyebrow">07 / QUALITY & ENGINEERING ASSURANCE</p><h2>Built on disciplined<br /><em>engineering.</em></h2></div><div><p>Reliable systems begin with clear requirements, considered design decisions and disciplined verification. ZEPCO’s engineering approach brings together design depth, testing and validation, and manufacturing support across the development lifecycle.</p><div class="d-assurance-points"><span><b>01</b> Design-led development</span><span><b>02</b> Testing & validation</span><span><b>03</b> Manufacturing support</span></div><small>Certification and approval details are not represented here unless verified for the specific product or programme.</small></div></div>
     </section>
 
-    <section class="d-cta"><img src="/images/technology-hero.png" alt="" loading="lazy" decoding="async" /><div class="d-cta-shade"></div><div class="d-wrap d-cta-copy" data-reveal><p class="d-eyebrow">START A CONVERSATION</p><h2>Have a mission-critical<br />engineering challenge?</h2><p>Talk to ZEPCO about power electronics, electric propulsion or a custom engineering requirement.</p><a class="d-button" href="/contact">Talk to Our Engineering Team <b>↗</b></a></div></section>
+    <section class="d-cta" data-reveal><img src="/images/technology-hero.png" alt="" loading="lazy" decoding="async" /><div class="d-cta-shade"></div><div class="d-wrap d-cta-copy" data-reveal><p class="d-eyebrow">START A CONVERSATION</p><h2>Have a mission-critical<br />engineering challenge?</h2><p>Talk to ZEPCO about power electronics, electric propulsion or a custom engineering requirement.</p><a class="d-button" href="/contact">Talk to Our Engineering Team <b>↗</b></a></div></section>
   </main>
   <Footer />
 </BaseLayout>
