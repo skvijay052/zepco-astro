@@ -291,4 +291,18 @@ import FinalCTA from '../components/FinalCTA.astro';
     .form-fields-grid { row-gap: 1.65rem; }
   }
 
+  /* Use the browser's native select indicator to prevent duplicate arrows. */
+  .contact-form select {
+    appearance: auto !important;
+    -webkit-appearance: menulist !important;
+    background-image: none !important;
+    padding-right: 14px !important;
+  }
+  html[data-theme='light'] .contact-form select { color-scheme: light; }
+  html[data-theme='dark'] .contact-form select {
+    color-scheme: dark;
+    background-image: none !important;
+  }
+  .contact-form select::-ms-expand { display: block; }
+
 </style>
