@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { products as catalogueProducts } from '../data/products';
 
 const capabilities = [
   { id:'power', n:'01', title:'Mission-critical power conversion', eyebrow:'POWER ELECTRONICS', desc:'Indigenous, ruggedised power electronics for demanding applications including radar, communications and other mission-critical defence systems. ZEPCO develops conversion technologies around the needs of the wider platform.', tags:['AC-DC power supplies','DC-DC converters','DC-AC inverters','Rectifiers'], image:'/images/photo-1518770660439-4636190af475-450.jpg', alt:'Advanced electronic circuitry and power components' },
@@ -9,16 +10,29 @@ const capabilities = [
   { id:'embedded', n:'03', title:'Intelligent electronics. Dependable testing.', eyebrow:'EMBEDDED ELECTRONICS & ATE', desc:'Embedded electronics and automatic test equipment supporting system control, product development and verification, with a focus on practical integration and repeatable testing.', tags:['Embedded systems','Automatic test equipment','Control electronics','Test platforms'], image:'/images/photo-1531297484001-80022131f5a1-450.jpg', alt:'Electronics engineering and test equipment' },
   { id:'engineering', n:'04', title:'From system architecture to manufacturing.', eyebrow:'ENGINEERING SERVICES', desc:'A multidisciplinary engineering team supports the development lifecycle, from architecture and hardware design to embedded firmware, simulation, validation and manufacturing support.', tags:['System architecture','Hardware design','Embedded firmware','Simulation & validation'], image:'/images/photo-1581091226825-a6a2a5aee158-450.jpg', alt:'Engineer working at an electronics design workstation' },
 ];
-const products = [
-  {cat:'Power Conversion',name:'AC-DC Power Supplies',desc:'Efficient, dependable conversion architectures for demanding systems.',img:'/images/photo-1518770660439-4636190af475-450.jpg'},
-  {cat:'Power Conversion',name:'DC-DC Converters',desc:'High-density regulated conversion for distributed power architectures.',img:'/images/photo-1531297484001-80022131f5a1-450.jpg'},
-  {cat:'Power Conversion',name:'DC-AC Inverters & Rectifiers',desc:'Controlled power conversion for motors, platforms and energy systems.',img:'/images/photo-1565043589221-1a6fd9ae45c7-450.jpg'},
-  {cat:'Power Conversion',name:'Programmable Power Supplies',desc:'Flexible controlled power for development, validation and test.',img:'/images/photo-1518770660439-4636190af475-450.jpg'},
-  {cat:'Propulsion',name:'Drone Motors',desc:'High-performance motors engineered for responsive, efficient UAV propulsion.',img:'/images/photo-1508614999368-9260051292e5-450.jpg'},
-  {cat:'Propulsion',name:'Electronic Speed Controllers',desc:'Fast, precise motor control electronics for demanding electric platforms.',img:'/images/photo-1558618666-fcd25c85cd64-450.jpg'},
-  {cat:'Propulsion',name:'Motor Controllers',desc:'Control architectures balancing efficiency, response and reliability.',img:'/images/photo-1565043589221-1a6fd9ae45c7-450.jpg'},
-  {cat:'Engineering & Test',name:'Power Amplifiers & ATE',desc:'Purpose-built amplification and test solutions for electronic applications.',img:'/images/photo-1581091226825-a6a2a5aee158-450.jpg'},
+const defenceProductSlugs = [
+  'kav-10kw',
+  'ajn-28v-1800a-3p-lq',
+  'ajn-300v-90kw-3plq',
+  'ajn-12v-30w-dc',
+  'prv',
+  'prv-esc',
+  'ksh-l5n',
+  'rvi-daq-pqm-sf47',
 ];
+const products = catalogueProducts
+  .filter(product => defenceProductSlugs.includes(product.slug))
+  .map(product => ({
+    ...product,
+    group: product.category === 'Motors & controllers'
+      ? 'Propulsion'
+      : product.category === 'Test & measurement'
+        ? 'Engineering & Test'
+        : 'Power Conversion',
+  }));
+const powerCount = products.filter(product => product.group === 'Power Conversion').length;
+const propulsionCount = products.filter(product => product.group === 'Propulsion').length;
+const testCount = products.filter(product => product.group === 'Engineering & Test').length;
 const applications = [
   {title:'Aerospace',label:'Airborne & ground support',desc:'Power conversion systems, electric motors and controllers for airborne and ground support applications.',img:'/images/photo-1446776811953-b23d57bd21aa-900.jpg'},
   {title:'Defence',label:'Mission-critical electronics',desc:'Indigenous, ruggedised power electronics for radar, communication and other mission-critical defence systems.',img:'/images/photo-1564410267841-915d8e4d71ea-900.jpg'},
@@ -82,10 +96,35 @@ const applications = [
       <div class="d-wrap">
         <div class="d-heading-split" data-reveal><div><p class="d-eyebrow">04 / TECHNOLOGY PORTFOLIO</p><h2>Products and systems<br />for <em>demanding work.</em></h2></div><p>Explore ZEPCO’s published technology areas. Product-level specifications and configuration details are shared against the relevant application and requirement.</p></div>
         <div class="d-filters" role="group" aria-label="Filter product categories">
-          <button class="active" type="button" data-product-filter="All" aria-pressed="true">All <span>08</span></button><button type="button" data-product-filter="Power Conversion" aria-pressed="false">Power Conversion</button><button type="button" data-product-filter="Propulsion" aria-pressed="false">Propulsion</button><button type="button" data-product-filter="Engineering & Test" aria-pressed="false">Engineering &amp; Test</button><p class="d-result-count" aria-live="polite">08 technology areas</p>
+          <button class="active" type="button" data-product-filter="All" aria-pressed="true">All <span>{String(products.length).padStart(2,'0')}</span></button>
+          <button type="button" data-product-filter="Power Conversion" aria-pressed="false">Power Conversion <span>{powerCount}</span></button>
+          <button type="button" data-product-filter="Propulsion" aria-pressed="false">Propulsion <span>{propulsionCount}</span></button>
+          <button type="button" data-product-filter="Engineering & Test" aria-pressed="false">Engineering &amp; Test <span>{testCount}</span></button>
+          <p class="d-result-count" aria-live="polite">{products.length} featured products</p>
         </div>
-        <div class="d-product-grid" aria-live="polite">{products.map((product,index)=><article data-reveal data-product-card data-category={product.cat}><a href="/contact" aria-label={'Enquire about '+product.name}><div class="d-product-image"><img src={product.img} alt="" loading="lazy" decoding="async" /><span>0{index+1}</span><i>↗</i></div><div class="d-product-copy"><small>{product.cat}</small><h3>{product.name}</h3><p>{product.desc}</p><b>Enquire <i>→</i></b></div></a></article>)}</div>
-        <p class="d-disclaimer">Product configurations, ratings and specifications depend on the application. Contact ZEPCO for requirement-specific information.</p>
+        <div class="d-product-grid" aria-live="polite">
+          {products.map((product,index)=>(
+            <article data-reveal data-product-card data-category={product.group}>
+              <a href={'/products/'+product.slug+'/'} aria-label={'View '+product.title+' product details'}>
+                <div class="d-product-image">
+                  {product.image
+                    ? <img src={product.image} alt={product.title} loading="lazy" decoding="async" />
+                    : <div class="d-product-fallback"><small>{product.specs[0][0]}</small><strong>{product.specs[0][1]}</strong><span>{product.model}</span></div>}
+                  <span>{String(index+1).padStart(2,'0')}</span><i>↗</i>
+                </div>
+                <div class="d-product-copy">
+                  <small>{product.category}</small>
+                  <h3>{product.title}</h3>
+                  <p class="d-product-model">{product.model}</p>
+                  <p>{product.description}</p>
+                  <div class="d-product-specs">{product.specs.slice(0,2).map(([label,value])=><span><b>{label}</b>{value}</span>)}</div>
+                  <b class="d-product-link">View product details <i>→</i></b>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+        <p class="d-disclaimer">Product images, titles, model references and descriptions are drawn from ZEPCO’s published product catalogue. Final configurations and specifications should be confirmed against the relevant product documentation.</p>
       </div>
     </section>
 
@@ -134,7 +173,7 @@ const applications = [
       const filter = button.dataset.productFilter || 'All'; let visible = 0;
       filters.forEach(item => { const active = item === button; item.classList.toggle('active', active); item.setAttribute('aria-pressed', String(active)); });
       cards.forEach(card => { const show = filter === 'All' || card.dataset.category === filter; card.hidden = !show; if (show) visible++; });
-      if (count) count.textContent = String(visible).padStart(2,'0') + ' technology areas';
+      if (count) count.textContent = String(visible).padStart(2,'0') + (visible === 1 ? ' featured product' : ' featured products');
     }));
     if (!reduced) {
       const hero = page.querySelector<HTMLElement>('.d-hero');
@@ -339,4 +378,24 @@ html[data-theme='dark'] .d-assurance-grid>div:nth-child(2)>small{color:#9eacba}
 }
 @media(max-width:420px){.defence-page .d-cap-card-grid{grid-template-columns:1fr}.defence-page .d-cap-card{min-height:0}.defence-page .d-cap-card p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.defence-page [data-reveal]{opacity:1;transform:none;transition:none}}
+
+/* Defence portfolio cards reuse the published product catalogue content */
+.defence-page .d-product-image{height:220px;display:grid;place-items:center;padding:18px;background:linear-gradient(145deg,#101e30,#08111e)}
+.defence-page .d-product-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;filter:none;transition:transform .5s}
+.defence-page .d-product-grid article:hover .d-product-image img{transform:scale(1.055)}
+.defence-page .d-product-image>span{z-index:1;top:12px;left:13px}
+.defence-page .d-product-image>i{z-index:1}
+.defence-page .d-product-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;height:100%;text-align:center;color:#edf8fc}
+.defence-page .d-product-fallback small{color:#78eaff;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.defence-page .d-product-fallback strong{font-size:clamp(1.35rem,2.5vw,2.1rem);letter-spacing:-.04em}
+.defence-page .d-product-fallback span{color:#9aabba;font-size:9px}
+.defence-page .d-product-copy h3{min-height:0;margin:8px 0 4px}
+.defence-page .d-product-copy .d-product-model{min-height:0;margin:0 0 10px;color:#6edff1;font-size:9px;letter-spacing:.04em}
+.defence-page .d-product-copy>p:not(.d-product-model){min-height:70px}
+.defence-page .d-product-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.defence-page .d-product-specs span{display:flex;flex-direction:column;gap:4px;padding:9px;border:1px solid rgba(151,188,211,.12);background:rgba(3,9,18,.32);color:#cbd8e2;font-size:9px;line-height:1.45}
+.defence-page .d-product-specs b{color:#6edff1;font-size:8px;font-weight:650;text-transform:uppercase;letter-spacing:.08em}
+.defence-page .d-product-copy .d-product-link{margin-top:14px}
+.defence-page .d-filters button span{margin-left:5px;color:#77eaff;font-size:9px}
+@media(max-width:760px){.defence-page .d-product-image{height:190px}.defence-page .d-product-copy{padding:15px}.defence-page .d-product-specs{grid-template-columns:1fr}}
 </style>
