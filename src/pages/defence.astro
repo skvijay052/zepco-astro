@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const capabilities = [
+  { id:'power', n:'01', title:'Mission-critical power conversion', eyebrow:'POWER ELECTRONICS', desc:'Indigenous, ruggedised power electronics for demanding applications including radar, communications and other mission-critical defence systems. ZEPCO develops conversion technologies around the needs of the wider platform.', tags:['AC-DC power supplies','DC-DC converters','DC-AC inverters','Rectifiers'], image:'/images/photo-1518770660439-4636190af475-450.jpg', alt:'Advanced electronic circuitry and power components' },
+  { id:'propulsion', n:'02', title:'Efficient propulsion. Precise control.', eyebrow:'ELECTRIC PROPULSION', desc:'High-performance electric motors and control electronics for unmanned platforms and demanding electric applications. ZEPCO’s published propulsion range spans 250W to 40kW.', tags:['Drone motors','Electronic speed controllers','Motor controllers','Integrated propulsion'], image:'/images/photo-1508614999368-9260051292e5-450.jpg', alt:'Unmanned aerial platform in flight' },
+  { id:'embedded', n:'03', title:'Intelligent electronics. Dependable testing.', eyebrow:'EMBEDDED ELECTRONICS & ATE', desc:'Embedded electronics and automatic test equipment supporting system control, product development and verification, with a focus on practical integration and repeatable testing.', tags:['Embedded systems','Automatic test equipment','Control electronics','Test platforms'], image:'/images/photo-1531297484001-80022131f5a1-450.jpg', alt:'Electronics engineering and test equipment' },
+  { id:'engineering', n:'04', title:'From system architecture to manufacturing.', eyebrow:'ENGINEERING SERVICES', desc:'A multidisciplinary engineering team supports the development lifecycle, from architecture and hardware design to embedded firmware, simulation, validation and manufacturing support.', tags:['System architecture','Hardware design','Embedded firmware','Simulation & validation'], image:'/images/photo-1581091226825-a6a2a5aee158-450.jpg', alt:'Engineer working at an electronics design workstation' },
+];
+const products = [
+  {cat:'Power Conversion',name:'AC-DC Power Supplies',desc:'Efficient, dependable conversion architectures for demanding systems.',img:'/images/photo-1518770660439-4636190af475-450.jpg'},
+  {cat:'Power Conversion',name:'DC-DC Converters',desc:'High-density regulated conversion for distributed power architectures.',img:'/images/photo-1531297484001-80022131f5a1-450.jpg'},
+  {cat:'Power Conversion',name:'DC-AC Inverters & Rectifiers',desc:'Controlled power conversion for motors, platforms and energy systems.',img:'/images/photo-1565043589221-1a6fd9ae45c7-450.jpg'},
+  {cat:'Power Conversion',name:'Programmable Power Supplies',desc:'Flexible controlled power for development, validation and test.',img:'/images/photo-1518770660439-4636190af475-450.jpg'},
+  {cat:'Propulsion',name:'Drone Motors',desc:'High-performance motors engineered for responsive, efficient UAV propulsion.',img:'/images/photo-1508614999368-9260051292e5-450.jpg'},
+  {cat:'Propulsion',name:'Electronic Speed Controllers',desc:'Fast, precise motor control electronics for demanding electric platforms.',img:'/images/photo-1558618666-fcd25c85cd64-450.jpg'},
+  {cat:'Propulsion',name:'Motor Controllers',desc:'Control architectures balancing efficiency, response and reliability.',img:'/images/photo-1565043589221-1a6fd9ae45c7-450.jpg'},
+  {cat:'Engineering & Test',name:'Power Amplifiers & ATE',desc:'Purpose-built amplification and test solutions for electronic applications.',img:'/images/photo-1581091226825-a6a2a5aee158-450.jpg'},
+];
+const applications = [
+  {title:'Aerospace',label:'Airborne & ground support',desc:'Power conversion systems, electric motors and controllers for airborne and ground support applications.',img:'/images/photo-1446776811953-b23d57bd21aa-900.jpg'},
+  {title:'Defence',label:'Mission-critical electronics',desc:'Indigenous, ruggedised power electronics for radar, communication and other mission-critical defence systems.',img:'/images/photo-1564410267841-915d8e4d71ea-900.jpg'},
+  {title:'Unmanned Systems',label:'Electric platforms',desc:'Motors, electronic speed controllers and power converters for unmanned platforms.',img:'/images/photo-1508614999368-9260051292e5-900.jpg'},
+  {title:'Industrial',label:'Automation & test',desc:'Custom converters, programmable supplies and amplifiers for automation, testing and manufacturing.',img:'/images/photo-1565043589221-1a6fd9ae45c7-900.jpg'},
+  {title:'Mobility',label:'Electrified platforms',desc:'Advanced motor control and propulsion technologies for electrified mobility.',img:'/images/photo-1558618666-fcd25c85cd64-900.jpg'},
+  {title:'Energy',label:'Power systems',desc:'Efficient power conversion platforms supporting next-generation energy systems.',img:'/images/photo-1466611653911-95081537e5b7-900.jpg'},
+];
+---
+<BaseLayout title="Defence Technologies & Mission-Critical Power Electronics | ZEPCO" description="Explore ZEPCO's defence-focused power electronics, electric propulsion, embedded electronics and engineering capabilities for demanding mission-critical systems.">
+  <Navbar />
+  <main id="main-content" tabindex="-1" class="defence-page">
+    <section class="d-hero">
+      <img class="d-hero-image" src="/images/photo-1564410267841-915d8e4d71ea-900.jpg" alt="Defence engineering and electronic systems" fetchpriority="high" />
+      <div class="d-hero-shade"></div><div class="d-hero-grid" aria-hidden="true"></div>
+      <div class="d-wrap d-hero-copy">
+        <p class="d-kicker"><i></i> ZEPCO TECHNOLOGIES / DEFENCE</p>
+        <h1>Engineering for<br /><em>mission-critical</em><br />performance.</h1>
+        <p class="d-lead">Indigenous power electronics, electric propulsion and engineering capabilities for demanding defence and aerospace applications.</p>
+        <a class="d-button" href="#capabilities">Explore Capabilities <b>↘</b></a>
+      </div>
+      <a class="d-scroll" href="#overview"><i></i> Scroll to explore</a><span class="d-hero-index">01 / 07</span>
+    </section>
+
+    <section class="d-overview" id="overview" data-reveal>
+      <div class="d-wrap">
+        <div class="d-heading-split"><div><p class="d-eyebrow">01 / ZEPCO AT A GLANCE</p><h2>Engineering depth.<br /><em>Real-world execution.</em></h2></div><p>A multidisciplinary engineering company focused on advanced power electronics and electric propulsion — bringing design, development and manufacturing support together for demanding applications.</p></div>
+        <div class="d-stats">
+          <article><strong data-count="370" data-suffix="+">370+</strong><b>Combined leadership experience</b><p>Deep engineering and industry experience.</p></article>
+          <article><strong data-count="45" data-suffix="+">45+</strong><b>Design engineers</b><p>Multidisciplinary design and development.</p></article>
+          <article><strong data-count="360" data-suffix="°">360°</strong><b>Concept to manufacturing</b><p>Engineering across the development lifecycle.</p></article>
+          <article><strong data-count="5" data-suffix="">5</strong><b>Core industry verticals</b><p>Solutions across demanding sectors.</p></article>
+          <article><strong data-count="19024" data-suffix=" ft">19,024 ft</strong><b>World-record altitude achieved</b><p>By ZEPCO Motors with a 30 kg payload.</p></article>
+          <article><strong>250W–40kW</strong><b>Drone motor range</b><p>A broad range of electric propulsion capability.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="d-capabilities" id="capabilities">
+      <div class="d-wrap">
+        <div class="d-heading-split" data-reveal><div><p class="d-eyebrow">02 / ENGINEERING CAPABILITIES</p><h2>Technology built<br />around the <em>mission.</em></h2></div><p>Core technologies and engineering services designed to support demanding platforms, from power conversion to propulsion and system-level development.</p></div>
+        <div class="d-cap-layout">
+          <nav class="d-cap-nav" aria-label="ZEPCO capabilities"><small>EXPLORE CAPABILITIES</small>
+            {capabilities.map((cap,index)=><a href={'#cap-'+cap.id} data-cap-nav={cap.id} class:list={['d-cap-link',{active:index===0}]} aria-current={index===0?'true':undefined}><span>{cap.n}</span><b>{cap.eyebrow}</b><i>↗</i></a>)}
+            <p><i></i> ENGINEERED IN INDIA</p>
+          </nav>
+          <div class="d-cap-panels">
+            {capabilities.map((cap,index)=><article id={'cap-'+cap.id} data-cap-panel={cap.id} class:list={['d-cap-panel',{active:index===0}]}>
+              <div class="d-cap-copy"><small>{cap.n} <span>/ 04</span></small><label>{cap.eyebrow}</label><h3>{cap.title}</h3><p>{cap.desc}</p><ul>{cap.tags.map(tag=><li>{tag}</li>)}</ul><a class="d-text-link" href="/contact">Discuss an engineering requirement <b>↗</b></a></div>
+              <figure><img src={cap.image} alt={cap.alt} loading="lazy" decoding="async" /><figcaption>ZEPCO TECHNOLOGIES <span>{cap.n}</span></figcaption></figure>
+            </article>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="d-applications">
+      <div class="d-wrap">
+        <div class="d-heading-split d-light-heading" data-reveal><div><p class="d-eyebrow">03 / INDUSTRIES & APPLICATIONS</p><h2>Engineering across<br /><em>critical sectors.</em></h2></div><p>Power and propulsion technologies shaped around the needs of aerospace, defence, unmanned, industrial, mobility and energy applications.</p></div>
+        <div class="d-app-grid">{applications.map((app,index)=><article class="d-app-card" data-reveal><img src={app.img} alt="" loading="lazy" decoding="async" /><div class="d-app-shade"></div><span class="d-app-index">0{index+1}</span><div class="d-app-copy"><small>{app.label}</small><h3>{app.title}</h3><p>{app.desc}</p><a href="#capabilities">Explore <b>↗</b></a></div></article>)}</div>
+      </div>
+    </section>
+
+    <section class="d-products" id="products">
+      <div class="d-wrap">
+        <div class="d-heading-split" data-reveal><div><p class="d-eyebrow">04 / TECHNOLOGY PORTFOLIO</p><h2>Products and systems<br />for <em>demanding work.</em></h2></div><p>Explore ZEPCO’s published technology areas. Product-level specifications and configuration details are shared against the relevant application and requirement.</p></div>
+        <div class="d-filters" role="group" aria-label="Filter product categories">
+          <button class="active" type="button" data-product-filter="All" aria-pressed="true">All <span>08</span></button><button type="button" data-product-filter="Power Conversion" aria-pressed="false">Power Conversion</button><button type="button" data-product-filter="Propulsion" aria-pressed="false">Propulsion</button><button type="button" data-product-filter="Engineering & Test" aria-pressed="false">Engineering &amp; Test</button><p class="d-result-count" aria-live="polite">08 technology areas</p>
+        </div>
+        <div class="d-product-grid" aria-live="polite">{products.map((product,index)=><article data-product-card data-category={product.cat}><a href="/contact" aria-label={'Enquire about '+product.name}><div class="d-product-image"><img src={product.img} alt="" loading="lazy" decoding="async" /><span>0{index+1}</span><i>↗</i></div><div class="d-product-copy"><small>{product.cat}</small><h3>{product.name}</h3><p>{product.desc}</p><b>Enquire <i>→</i></b></div></a></article>)}</div>
+        <p class="d-disclaimer">Product configurations, ratings and specifications depend on the application. Contact ZEPCO for requirement-specific information.</p>
+      </div>
+    </section>
+
+    <section class="d-engineering">
+      <div class="d-engineering-image"><img src="/images/engineering-compromise.png" alt="ZEPCO engineering and electronics development" loading="lazy" decoding="async" /></div>
+      <div class="d-engineering-copy" data-reveal><p class="d-eyebrow">05 / ENGINEERING APPROACH</p><h2>From the first<br />design decision to<br /><em>the finished system.</em></h2><p>Complex applications need more than individual components. ZEPCO’s multidisciplinary team works across system architecture, electronics, embedded firmware, simulation, validation and manufacturing support to solve engineering challenges end to end.</p><div class="d-steps"><div><b>01</b> Understand requirements</div><div><b>02</b> Architect & design</div><div><b>03</b> Validate performance</div><div><b>04</b> Support manufacturing</div></div><a class="d-text-link" href="/technology">Explore our engineering capabilities <b>↗</b></a></div>
+    </section>
+
+    <section class="d-platforms" data-reveal>
+      <div class="d-wrap"><div class="d-heading-split"><div><p class="d-eyebrow">06 / PLATFORM APPLICATIONS</p><h2>Technology beneath<br />the <em>platform.</em></h2></div><p>ZEPCO’s power and propulsion technologies are developed for integration into larger systems — supporting the performance, control and reliability needs of each application.</p></div>
+        <div class="d-platform-list">
+          <article><span>01</span><div><h3>Airborne & ground support</h3><p>Power conversion, electric motors and controllers for aerospace applications.</p></div><b>↗</b></article>
+          <article><span>02</span><div><h3>Radar & communication systems</h3><p>Ruggedised power electronics for mission-critical defence electronics.</p></div><b>↗</b></article>
+          <article><span>03</span><div><h3>Unmanned platforms</h3><p>Electric motors, speed controllers and power converters for unmanned systems.</p></div><b>↗</b></article>
+          <article><span>04</span><div><h3>Industrial test & automation</h3><p>Programmable power supplies, amplifiers and custom conversion solutions.</p></div><b>↗</b></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="d-assurance">
+      <div class="d-wrap d-assurance-grid"><div><p class="d-eyebrow">07 / QUALITY & ENGINEERING ASSURANCE</p><h2>Built on disciplined<br /><em>engineering.</em></h2></div><div><p>Reliable systems begin with clear requirements, considered design decisions and disciplined verification. ZEPCO’s engineering approach brings together design depth, testing and validation, and manufacturing support across the development lifecycle.</p><div class="d-assurance-points"><span><b>01</b> Design-led development</span><span><b>02</b> Testing & validation</span><span><b>03</b> Manufacturing support</span></div><small>Certification and approval details are not represented here unless verified for the specific product or programme.</small></div></div>
+    </section>
+
+    <section class="d-cta"><img src="/images/technology-hero.png" alt="" loading="lazy" decoding="async" /><div class="d-cta-shade"></div><div class="d-wrap d-cta-copy" data-reveal><p class="d-eyebrow">START A CONVERSATION</p><h2>Have a mission-critical<br />engineering challenge?</h2><p>Talk to ZEPCO about power electronics, electric propulsion or a custom engineering requirement.</p><a class="d-button" href="/contact">Talk to Our Engineering Team <b>↗</b></a></div></section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const page = document.querySelector<HTMLElement>('.defence-page');
+  if (page) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const counters = Array.from(page.querySelectorAll<HTMLElement>('[data-count]'));
+    if (!reduced && 'IntersectionObserver' in window) {
+      const counterObserver = new IntersectionObserver((entries,observer) => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target as HTMLElement, target = Number(el.dataset.count || 0), suffix = el.dataset.suffix || '', start = performance.now();
+        const tick = (now:number) => { const p = Math.min((now-start)/1150,1), eased = 1-Math.pow(1-p,3); el.textContent = Math.round(target*eased).toLocaleString('en-IN') + suffix; if (p<1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick); observer.unobserve(el);
+      }),{threshold:.6});
+      counters.forEach(el=>counterObserver.observe(el));
+    }
+    const panels = Array.from(page.querySelectorAll<HTMLElement>('[data-cap-panel]'));
+    const links = Array.from(page.querySelectorAll<HTMLAnchorElement>('[data-cap-nav]'));
+    const activate = (id:string) => {
+      links.forEach(link=>{const on=link.dataset.capNav===id;link.classList.toggle('active',on);if(on)link.setAttribute('aria-current','true');else link.removeAttribute('aria-current');});
+      panels.forEach(panel=>panel.classList.toggle('active',panel.dataset.capPanel===id));
+    };
+    links.forEach(link=>link.addEventListener('click',event=>{
+      const id=link.dataset.capNav, target=id?page.querySelector<HTMLElement>('#cap-'+id):null;
+      if(!id||!target)return;event.preventDefault();activate(id);target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});history.replaceState(null,'','#cap-'+id);
+    }));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries=>{const active=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(active)activate((active.target as HTMLElement).dataset.capPanel||'');},{rootMargin:'-25% 0px -45% 0px',threshold:[.1,.25,.5,.75]});
+      panels.forEach(panel=>observer.observe(panel));
+    }
+    const filters=Array.from(page.querySelectorAll<HTMLButtonElement>('[data-product-filter]'));
+    const cards=Array.from(page.querySelectorAll<HTMLElement>('[data-product-card]'));
+    const count=page.querySelector<HTMLElement>('.d-result-count');
+    filters.forEach(button=>button.addEventListener('click',()=>{
+      const filter=button.dataset.productFilter||'All';let visible=0;
+      filters.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+      cards.forEach(card=>{const show=filter==='All'||card.dataset.category===filter;card.hidden=!show;if(show)visible++;});
+      if(count)count.textContent=String(visible).padStart(2,'0')+' technology areas';
+    }));
+  }
+</script>
+
+<style>
+.defence-page{--blue:#087eae;--cyan:#52c2e3;--ink:#14263a;--muted:#617286;--line:rgba(13,36,58,.15);background:#f4f7fa;color:var(--ink);overflow:hidden}
+.d-wrap{width:min(1280px,calc(100% - 64px));margin:auto}
+.defence-page em{font-style:normal;color:var(--blue)}
+.defence-page h1,.defence-page h2,.defence-page h3,.defence-page p{margin-top:0}
+.d-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:max(680px,calc(100svh - 72px));background:#030b16;color:#fff;overflow:hidden}
+.d-hero-image{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68;animation:d-zoom 18s ease-in-out infinite alternate}
+.d-hero-shade{position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(3,11,22,.96),rgba(3,11,22,.78) 44%,rgba(3,11,22,.2)),linear-gradient(0deg,rgba(3,11,22,.8),transparent 45%)}
+.d-hero-grid{position:absolute;z-index:-1;inset:0;opacity:.12;background-image:linear-gradient(rgba(84,180,215,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(84,180,215,.3) 1px,transparent 1px);background-size:88px 88px;mask-image:linear-gradient(90deg,#000,transparent 78%)}
+.d-hero-copy{padding:110px 0 150px}
+.d-kicker,.d-eyebrow{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:10px;font-weight:750;letter-spacing:.19em;line-height:1.5}
+.d-kicker{margin-bottom:30px;color:#52c2e3}.d-kicker i{width:32px;height:1px;background:currentColor}
+.d-hero h1{max-width:900px;margin:0 0 26px;font-size:clamp(3.6rem,8vw,7.8rem);line-height:.94;letter-spacing:-.065em;font-weight:650}.d-hero h1 em{color:#52c2e3}
+.d-lead{max-width:550px;margin-bottom:36px;color:rgba(255,255,255,.74);font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.8}
+.d-button{display:inline-flex;align-items:center;gap:30px;min-height:54px;padding:0 23px;background:#087eae;color:#fff;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.07em;transition:background .3s,transform .3s}.d-button b{font-size:17px;transition:transform .3s}.d-button:hover{background:#0b9bc9;transform:translateY(-2px)}.d-button:hover b{transform:translate(3px,3px)}
+.d-scroll,.d-hero-index{position:absolute;bottom:32px;color:rgba(255,255,255,.6);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.d-scroll{left:max(32px,calc((100vw - 1280px)/2));display:flex;align-items:center;gap:13px;text-decoration:none}.d-scroll i{width:35px;height:1px;background:#52c2e3}.d-hero-index{right:max(32px,calc((100vw - 1280px)/2))}
+.d-overview,.d-products{padding:115px 0;background:#f4f7fa}.d-heading-split{display:grid;grid-template-columns:1.1fr .9fr;gap:9%;align-items:end;margin-bottom:60px}.d-eyebrow{margin-bottom:22px}.d-heading-split h2,.d-engineering-copy h2,.d-assurance h2{margin:0;font-size:clamp(2.7rem,5.3vw,5.3rem);line-height:.99;letter-spacing:-.055em;font-weight:620}.d-heading-split>p{max-width:470px;margin:0 0 5px;color:#586a7e;font-size:14px;line-height:1.9}
+.d-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.d-stats article{min-height:175px;padding:28px 27px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.d-stats strong{display:block;color:var(--blue);font-size:clamp(2rem,3.4vw,3.4rem);line-height:1.05;letter-spacing:-.05em;font-weight:550;white-space:nowrap}.d-stats b{display:block;margin-top:13px;color:#17283a;font-size:12px}.d-stats p{margin:7px 0 0;color:#718092;font-size:11px;line-height:1.6}
+.d-capabilities{padding:115px 0 125px;background:#fff}.d-cap-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:7%;align-items:start}.d-cap-nav{position:sticky;top:105px;display:flex;flex-direction:column;border-top:1px solid var(--line)}.d-cap-nav>small{padding:17px 0;color:#8493a3;font-size:9px;letter-spacing:.17em}.d-cap-link{display:grid;grid-template-columns:27px 1fr 18px;gap:10px;align-items:center;min-height:64px;border-top:1px solid var(--line);color:#68798b;text-decoration:none;transition:color .25s,padding .25s}.d-cap-link>span{font-size:10px;color:#95a1ae}.d-cap-link b{font-size:11px;font-weight:650}.d-cap-link i{font-style:normal;opacity:0;transition:opacity .2s}.d-cap-link.active,.d-cap-link:hover{padding-left:8px;color:var(--blue)}.d-cap-link.active i,.d-cap-link:hover i{opacity:1}.d-cap-nav>p{display:flex;align-items:center;gap:9px;margin-top:35px;color:#8795a4;font-size:9px;letter-spacing:.15em}.d-cap-nav>p i{width:7px;height:7px;border-radius:50%;background:#0b91bd}
+.d-cap-panel{display:grid;grid-template-columns:1fr .88fr;gap:30px;align-items:center;min-height:500px;padding:36px 0 46px;border-top:1px solid var(--line);scroll-margin-top:110px;opacity:.48;transition:opacity .4s}.d-cap-panel:first-child{border-top:0;padding-top:0}.d-cap-panel.active{opacity:1}.d-cap-copy>small{display:block;margin-bottom:30px;color:var(--blue);font-size:11px;letter-spacing:.12em}.d-cap-copy>small span{color:#98a5b2}.d-cap-copy>label{display:block;margin-bottom:13px;color:#78899a;font-size:9px;font-weight:750;letter-spacing:.16em}.d-cap-copy h3{max-width:470px;margin-bottom:18px;color:#14263a;font-size:clamp(1.9rem,3vw,3.1rem);line-height:1.05;letter-spacing:-.04em}.d-cap-copy>p{max-width:500px;color:#617286;font-size:12px;line-height:1.85}.d-cap-copy ul{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 24px;padding:0;list-style:none}.d-cap-copy li{padding:8px 9px;border:1px solid #dbe3ea;color:#526579;font-size:9px}.d-text-link{display:inline-flex;align-items:center;gap:13px;color:var(--blue);font-size:11px;font-weight:700;text-decoration:none}.d-text-link b{font-size:15px}.d-cap-panel figure{position:relative;height:390px;margin:0;overflow:hidden;background:#e3eaf0}.d-cap-panel figure:after{position:absolute;inset:0;content:'';background:linear-gradient(0deg,rgba(3,16,29,.5),transparent 35%)}.d-cap-panel figure img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.d-cap-panel.active figure img{transform:scale(1.025)}.d-cap-panel figcaption{position:absolute;z-index:1;right:16px;bottom:15px;left:16px;display:flex;justify-content:space-between;color:#fff;font-size:9px;letter-spacing:.14em}
+.d-applications{padding:115px 0 125px;background:#061323;color:#fff}.d-light-heading h2{color:#fff}.d-light-heading>p{color:rgba(255,255,255,.62)}.d-light-heading .d-eyebrow{color:#52c2e3}.d-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:320px;gap:12px}.d-app-card{position:relative;isolation:isolate;overflow:hidden;background:#10243a;color:#fff}.d-app-card>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}.d-app-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,rgba(2,10,20,.94),rgba(2,10,20,.08) 82%);transition:background .4s}.d-app-index{position:absolute;top:17px;right:19px;color:rgba(255,255,255,.7);font-size:10px}.d-app-copy{position:absolute;right:23px;bottom:24px;left:23px;transition:transform .35s}.d-app-copy small{color:#65c8e5;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.d-app-copy h3{margin:8px 0;color:#fff;font-size:clamp(1.3rem,2vw,2rem)}.d-app-copy p{margin-bottom:13px;color:rgba(255,255,255,.72);font-size:10px;line-height:1.65}.d-app-copy a{display:inline-flex;gap:15px;color:#fff;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.d-app-copy a b{color:#65c8e5}.d-app-card:hover>img{transform:scale(1.055)}.d-app-card:hover .d-app-copy{transform:translateY(-5px)}
+.d-products{background:#f4f7fa}.d-filters{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:25px}.d-filters button{min-height:39px;padding:0 13px;border:1px solid transparent;background:transparent;color:#627386;font:inherit;font-size:10px;font-weight:650;cursor:pointer;transition:all .2s}.d-filters button:hover,.d-filters button.active{border-color:var(--blue);background:var(--blue);color:#fff}.d-filters button span{margin-left:6px}.d-result-count{margin:0 0 0 auto;color:#7d8a99;font-size:10px}.d-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.d-product-grid article{min-width:0;background:#fff;border:1px solid #e2e8ee;transition:transform .3s,box-shadow .3s}.d-product-grid article[hidden]{display:none}.d-product-grid article:hover{transform:translateY(-5px);box-shadow:0 16px 38px rgba(18,45,67,.09)}.d-product-grid article>a{display:block;height:100%;color:inherit;text-decoration:none}.d-product-image{position:relative;height:180px;overflow:hidden;background:#dce5eb}.d-product-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.d-product-grid article:hover img{transform:scale(1.05)}.d-product-image>span{position:absolute;top:12px;left:13px;color:#fff;font-size:10px;text-shadow:0 1px 8px #000}.d-product-image>i{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:30px;height:30px;background:var(--blue);color:#fff;font-style:normal}.d-product-copy{padding:19px}.d-product-copy small{color:var(--blue);font-size:9px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}.d-product-copy h3{min-height:42px;margin:9px 0;color:#17283a;font-size:16px;line-height:1.25}.d-product-copy p{min-height:54px;margin:0;color:#68798a;font-size:10px;line-height:1.7}.d-product-copy>b{display:flex;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid #e7edf1;color:var(--blue);font-size:10px}.d-product-copy>b i{font-style:normal;font-size:14px}.d-disclaimer{margin:20px 0 0;color:#7b8997;font-size:10px}
+.d-engineering{display:grid;grid-template-columns:1fr 1fr;min-height:660px;background:#eaf0f4}.d-engineering-image{min-height:660px;overflow:hidden;background:#09192b}.d-engineering-image img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.d-engineering:hover .d-engineering-image img{transform:scale(1.025)}.d-engineering-copy{align-self:center;max-width:680px;padding:80px clamp(40px,7vw,105px)}.d-engineering-copy h2{margin-bottom:25px}.d-engineering-copy>p:not(.d-eyebrow){color:#617286;font-size:12px;line-height:1.9}.d-steps{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:30px 0;border-top:1px solid var(--line)}.d-steps div{padding:15px 0;border-bottom:1px solid var(--line);color:#35495d;font-size:10px;font-weight:650}.d-steps b{margin-right:10px;color:var(--blue)}
+.d-platforms{padding:115px 0;background:#fff}.d-platform-list{border-top:1px solid var(--line)}.d-platform-list article{display:grid;grid-template-columns:60px 1fr 25px;gap:18px;align-items:center;padding:24px 13px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}.d-platform-list article:hover{padding-inline:23px;background:#f3f8fb}.d-platform-list article>span{color:var(--blue);font-size:11px}.d-platform-list h3{margin:0 0 6px;color:#17283a;font-size:clamp(1.1rem,2vw,1.5rem)}.d-platform-list p{margin:0;color:#6a7a8c;font-size:11px;line-height:1.6}.d-platform-list article>b{color:var(--blue);font-size:19px;font-weight:400}
+.d-assurance{padding:105px 0;background:#eaf0f4}.d-assurance-grid{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:start}.d-assurance-grid>div:nth-child(2)>p{color:#617286;font-size:12px;line-height:1.9}.d-assurance-points{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}.d-assurance-points span{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid #cbd6df;color:#34495d;font-size:10px;font-weight:650}.d-assurance-points b{color:var(--blue)}.d-assurance-grid>div:nth-child(2)>small{display:block;padding-left:12px;border-left:2px solid #8ca9ba;color:#7b8997;font-size:9px;line-height:1.6}
+.d-cta{position:relative;isolation:isolate;display:flex;align-items:center;min-height:550px;padding:95px 0;background:#03101e;color:#fff;overflow:hidden}.d-cta>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}.d-cta-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,16,30,.97),rgba(3,16,30,.7) 65%,rgba(3,16,30,.45))}.d-cta-copy h2{max-width:900px;margin:0 0 22px;color:#fff;font-size:clamp(2.8rem,6vw,5.8rem);line-height:.98;letter-spacing:-.05em}.d-cta-copy>p:not(.d-eyebrow){max-width:530px;margin-bottom:30px;color:rgba(255,255,255,.7);font-size:13px;line-height:1.8}
+@keyframes d-zoom{from{transform:scale(1.035)}to{transform:scale(1.085) translate3d(-.5%,.4%,0)}}
+@media(max-width:1050px){.d-wrap{width:calc(100% - 48px)}.d-cap-layout{grid-template-columns:220px 1fr;gap:4%}.d-cap-panel{grid-template-columns:1fr .78fr;gap:20px}.d-cap-panel figure{height:350px}.d-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.d-engineering-copy{padding:65px 42px}}
+@media(max-width:760px){.d-wrap{width:calc(100% - 40px)}.d-hero{min-height:calc(100svh - 64px);max-height:850px}.d-hero-image{object-position:58% center;animation:none}.d-hero-shade{background:linear-gradient(90deg,rgba(3,11,22,.94),rgba(3,11,22,.64)),linear-gradient(0deg,rgba(3,11,22,.75),transparent 60%)}.d-hero-copy{padding:90px 0 125px}.d-hero h1{font-size:clamp(3.3rem,13vw,5.4rem)}.d-lead{font-size:13px}.d-scroll{left:20px;bottom:24px}.d-hero-index{right:20px;bottom:24px}.d-overview,.d-capabilities,.d-applications,.d-products,.d-platforms{padding:80px 0}.d-heading-split{grid-template-columns:1fr;gap:20px;margin-bottom:40px}.d-heading-split h2,.d-engineering-copy h2,.d-assurance h2{font-size:clamp(2.65rem,11vw,4.1rem)}.d-heading-split>p{font-size:12px}.d-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.d-stats article{min-height:145px;padding:20px 13px}.d-stats strong{font-size:clamp(1.65rem,7vw,2.6rem)}.d-stats b{font-size:10px;line-height:1.4}.d-stats p{font-size:9px}.d-cap-layout{display:block}.d-cap-nav{position:sticky;z-index:5;top:64px;display:flex;flex-direction:row;gap:5px;overflow-x:auto;padding:8px 0;background:rgba(255,255,255,.97);border:0;border-bottom:1px solid var(--line);backdrop-filter:blur(12px);scrollbar-width:none}.d-cap-nav::-webkit-scrollbar{display:none}.d-cap-nav>small,.d-cap-nav>p{display:none}.d-cap-link{flex:0 0 auto;display:flex;gap:7px;min-height:39px;padding:0 10px;border:1px solid #dfe6ec;white-space:nowrap}.d-cap-link b{font-size:9px}.d-cap-link i{display:none}.d-cap-link.active,.d-cap-link:hover{padding:0 10px;background:var(--blue);border-color:var(--blue);color:#fff}.d-cap-panel,.d-cap-panel:first-child{grid-template-columns:1fr;gap:22px;min-height:0;padding:38px 0;border-top:1px solid var(--line);opacity:1;scroll-margin-top:125px}.d-cap-copy>small{margin-bottom:20px}.d-cap-copy h3{font-size:2.1rem}.d-cap-copy>p{font-size:11px}.d-cap-panel figure{height:285px}.d-app-grid{grid-template-columns:1fr 1fr;grid-auto-rows:270px;gap:9px}.d-app-copy{right:13px;bottom:17px;left:13px}.d-app-copy h3{font-size:1.2rem}.d-app-copy p{font-size:9px}.d-filters{gap:4px}.d-filters button{padding:0 9px;font-size:9px}.d-result-count{width:100%;margin:6px 0 0}.d-product-grid{gap:9px}.d-product-image{height:140px}.d-product-copy{padding:14px 12px}.d-product-copy h3{min-height:0;font-size:14px}.d-product-copy p{min-height:0;font-size:9px}.d-engineering{grid-template-columns:1fr}.d-engineering-image{height:340px;min-height:340px}.d-engineering-copy{max-width:none;padding:65px 20px}.d-platform-list article{grid-template-columns:32px 1fr 18px;gap:10px;padding:20px 5px}.d-platform-list h3{font-size:15px}.d-platform-list p{font-size:9px}.d-assurance{padding:78px 0}.d-assurance-grid{grid-template-columns:1fr;gap:25px}.d-assurance-points{gap:8px}.d-assurance-points span{font-size:9px}.d-cta{min-height:490px;padding:75px 0}.d-cta-copy h2{font-size:clamp(2.7rem,11vw,4.4rem)}}
+@media(max-width:420px){.d-wrap{width:calc(100% - 32px)}.d-app-grid{grid-template-columns:1fr;grid-auto-rows:300px}.d-product-grid{grid-template-columns:1fr 1fr}.d-product-image{height:120px}.d-product-copy{padding:12px 10px}.d-product-copy h3{font-size:12px}.d-product-copy p{font-size:9px}.d-assurance-points{grid-template-columns:1fr}.d-assurance-points span{flex-direction:row;align-items:center;gap:12px}}
+html[data-theme='dark'] .defence-page{background:#081321;color:#edf4f8}
+html[data-theme='dark'] .d-overview,html[data-theme='dark'] .d-products,html[data-theme='dark'] .d-capabilities,html[data-theme='dark'] .d-platforms{background:#081321;color:#edf4f8}
+html[data-theme='dark'] .defence-page em{color:#48b9dc}
+html[data-theme='dark'] .d-heading-split>p{color:#a3b2c1}
+html[data-theme='dark'] .d-stats,html[data-theme='dark'] .d-stats article,html[data-theme='dark'] .d-cap-nav,html[data-theme='dark'] .d-cap-panel,html[data-theme='dark'] .d-filters,html[data-theme='dark'] .d-platform-list,html[data-theme='dark'] .d-platform-list article{border-color:rgba(205,224,238,.16)}
+html[data-theme='dark'] .d-stats b,html[data-theme='dark'] .d-cap-copy h3,html[data-theme='dark'] .d-platform-list h3{color:#edf4f8}
+html[data-theme='dark'] .d-stats p,html[data-theme='dark'] .d-cap-copy>p,html[data-theme='dark'] .d-platform-list p{color:#a3b2c1}
+html[data-theme='dark'] .d-cap-link{color:#a3b2c1}
+html[data-theme='dark'] .d-cap-link.active{color:#48b9dc}
+html[data-theme='dark'] .d-cap-copy li{border-color:rgba(205,224,238,.2);color:#c4d1dc}
+html[data-theme='dark'] .d-product-grid article{background:#101f30;border-color:rgba(205,224,238,.14)}
+html[data-theme='dark'] .d-product-copy h3{color:#edf4f8}
+html[data-theme='dark'] .d-product-copy p,html[data-theme='dark'] .d-disclaimer{color:#a3b2c1}
+html[data-theme='dark'] .d-product-copy>b{border-color:rgba(205,224,238,.15)}
+html[data-theme='dark'] .d-filters button{color:#b5c3d0}
+html[data-theme='dark'] .d-filters button.active,html[data-theme='dark'] .d-filters button:hover{color:#fff}
+html[data-theme='dark'] .d-engineering{background:#101f30}
+html[data-theme='dark'] .d-engineering-copy>p:not(.d-eyebrow),html[data-theme='dark'] .d-steps div{color:#b4c2cf}
+html[data-theme='dark'] .d-steps,html[data-theme='dark'] .d-steps div{border-color:rgba(205,224,238,.18)}
+html[data-theme='dark'] .d-assurance{background:#101f30}
+html[data-theme='dark'] .d-assurance-grid>div:nth-child(2)>p{color:#b4c2cf}
+html[data-theme='dark'] .d-assurance-points span{border-color:rgba(205,224,238,.18);color:#d5e0e9}
+html[data-theme='dark'] .d-assurance-grid>div:nth-child(2)>small{color:#9eacba}
+@media(max-width:760px){html[data-theme='dark'] .d-cap-nav{background:rgba(8,19,33,.97)}html[data-theme='dark'] .d-cap-link{border-color:rgba(205,224,238,.2)}html[data-theme='dark'] .d-cap-link.active{background:#087eae;color:#fff}}
+@media(prefers-reduced-motion:reduce){.defence-page *,.defence-page *:before,.defence-page *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.d-hero-image{transform:none}}
+</style>
