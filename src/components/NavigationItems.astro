@@ -41,18 +41,35 @@ const categoryIcons: Record<string, string> = {
                       <div><p class="mega-eyebrow">ZEPCO capabilities</p><h3>{group.label}</h3></div>
                       <span class="mega-capability-count">{String(group.items.filter(({ label }) => label !== 'Flying Mobility' && label !== 'Rolling Mobility').length).padStart(2, '0')} capabilities</span>
                     </div>
-                    <ul class="mega-product-list">
-                      {group.items.map(({ label, href }) => (
-                        <li class:list={{ 'mega-subgroup-label': label === 'Flying Mobility' || label === 'Rolling Mobility' }}>
-                          {label === 'Flying Mobility' || label === 'Rolling Mobility'
-                            ? <span class="mega-subgroup">{label}</span>
-                            : <a class="mega-capability-card" href={href}>
-                                <span class="mega-capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span>
-                                <span>{label}</span><span class="mega-card-arrow" aria-hidden="true">↗</span>
-                              </a>}
-                        </li>
-                      ))}
-                    </ul>
+                    {group.label === 'Mobility' ? (
+                      <div class="mega-mobility-columns">
+                        {[
+                          { title: 'Flying Mobility', items: group.items.slice(1, 4) },
+                          { title: 'Rolling Mobility', items: group.items.slice(5, 8) },
+                        ].map((mobilityGroup) => (
+                          <section class="mega-mobility-group">
+                            <h4 class="mega-subgroup">{mobilityGroup.title}</h4>
+                            <ul class="mega-mobility-list">
+                              {mobilityGroup.items.map(({ label, href }) => (
+                                <li><a class="mega-capability-card" href={href}>
+                                  <span class="mega-capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span>
+                                  <span>{label}</span><span class="mega-card-arrow" aria-hidden="true">↗</span>
+                                </a></li>
+                              ))}
+                            </ul>
+                          </section>
+                        ))}
+                      </div>
+                    ) : (
+                      <ul class="mega-product-list">
+                        {group.items.map(({ label, href }) => (
+                          <li><a class="mega-capability-card" href={href}>
+                            <span class="mega-capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M12 4v16M7 7l10 10M17 7 7 17" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg></span>
+                            <span>{label}</span><span class="mega-card-arrow" aria-hidden="true">↗</span>
+                          </a></li>
+                        ))}
+                      </ul>
+                    )}
                   </section>
                 ))}
               </div>
@@ -137,6 +154,12 @@ const categoryIcons: Record<string, string> = {
   .mega-capability-icon { display: grid; width: 31px; height: 31px; flex: 0 0 31px; place-items: center; border-radius: 8px; background: #edf5fd; color: #0756b8; }
   .mega-capability-icon svg { width: 17px; height: 17px; }
   .mega-card-arrow { margin-left: auto; color: #08a9d6; font-size: .95rem; }
+  .mega-mobility-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; align-items: start; }
+  .mega-mobility-group { min-width: 0; }
+  .mega-mobility-group .mega-subgroup { margin: 0 0 .6rem; padding: .65rem .7rem; }
+  .mega-mobility-list { display: grid; grid-template-columns: 1fr; gap: .55rem; list-style: none; margin: 0; padding: 0; }
+  .mobile .mega-mobility-columns { grid-template-columns: 1fr; gap: .8rem; }
+  .mobile .mega-mobility-list { gap: .4rem; }
   .mega-subgroup-label { grid-column: 1 / -1; margin-top: .25rem; }
   .mega-subgroup { display: block; padding: .5rem .65rem; border-radius: 8px; background: #eaf4fc; color: #0756b8; font-size: .7rem; font-weight: 750; }
   .mega-promo { position: relative; display: flex; min-height: 100%; overflow: hidden; align-items: end; background: #061a35; color: #fff; }
