@@ -74,7 +74,7 @@ import FinalCTA from '../components/FinalCTA.astro';
 
     <section class="contact-map-section" aria-label="Zepco Technologies location" data-reveal>
       <div class="contact-map-frame">
-        <iframe title="Map showing Zepco Technologies in Bengaluru" src="https://www.google.com/maps?q=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062&z=18&output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe title="Satellite map focused on Zepco Technologies, Bikasipura Main Road, Bengaluru" src="https://www.google.com/maps?q=Zepco+Technologies+Private+Limited%2C+Ground+Floor%2C+Survey+No+19%2F3%2C+Bikasipura+Main+Road%2C+JC+Industrial+Estate%2C+Bengaluru+560062&z=20&t=k&output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </section>
 
@@ -290,5 +290,19 @@ import FinalCTA from '../components/FinalCTA.astro';
   @media (max-width: 600px) {
     .form-fields-grid { row-gap: 1.65rem; }
   }
+
+  /* Use the browser's native select indicator to prevent duplicate arrows. */
+  .contact-form select {
+    appearance: auto !important;
+    -webkit-appearance: menulist !important;
+    background-image: none !important;
+    padding-right: 14px !important;
+  }
+  html[data-theme='light'] .contact-form select { color-scheme: light; }
+  html[data-theme='dark'] .contact-form select {
+    color-scheme: dark;
+    background-image: none !important;
+  }
+  .contact-form select::-ms-expand { display: block; }
 
 </style>
