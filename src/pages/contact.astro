@@ -257,12 +257,12 @@ import FinalCTA from '../components/FinalCTA.astro';
   .form-submit { justify-self: start; min-width: 180px; }
   .form-status { min-height: 18px; margin: -18px 0 0; color: var(--contact-accent); font-size: 12px; }
   .contact-location { background: var(--contact-bg); }
-  .location-map { position: relative; left: 50%; width: 100vw; max-width: 100vw; height: clamp(520px, 78vh, 900px); margin-left: -50vw; overflow: hidden; background: #07182a; }
+  .location-map { position: relative; left: auto; width: 100vw; max-width: none; height: clamp(600px, 88vh, 1000px); margin-left: calc(50% - 50vw); overflow: hidden; background: #07182a; }
   .location-map-preview { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; background: #07182a; cursor: pointer; }
-  .location-map-preview img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; background: #07182a; transition: opacity .3s ease; }
+  .location-map-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #07182a; transition: opacity .3s ease; }
   .location-map-preview:hover img, .location-map-preview:focus-visible img { opacity: .88; }
   .map-preview-action { position: absolute; right: 28px; bottom: 28px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 19px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; background: rgba(5,18,34,.82); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; backdrop-filter: blur(10px); }
-  .location-map iframe { display: block; width: 100%; min-width: 100vw; height: 100%; min-height: clamp(520px, 78vh, 900px); border: 0; filter: saturate(.82); }
+  .location-map iframe { position: absolute; inset: 0; display: block; width: 100%; min-width: 0; height: 100%; min-height: 0; border: 0; filter: saturate(.82); }
   .location-map-preview:focus-visible { outline: 3px solid var(--contact-cyan); outline-offset: -5px; }
   .location-caption { display: flex; width: min(1200px, calc(100% - 64px)); align-items: center; justify-content: space-between; gap: 30px; margin: 0 auto; padding: 28px 0 54px; }
   .location-caption > div { max-width: 720px; }
@@ -299,7 +299,7 @@ import FinalCTA from '../components/FinalCTA.astro';
     .contact-form { gap: 25px; padding: 20px 16px; border-radius: 15px; }
     .form-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .form-full { grid-column: auto; }
-    .location-map { height: 72vh; min-height: 480px; max-height: 760px; }
+    .location-map { width: 100vw; height: 82vh; min-height: 560px; max-height: 900px; margin-left: calc(50% - 50vw); }
     .location-caption { width: calc(100% - 36px); align-items: flex-start; flex-direction: column; padding: 24px 0 40px; }
   }
   @media (prefers-reduced-motion: reduce) {
