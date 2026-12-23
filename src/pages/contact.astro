@@ -235,7 +235,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   .form-step { display: grid; gap: 18px; }
   .form-step h3 { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--contact-ink); font-size: 16px; font-weight: 750; }
   .form-step h3 > span { color: var(--contact-cyan); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
-  .form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 14px; }
   .form-grid label, .message-field { display: grid; min-width: 0; gap: 8px; }
   .form-grid label > span, .message-field > span, .enquiry-fieldset legend { color: var(--contact-muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
   .form-grid input, .message-field textarea { width: 100%; min-width: 0; min-height: 50px; box-sizing: border-box; border: 1px solid var(--contact-line); border-radius: 9px; outline: 0; background: var(--contact-bg); color: var(--contact-ink); padding: 13px 14px; font: 400 13px/1.5 Inter, sans-serif; transition: border-color .2s, box-shadow .2s; }
