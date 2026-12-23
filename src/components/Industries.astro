@@ -2,9 +2,12 @@
 import { INDUSTRIES } from '../data/homepage';
 
 const INDUSTRY_HOVER_IMAGES: Record<string, string> = {
-  'industry-defence': '/images/bg-overlay-1.png',
-  'industry-industrial': '/images/bg-overlay-2.png',
-  'industry-mobility': '/images/bg-overlay-3.png',
+  'industry-aerospace': '/images/aerospace.jpg',
+  'industry-defence': '/images/defence.jpg',
+  'industry-industrial': '/images/industrial.jpg',
+  'industry-unmanned': '/images/unmaned.png',
+  'industry-mobility': '/images/mobility.png',
+  'industry-energy': '/images/energy.jpg',
 };
 
 const INDUSTRY_IMAGES: Record<string, string> = {
@@ -29,7 +32,7 @@ const INDUSTRY_IMAGES: Record<string, string> = {
       <div class="industry-backdrop absolute inset-0" data-backdrop={ind.id}>
         <div
           class="industry-photo w-full h-full"
-          style={{ backgroundImage: `url('${INDUSTRY_HOVER_IMAGES[ind.id] ?? `/images/${ind.background}-900.jpg` }')` }}
+          style={{ backgroundImage: `url('${INDUSTRY_HOVER_IMAGES[ind.id]}')` }}
         ></div>
         <div class="industry-vignette absolute inset-0"></div>
       </div>
