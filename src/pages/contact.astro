@@ -151,8 +151,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   const mapPreview = mapContainer?.querySelector<HTMLButtonElement>('.location-map-preview');
   mapPreview?.addEventListener('click', () => {
     if (!mapContainer) return;
-    const previewHeight = mapPreview?.getBoundingClientRect().height ?? 0;
-    if (previewHeight > 0) mapContainer.style.height = `${previewHeight}px`;
+    mapContainer.style.height = '340px';
     const map = document.createElement('iframe');
     map.title = 'Interactive map showing ZEPCO Technologies, Bikasipura Main Road, Bengaluru';
     map.src = 'https://www.google.com/maps?q=Zepco+Technologies+Private+Limited%2C+Ground+Floor%2C+Survey+No+19%2F3%2C+Bikasipura+Main+Road%2C+JC+Industrial+Estate%2C+Bengaluru+560062&z=20&t=k&output=embed';
