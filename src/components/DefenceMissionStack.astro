@@ -31,38 +31,39 @@ const steps = [
 </section>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap');
-
   .mission-stack-section {
-    --mission-orange: #b93d0a;
-    --mission-ink: #0b0f14;
-    --mission-muted: #4b5563;
-    --mission-line: #d7dce3;
+    --mission-accent: #018AC1;
+    --mission-bg: #03091A;
+    --mission-card: #060F26;
+    --mission-card-alt: #0C1B38;
+    --mission-ink: #FFFFFF;
+    --mission-muted: #B7C5D8;
+    --mission-line: rgba(139, 155, 180, .22);
     padding: 104px 0 116px;
-    background: #f2f4f7;
+    background: var(--mission-bg);
     color: var(--mission-ink);
-    font-family: 'Barlow', Inter, sans-serif;
+    font-family: 'Inter', sans-serif;
   }
   .mission-stack-wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
   .mission-stack-kicker, .mission-stack-label {
     margin: 0 0 14px;
-    color: var(--mission-orange);
+    color: var(--mission-accent);
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 650;
     letter-spacing: .16em;
     line-height: 1.5;
     text-transform: uppercase;
   }
   .mission-stack-section h2, .mission-stack-card h3 {
     margin: 0;
-    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-    font-weight: 700;
-    line-height: .98;
-    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -.055em;
   }
-  .mission-stack-section h2 { max-width: 900px; font-size: clamp(42px, 6vw, 76px); letter-spacing: -.025em; }
-  .mission-stack-section h2 em, .mission-stack-card h3 em { color: var(--mission-orange); font-style: normal; }
-  .mission-stack-intro { max-width: 680px; margin: 22px 0 36px; color: var(--mission-muted); font-size: 17px; line-height: 1.65; }
+  .mission-stack-section h2 { max-width: 900px; font-size: clamp(38px, 5.7vw, 72px); }
+  .mission-stack-section h2 em, .mission-stack-card h3 em { color: var(--mission-accent); font-style: normal; }
+  .mission-stack-intro { max-width: 680px; margin: 22px 0 36px; color: var(--mission-muted); font-size: 16px; line-height: 1.75; }
   .mission-stack-list { position: relative; padding-bottom: 8px; }
   .mission-stack-card {
     position: sticky;
@@ -76,22 +77,40 @@ const steps = [
     margin: 0 0 22px;
     padding: clamp(26px, 4vw, 48px);
     border: 1px solid var(--mission-line);
-    background: #fff;
-    box-shadow: 0 -10px 28px rgba(11, 15, 20, .08);
+    background: var(--mission-card);
+    color: var(--mission-ink);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, .16);
   }
-  .mission-stack-card.is-dark { border-color: #2a323d; background: #0b0f14; color: #fff; }
+  .mission-stack-card:nth-child(even) { background: var(--mission-card-alt); }
   .mission-stack-card-heading { min-width: 0; }
   .mission-stack-label { margin-bottom: 20px; }
-  .mission-stack-card h3 { max-width: 520px; font-size: clamp(30px, 4vw, 52px); letter-spacing: -.02em; }
-  .mission-stack-card-detail p { margin: 0 0 20px; color: var(--mission-muted); font-size: 16px; line-height: 1.7; }
-  .mission-stack-card.is-dark .mission-stack-card-detail p { color: #b8c0cc; }
-  .mission-stack-card-detail a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; transition: gap .2s, color .2s; }
-  .mission-stack-card-detail a:hover { gap: 17px; color: var(--mission-orange); }
-  .mission-stack-card-detail a span { color: var(--mission-orange); }
+  .mission-stack-card h3 { max-width: 520px; font-size: clamp(30px, 4vw, 52px); }
+  .mission-stack-card-detail p { margin: 0 0 20px; color: var(--mission-muted); font-size: 15px; line-height: 1.8; }
+  .mission-stack-card-detail a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--mission-ink); font-size: 14px; font-weight: 650; text-decoration: none; transition: gap .2s, color .2s; }
+  .mission-stack-card-detail a:hover { gap: 17px; color: var(--mission-accent); }
+  .mission-stack-card-detail a span { color: var(--mission-accent); }
+
+  html[data-theme='light'] .mission-stack-section {
+    --mission-bg: #F0F7FC;
+    --mission-card: #FFFFFF;
+    --mission-card-alt: #F8FBFE;
+    --mission-ink: #111111;
+    --mission-muted: #5F6F80;
+    --mission-line: rgba(3, 9, 26, .13);
+  }
+  html[data-theme='dark'] .mission-stack-section {
+    --mission-bg: #03091A;
+    --mission-card: #060F26;
+    --mission-card-alt: #0C1B38;
+    --mission-ink: #FFFFFF;
+    --mission-muted: #B7C5D8;
+    --mission-line: rgba(139, 155, 180, .22);
+  }
+
   @media (max-width: 760px) {
     .mission-stack-section { padding: 76px 0 84px; }
     .mission-stack-wrap { width: min(100% - 32px, 600px); }
-    .mission-stack-intro { margin: 16px 0 26px; font-size: 15px; }
+    .mission-stack-intro { margin: 16px 0 26px; font-size: 14px; }
     .mission-stack-card {
       top: calc(70px + var(--stack-index) * 8px);
       grid-template-columns: 1fr;
@@ -103,7 +122,7 @@ const steps = [
     .mission-stack-label { margin-bottom: 12px; font-size: 10px; }
     .mission-stack-card h3 { font-size: clamp(30px, 8vw, 42px); }
     .mission-stack-card-detail p { margin-bottom: 12px; font-size: 14px; }
-    .mission-stack-card-detail a { min-height: 36px; font-size: 14px; }
+    .mission-stack-card-detail a { min-height: 36px; font-size: 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .mission-stack-card-detail a { transition: none; }
