@@ -70,10 +70,6 @@ import FinalCTA from '../components/FinalCTA.astro';
           <p class="contact-kicker"><span></span> Start a Conversation</p>
           <h2 id="conversation-title">Talk to <em>an Engineer</em></h2>
           <p>Share your requirements with our team. We’ll help connect you with the right engineering contact.</p>
-          <div class="aside-note">
-            <span class="aside-note-mark" aria-hidden="true">↗</span>
-            <div><strong>Direct communication</strong><span>Choose the enquiry category that best describes your requirement.</span></div>
-          </div>
         </aside>
 
         <form id="contact-form" class="contact-form">
@@ -223,10 +219,11 @@ import FinalCTA from '../components/FinalCTA.astro';
   .contact-card strong { padding-right: 12px; overflow-wrap: anywhere; font-size: clamp(12px, 1.1vw, 15px); line-height: 1.4; }
   .card-arrow { position: absolute; top: 24px; right: 22px; color: var(--contact-cyan); font-size: 16px; }
   .contact-conversation { padding: 104px 0; background: var(--contact-soft); }
-  .conversation-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 38px; align-items: start; }
-  .conversation-aside { position: static; padding-top: 0; }
-  .conversation-aside h2 { max-width: 430px; margin-bottom: 18px; font-size: clamp(38px, 4.3vw, 56px); }
-  .conversation-aside > p:not(.contact-kicker) { max-width: 410px; margin: 0; color: var(--contact-muted); font-size: 16px; line-height: 1.75; }
+  .conversation-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 38px; align-items: start; }
+  .conversation-aside { grid-column: 1 / -1; position: static; padding-top: 0; }
+  .contact-form { grid-column: 1 / -1; }
+  .conversation-aside h2 { max-width: none; margin-bottom: 18px; font-size: clamp(38px, 4.3vw, 56px); }
+  .conversation-aside > p:not(.contact-kicker) { max-width: none; margin: 0; color: var(--contact-muted); font-size: 16px; line-height: 1.75; }
   .aside-note { display: flex; gap: 14px; align-items: center; margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--contact-line); }
   .aside-note-mark { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 50%; background: rgba(2,173,226,.12); color: var(--contact-cyan); font-size: 20px; }
   .aside-note div { display: grid; gap: 4px; }
