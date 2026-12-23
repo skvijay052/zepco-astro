@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { products as catalogueProducts } from '../data/products';
 import ProductVisual from '../components/ProductVisual.astro';
+import DefenceHero from '../components/DefenceHero.astro';
 
 const capabilities = [
   { id:'power', n:'01', title:'Mission-critical power conversion', eyebrow:'POWER ELECTRONICS', desc:'Indigenous, ruggedised power electronics for demanding applications including radar, communications and other mission-critical defence systems. ZEPCO develops conversion technologies around the needs of the wider platform.', tags:['AC-DC power supplies','DC-DC converters','DC-AC inverters','Rectifiers'], image:'/images/photo-1518770660439-4636190af475-450.jpg', alt:'Advanced electronic circuitry and power components' },
@@ -46,36 +47,7 @@ const applications = [
 <BaseLayout title="Defence Technologies & Mission-Critical Power Electronics | ZEPCO" description="Explore ZEPCO's defence-focused power electronics, electric propulsion, embedded electronics and engineering capabilities for demanding mission-critical systems.">
   <Navbar />
   <main id="main-content" tabindex="-1" class="defence-page">
-    <section class="d-hero" aria-label="ZEPCO Defence">
-      <div class="d-hero-shade" aria-hidden="true"></div>
-      <div class="d-hero-grid" aria-hidden="true"></div>
-      <div class="d-wrap d-hero-layout">
-        <div class="d-hero-copy">
-          <p class="d-kicker"><i></i><span>Zepco Technologies / Defence</span></p>
-          <h1>Engineering for <em>mission-critical</em> performance.</h1>
-          <p class="d-lead">Indigenous power electronics, electric propulsion and engineering capabilities for demanding defence and aerospace applications.</p>
-          <a class="d-button" href="#capabilities">Explore Capabilities <b aria-hidden="true">↘</b></a>
-        </div>
-        <div class="d-radar-wrap" aria-label="Radar illustration representing ZEPCO defence technologies">
-          <div class="d-radar" aria-hidden="true">
-            <span class="d-radar-ring d-radar-ring-outer"></span>
-            <span class="d-radar-ring d-radar-ring-middle"></span>
-            <span class="d-radar-ring d-radar-ring-inner"></span>
-            <span class="d-radar-cross d-radar-cross-x"></span>
-            <span class="d-radar-cross d-radar-cross-y"></span>
-            <span class="d-radar-sweep"></span>
-            <span class="d-radar-dot d-radar-dot-one"></span>
-            <span class="d-radar-dot d-radar-dot-two"></span>
-            <span class="d-radar-dot d-radar-dot-three"></span>
-            <span class="d-radar-core"></span>
-          </div>
-          <span class="d-radar-tag d-radar-tag-one">Radar &amp; comms</span>
-          <span class="d-radar-tag d-radar-tag-two">Unmanned platforms</span>
-          <span class="d-radar-tag d-radar-tag-three">Power conversion</span>
-        </div>
-      </div>
-      <a class="d-scroll" href="#overview"><i aria-hidden="true"></i><span>Scroll to explore</span><b>01 / 07</b></a>
-    </section>
+    <DefenceHero />
 
     <section class="d-overview" id="overview" data-reveal>
       <div class="d-wrap">
