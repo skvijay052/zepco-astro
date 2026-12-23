@@ -47,7 +47,6 @@ const applications = [
   <Navbar />
   <main id="main-content" tabindex="-1" class="defence-page">
     <section class="d-hero" aria-label="ZEPCO Defence">
-      <img class="d-hero-image" src="/images/photo-1564410267841-915d8e4d71ea-900.jpg" alt="" fetchpriority="high" />
       <div class="d-hero-shade" aria-hidden="true"></div>
       <div class="d-hero-grid" aria-hidden="true"></div>
       <div class="d-wrap d-hero-layout">
@@ -868,5 +867,43 @@ html[data-theme='light'] .defence-page .d-cap-story-panel h3{color:#14263a}
   .defence-page .d-cap-story-panel,
   .defence-page .d-cap-rail-line i{transition:none!important}
 }
+
+
+/* Hero only: use the same deep-blue treatment in both site themes, without a background photo. */
+.defence-page .d-hero{
+  background:#061A35!important;
+  color:#fff!important;
+}
+.defence-page .d-hero-image{display:none!important}
+.defence-page .d-hero-shade{
+  background:linear-gradient(90deg,rgba(6,26,53,.98),rgba(6,26,53,.92) 52%,rgba(6,26,53,.84))!important;
+}
+.defence-page .d-hero-grid{
+  opacity:.2!important;
+  background-image:linear-gradient(rgba(8,169,214,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(8,169,214,.13) 1px,transparent 1px)!important;
+}
+.defence-page .d-hero h1{color:#fff!important}
+.defence-page .d-hero h1 em{color:#08A9D6!important;text-shadow:0 0 30px rgba(8,169,214,.16)!important}
+.defence-page .d-lead{color:rgba(255,255,255,.78)!important}
+.defence-page .d-kicker{color:#08A9D6!important}
+.defence-page .d-kicker i{background:#08A9D6!important;box-shadow:0 0 12px rgba(8,169,214,.4)!important}
+.defence-page .d-button{background:#087eae!important;color:#fff!important}
+.defence-page .d-scroll,.defence-page .d-hero-index{color:rgba(255,255,255,.72)!important}
+.defence-page .d-scroll i{background:#08A9D6!important}
+.defence-page .d-scroll b{color:#08A9D6!important}
+.defence-page .d-radar-tag{
+  background:rgba(3,16,35,.82)!important;
+  color:rgba(255,255,255,.88)!important;
+  border-color:rgba(8,169,214,.35)!important;
+}
+.defence-page .d-radar{border-color:rgba(8,169,214,.25)!important}
+html[data-theme='light'] .defence-page .d-hero,
+html[data-theme='dark'] .defence-page .d-hero{background:#061A35!important;color:#fff!important}
+html[data-theme='light'] .defence-page .d-hero h1,
+html[data-theme='dark'] .defence-page .d-hero h1{color:#fff!important}
+html[data-theme='light'] .defence-page .d-lead,
+html[data-theme='dark'] .defence-page .d-lead{color:rgba(255,255,255,.78)!important}
+html[data-theme='light'] .defence-page .d-radar-tag,
+html[data-theme='dark'] .defence-page .d-radar-tag{background:rgba(3,16,35,.82)!important;color:rgba(255,255,255,.88)!important}
 
 </style>
