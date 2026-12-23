@@ -74,14 +74,10 @@ const categoryIcons: Record<string, string> = {
                 ))}
               </div>
               <aside class="mega-promo">
-                <div class="mega-promo-image" aria-hidden="true"></div>
-                <div class="mega-promo-content">
-                  <span class="mega-promo-kicker">ZEPCO TECHNOLOGIES</span>
-                  <h3>Powering<br />Innovation</h3>
-                  <p>Reliable. Efficient. Future-Ready.</p>
-                  <a href="/technology" class="mega-promo-cta">Learn More <span aria-hidden="true">→</span></a>
-                </div>
-              </aside>
+                <h3>Power Conversion, Designed And Made In India</h3>
+                <p>AC-DC, DC-DC and DC-AC conversion, rectifiers, programmable supplies and amplifiers for demanding applications.</p>
+                <a class="mega-promo-cta" href="/technology">Explore Capabilities <span aria-hidden="true">→</span></a>
+              </aside>      </aside>
             </div>
           </div>
         </details>
@@ -249,195 +245,273 @@ const categoryIcons: Record<string, string> = {
     .mega-menu-layout, .mega-category-button, .mega-capability-card, .nav-link::after { animation: none; transition: none; }
   }
 
-  /* Mega menu visual refresh based on the uploaded Defence reference.
-     Keeps the existing navigation data, links, tabs and interactions intact. */
+
+  /* Mega menu: faithfully reproduce the three-column menu in testing/Defence _ Zepco Technologies.html */
   .desktop .mega-menu-panel {
-    width: min(1240px, calc(100vw - 48px));
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    width: 100%;
+    max-width: none;
     padding: 0;
-    border: 1px solid rgba(1,138,193,.22);
-    border-top: 2px solid #018AC1;
-    border-radius: 0;
-    background: var(--color-navy-950, #03091A);
-    box-shadow: 0 28px 64px rgba(3,9,26,.28);
-    overflow: hidden;
+    border: 0;
+    transform: none;
+    background: var(--color-navy-950, #060F1E);
+    box-shadow: 0 32px 60px -30px rgba(0,0,0,.55);
   }
   .mega-menu-layout {
-    grid-template-columns: minmax(225px,.9fr) minmax(0,1.5fr) minmax(235px,1fr);
-    min-height: 390px;
-    max-height: min(76vh,650px);
+    display: grid;
+    grid-template-columns: minmax(230px,.9fr) 1.5fr minmax(240px,1fr);
+    gap: 0;
+    max-width: 1200px;
+    min-height: 0;
+    max-height: min(78vh,680px);
+    margin: 0 auto;
+    padding: 0 clamp(18px,4vw,40px);
+    overflow: auto;
     border: 0;
     border-radius: 0;
+    border-top: 0;
     background: transparent;
     box-shadow: none;
-    color: var(--color-slate-blue, #D5E0ED);
+    color: var(--color-slate-blue, #F4F7FB);
     animation: mega-enter .22s ease both;
   }
   .mega-category-column {
-    padding: 1.65rem 1.25rem;
-    background: rgba(1,138,193,.07);
-    border-right: 1px solid rgba(139,155,180,.2);
+    padding: 28px 28px 28px 0;
+    border: 0;
+    border-right: 1px solid rgba(130,170,215,.18);
+    background: transparent;
   }
   .mega-category-column > .mega-eyebrow {
-    margin-bottom: 1rem;
-    color: #018AC1;
-    font-size: .68rem;
+    margin: 0 0 8px;
+    color: var(--color-slate-blue, #A3B3C9);
+    font-size: .72rem;
+    font-weight: 400;
     letter-spacing: .16em;
-  }
-  .mega-category-list { gap: .65rem; }
-  .mega-category-button {
-    grid-template-columns: 38px minmax(0,1fr) 18px;
-    min-height: 72px;
-    padding: .8rem .85rem;
-    border: 1px solid rgba(139,155,180,.17);
-    border-left: 3px solid transparent;
-    border-radius: 0;
-    background: rgba(255,255,255,.025);
-    color: var(--color-slate-blue, #D5E0ED);
-    font-size: .84rem;
-    font-weight: 650;
-    transform: none;
-  }
-  .mega-category-button:hover {
-    background: rgba(1,138,193,.11);
-    border-color: rgba(1,138,193,.35);
-    transform: none;
-  }
-  .mega-category-button.active {
-    background: rgba(1,138,193,.16);
-    border-color: rgba(1,138,193,.35);
-    border-left-color: #018AC1;
-    color: #fff;
-    box-shadow: none;
-  }
-  .mega-category-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 0;
-    background: rgba(1,138,193,.13);
-  }
-  .mega-category-arrow { color: #018AC1; }
-  .mega-content-area {
-    padding: 1.75rem 1.8rem;
-    background: transparent;
-  }
-  .mega-content-heading {
-    margin-bottom: 1rem;
-    padding-bottom: 1.1rem;
-    border-bottom: 1px solid rgba(139,155,180,.2);
-  }
-  .mega-content-heading .mega-eyebrow {
-    color: #018AC1;
-    font-size: .65rem;
-    letter-spacing: .16em;
-  }
-  .mega-content-heading h3 {
-    color: var(--color-white, #fff);
-    font-size: 1.35rem;
-    letter-spacing: 0;
-  }
-  .mega-capability-count {
-    border-radius: 0;
-    background: rgba(1,138,193,.12);
-    color: #8FB6D0;
-    font-size: .64rem;
-  }
-  .mega-product-list { grid-template-columns: 1fr; gap: .25rem; }
-  .mega-capability-card {
-    min-height: 54px;
-    padding: .55rem .65rem;
-    border: 1px solid transparent;
-    border-radius: 0;
-    background: transparent;
-    color: var(--color-slate-blue, #D5E0ED);
-    font-size: .82rem;
-    font-weight: 550;
-    box-shadow: none;
-    transform: none;
-  }
-  .mega-capability-card:hover {
-    border-color: rgba(1,138,193,.24);
-    background: rgba(1,138,193,.09);
-    color: #55B9E7;
-    box-shadow: none;
-    transform: none;
-  }
-  .mega-capability-icon {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px;
-    border-radius: 0;
-    background: rgba(1,138,193,.14);
-    color: #38A9D8;
-  }
-  .mega-capability-icon svg { width: 19px; height: 19px; }
-  .mega-card-arrow { color: #018AC1; }
-  .mega-mobility-columns { gap: 1rem; }
-  .mega-mobility-group .mega-subgroup {
-    margin-bottom: .5rem;
-    padding: .65rem .7rem;
-    border-radius: 0;
-    background: rgba(1,138,193,.12);
-    color: #55B9E7;
-    font-size: .68rem;
-    letter-spacing: .08em;
     text-transform: uppercase;
   }
-  .mega-mobility-list { gap: .25rem; }
-  .mega-promo {
-    min-height: 100%;
-    border-left: 1px solid rgba(139,155,180,.2);
-    background: #061A35;
-  }
-  .mega-promo-image {
-    background-image: linear-gradient(180deg,rgba(3,9,26,.08),rgba(3,9,26,.94)),linear-gradient(120deg,rgba(1,138,193,.4),rgba(8,169,214,.1)),url('/images/technology-hero.png');
-  }
-  .mega-promo-content { padding: 1.8rem 1.55rem; }
-  .mega-promo-kicker { color: #55B9E7; font-size: .62rem; letter-spacing: .17em; }
-  .mega-promo-content h3 { font-size: 1.8rem; letter-spacing: 0; }
-  .mega-promo-content p { font-size: .82rem; }
-  .mega-promo-cta {
-    min-height: 42px;
-    padding: 0 1rem;
+  .mega-category-list { display:flex; flex-direction:column; gap:12px; }
+  .mega-category-button {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid rgba(130,170,215,.18);
+    border-left: 3px solid transparent;
     border-radius: 0;
-    border-color: rgba(1,138,193,.65);
-    color: #fff;
+    background: #0A1B30;
+    color: #F4F7FB;
+    cursor: pointer;
+    text-align: left;
+    font: inherit;
+    transition: background .2s,color .2s,border-color .2s;
   }
-  .mega-promo-cta:hover { border-color: #018AC1; background: #018AC1; }
-  :global(html[data-theme='light']) .mega-menu-layout {
-    background: #fff;
-    color: #18334F;
+  .mega-category-button:hover { background: #10243B; }
+  .mega-category-button.active {
+    background: color-mix(in srgb,#0879B8 18%,#0A1B30);
+    border-left-color: #4BB8F0;
+    box-shadow: none;
+    color: #F4F7FB;
   }
-  :global(html[data-theme='light']) .mega-category-column { background: #EFF6FA; border-color: #D8E5EF; }
-  :global(html[data-theme='light']) .mega-category-button { background: rgba(255,255,255,.72); border-color: #DCE7F0; color: #314966; }
-  :global(html[data-theme='light']) .mega-category-button:hover { background: #E5F1F8; border-color: #B8D7E8; }
-  :global(html[data-theme='light']) .mega-category-button.active { background: #E2F1F8; border-color: #B8D7E8; border-left-color: #018AC1; color: #08233C; }
-  :global(html[data-theme='light']) .mega-category-icon { background: #fff; }
-  :global(html[data-theme='light']) .mega-content-area { background: #fff; }
-  :global(html[data-theme='light']) .mega-content-heading { border-color: #E2EAF1; }
-  :global(html[data-theme='light']) .mega-content-heading h3 { color: #102B45; }
-  :global(html[data-theme='light']) .mega-capability-card { color: #29445F; }
-  :global(html[data-theme='light']) .mega-capability-card:hover { background: #F0F7FC; border-color: #D2E6F1; color: #0877B3; }
-  :global(html[data-theme='light']) .mega-promo { border-color: #D8E5EF; }
-  @media (max-width: 1199px) and (min-width: 768px) {
-    .desktop .mega-menu-panel { width: calc(100vw - 32px); }
-    .mega-menu-layout { grid-template-columns: 205px minmax(0,1fr); }
-    .mega-promo { border-left: 0; border-top: 1px solid rgba(139,155,180,.2); }
+  .mega-category-name { display:flex; flex-direction:column; gap:2px; }
+  .mega-category-button .mega-category-name { font-size:1rem; font-weight:700; }
+  .mega-category-button .mega-category-name::after {
+    content: attr(data-description);
+    color: #A3B3C9;
+    font-size:.8rem;
+    font-weight:400;
+    line-height:1.4;
   }
-  @media (max-width: 767px) {
-    .mobile .mega-menu-layout { background: #fff; border: 1px solid rgba(1,138,193,.22); border-radius: 0; }
-    .mobile .mega-category-column { background: #EFF6FA; }
-    .mobile .mega-category-button { min-height: 48px; border-radius: 0; }
-    .mobile .mega-content-area { background: #fff; }
-    .mobile .mega-capability-card { min-height: 50px; border-radius: 0; }
-    .mobile .mega-promo { display: none; }
+  .mega-category-icon {
+    display:none;
   }
-  :global(html[data-theme='dark']) .mobile .mega-menu-layout { background: #060F26; }
-  :global(html[data-theme='dark']) .mobile .mega-category-column { background: #081528; }
-  :global(html[data-theme='dark']) .mobile .mega-category-button { background: rgba(255,255,255,.025); color: #D5E0ED; }
-  :global(html[data-theme='dark']) .mobile .mega-category-button.active { background: rgba(1,138,193,.16); color: #fff; }
-  :global(html[data-theme='dark']) .mobile .mega-content-area { background: #060F26; }
-  :global(html[data-theme='dark']) .mobile .mega-capability-card { color: #D5E0ED; }
-
+  .mega-category-arrow {
+    display:grid;
+    width:20px;
+    height:20px;
+    place-items:center;
+    flex:none;
+    color:#A3B3C9;
+    font-size:1.1rem;
+  }
+  .mega-category-button.active .mega-category-arrow,
+  .mega-category-button:hover .mega-category-arrow { color:#4BB8F0; }
+  .mega-content-area {
+    min-width:0;
+    padding:24px 32px;
+    overflow-y:auto;
+    background:transparent;
+  }
+  .mega-content-panel[hidden] { display:none; }
+  .mega-content-heading {
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    gap:.7rem;
+    margin:0 0 1.1rem;
+    padding:0 0 1rem;
+    border-bottom:1px solid rgba(130,170,215,.18);
+  }
+  .mega-content-heading .mega-eyebrow {
+    margin:0 0 .35rem;
+    color:#4BB8F0;
+    font-size:.72rem;
+    letter-spacing:.16em;
+  }
+  .mega-content-heading h3 {
+    margin:0;
+    color:#F4F7FB;
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:0;
+  }
+  .mega-capability-count {
+    flex:none;
+    padding:.35rem .55rem;
+    border-radius:0;
+    background:transparent;
+    color:#A3B3C9;
+    font-size:.6rem;
+  }
+  .mega-product-list { display:grid; grid-template-columns:1fr; gap:0; list-style:none; margin:0; padding:0; }
+  .mega-capability-card {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    min-height:0;
+    padding:9px 12px;
+    border:0;
+    border-radius:0;
+    margin:0;
+    background:transparent;
+    color:#F4F7FB;
+    font-size:.9rem;
+    font-weight:400;
+    letter-spacing:.01em;
+    text-decoration:none;
+    box-shadow:none;
+    transform:none;
+    transition:background .18s,color .18s;
+  }
+  .mega-capability-card:hover {
+    border:0;
+    background:#0A1B30;
+    color:#4BB8F0;
+    box-shadow:none;
+    transform:none;
+  }
+  .mega-capability-icon {
+    display:grid;
+    width:38px;
+    height:38px;
+    flex:0 0 38px;
+    place-items:center;
+    border-radius:0;
+    background:color-mix(in srgb,#0879B8 16%,transparent);
+    color:#4BB8F0;
+  }
+  .mega-capability-icon svg { width:20px; height:20px; }
+  .mega-card-arrow { margin-left:auto; color:#4BB8F0; }
+  .mega-mobility-columns { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+  .mega-mobility-group .mega-subgroup {
+    margin:18px 0 6px;
+    padding:0;
+    border-radius:0;
+    background:transparent;
+    color:#4BB8F0;
+    font-size:.72rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .mega-mobility-list { display:grid; grid-template-columns:1fr; gap:0; list-style:none; margin:0; padding:0; }
+  .mega-promo {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    min-height:100%;
+    padding:28px 0 28px 32px;
+    border:0;
+    border-left:1px solid rgba(130,170,215,.18);
+    background:transparent;
+    color:#F4F7FB;
+  }
+  .mega-promo h3 {
+    margin:0 0 12px;
+    color:#F4F7FB;
+    font-size:1.3rem;
+    font-weight:700;
+    line-height:1.2;
+    letter-spacing:0;
+  }
+  .mega-promo p {
+    margin:0 0 18px;
+    color:#A3B3C9;
+    font-size:.92rem;
+    line-height:1.6;
+  }
+  .mega-promo-cta {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    color:#4BB8F0;
+    font-size:.88rem;
+    font-weight:700;
+    text-decoration:none;
+  }
+  .mega-promo-cta:hover { color:#F4F7FB; background:transparent; }
+  .mega-promo-cta span {
+    display:grid;
+    width:30px;
+    height:30px;
+    place-items:center;
+    border:1px solid #4BB8F0;
+    border-radius:50%;
+  }
+  :global(html[data-theme='light']) .desktop .mega-menu-panel { background:#fff; }
+  :global(html[data-theme='light']) .mega-category-column { border-color:rgba(10,60,100,.15); }
+  :global(html[data-theme='light']) .mega-category-column > .mega-eyebrow { color:#4A5A70; }
+  :global(html[data-theme='light']) .mega-category-button { background:#F4F9FC; border-color:rgba(10,60,100,.15); color:#0B1220; }
+  :global(html[data-theme='light']) .mega-category-button:hover { background:#EFF6FA; }
+  :global(html[data-theme='light']) .mega-category-button.active { background:color-mix(in srgb,#0877B3 12%,#F4F9FC); border-left-color:#0877B3; color:#0B1220; }
+  :global(html[data-theme='light']) .mega-category-button .mega-category-name::after { color:#4A5A70; }
+  :global(html[data-theme='light']) .mega-category-arrow { color:#7890aa; }
+  :global(html[data-theme='light']) .mega-content-area { background:transparent; }
+  :global(html[data-theme='light']) .mega-content-heading { border-color:rgba(10,60,100,.15); }
+  :global(html[data-theme='light']) .mega-content-heading h3 { color:#0B1220; }
+  :global(html[data-theme='light']) .mega-capability-count { color:#4A5A70; }
+  :global(html[data-theme='light']) .mega-capability-card { color:#0B1220; }
+  :global(html[data-theme='light']) .mega-capability-card:hover { background:#F4F9FC; color:#0877B3; }
+  :global(html[data-theme='light']) .mega-promo { border-color:rgba(10,60,100,.15); color:#0B1220; }
+  :global(html[data-theme='light']) .mega-promo h3 { color:#0B1220; }
+  :global(html[data-theme='light']) .mega-promo p { color:#4A5A70; }
+  @media (max-width:820px) {
+    .desktop .mega-menu-panel { position:static; width:100%; box-shadow:none; }
+    .mega-menu-layout { grid-template-columns:1fr; padding:0; max-height:70vh; overflow:auto; }
+    .mega-category-column { padding:12px 0; border-right:0; border-bottom:1px solid rgba(130,170,215,.18); }
+    .mega-category-list { flex-direction:row; flex-wrap:wrap; gap:8px; }
+    .mega-category-button { width:auto; min-height:0; padding:10px 14px; }
+    .mega-category-button .mega-category-name::after { display:none; }
+    .mega-content-area { padding:12px 0; }
+    .mega-promo { padding:16px 0; border-left:0; border-top:1px solid rgba(130,170,215,.18); }
+    .mega-mobility-columns { grid-template-columns:1fr; }
+    .mobile .mega-menu-layout { background:transparent; border:0; border-radius:0; }
+  }
+  :global(html[data-theme='dark']) .mobile .mega-category-column { border-color:rgba(130,170,215,.18); }
+  :global(html[data-theme='dark']) .mobile .mega-content-area { background:transparent; }
+  :global(html[data-theme='dark']) .mobile .mega-promo { border-color:rgba(130,170,215,.18); }
+  @media (prefers-reduced-motion:reduce) { .mega-menu-layout,.mega-category-button,.mega-capability-card { animation:none; transition:none; } }
 </style>
 <script>
   const closeMegaMenus = (except?: HTMLDetailsElement) => {
