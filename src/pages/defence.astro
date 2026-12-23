@@ -93,15 +93,21 @@ const applications = [
     </section>
 
     <section class="d-capabilities" id="capabilities">
-      <div class="d-wrap">
-        <div class="d-heading-split d-cap-heading" data-reveal><div><p class="d-eyebrow">02 / ENGINEERING CAPABILITIES</p><h2>Technology built<br />around the <em>mission.</em></h2></div><p>Six connected engineering disciplines. One mission-led approach — shaped around operating environments, platform constraints and performance requirements.</p></div>
-        <div class="d-cap-card-grid">
-          <article class="d-cap-card" data-reveal><span class="d-cap-icon" aria-hidden="true">⌖</span><small>01 / MISSION-LED</small><h3>Mission-First Engineering</h3><p>Start with the operating context, platform constraints and mission requirements — then engineer the right solution.</p><a href="/contact">Discuss application <b>↗</b></a></article>
-          <article class="d-cap-card" data-reveal><span class="d-cap-icon" aria-hidden="true">⌁</span><small>02 / POWER SYSTEMS</small><h3>Indigenous Power Conversion</h3><p>Ruggedised conversion technologies for radar, communications and other mission-critical electronic systems.</p><a href="/contact">Discuss power needs <b>↗</b></a></article>
-          <article class="d-cap-card" data-reveal><span class="d-cap-icon" aria-hidden="true">◉</span><small>03 / PROPULSION</small><h3>Electric Propulsion</h3><p>High-performance motors, electronic speed controllers and motor-control solutions for demanding platforms.</p><a href="/contact">Discuss propulsion <b>↗</b></a></article>
-          <article class="d-cap-card" data-reveal><span class="d-cap-icon" aria-hidden="true">⌘</span><small>04 / CONTROL</small><h3>Embedded Electronics</h3><p>Embedded control electronics that support platform functionality, coordination and dependable integration.</p><a href="/contact">Discuss embedded systems <b>↗</b></a></article>
-          <article class="d-cap-card" data-reveal><span class="d-cap-icon" aria-hidden="true">◇</span><small>05 / ARCHITECTURE</small><h3>System Integration</h3><p>Multidisciplinary engineering across architecture, hardware, firmware and manufacturing support.</p><a href="/contact">Explore integration <b>↗</b></a></article>
-          <article class="d-cap-card" data-reveal><span class="d-cap-icon" aria-hidden="true">⊙</span><small>06 / VERIFICATION</small><h3>Testing &amp; Validation</h3><p>Verification and automatic test equipment support to evaluate performance against application requirements.</p><a href="/contact">Plan a technical review <b>↗</b></a></article>
+      <div class="d-cap-scroll-track">
+        <div class="d-wrap d-cap-sticky">
+          <div class="d-heading-split d-cap-story-heading"><div><p class="d-eyebrow">02 / ENGINEERING CAPABILITIES</p><h2>Technology built<br />around the <em>mission.</em></h2></div><p>Six connected engineering strengths. Scroll to explore each one — the next section begins after all six have been revealed.</p></div>
+          <div class="d-cap-story">
+            <div class="d-cap-story-rail"><span class="d-cap-current">01</span><span class="d-cap-rail-line"><i></i></span><span class="d-cap-total">06</span><small>SCROLL TO EXPLORE</small></div>
+            <div class="d-cap-story-panels">
+              <article class="d-cap-story-panel active" data-story-step="0"><small>01 / 06 — MISSION-FIRST ENGINEERING</small><h3>Built around the mission.<br /><em>Not off-the-shelf assumptions.</em></h3><p>Every platform brings its own operating environment, constraints and performance demands. ZEPCO approaches each requirement by understanding the mission first, then shaping the engineering around it.</p><a href="/contact" class="d-text-link">Discuss your application <b>↗</b></a></article>
+              <article class="d-cap-story-panel" data-story-step="1"><small>02 / 06 — POWER CONVERSION</small><h3>Indigenous power electronics.<br /><em>Designed for demanding systems.</em></h3><p>Ruggedised power conversion technologies for radar, communications and other mission-critical applications, including AC-DC power supplies, DC-DC converters, inverters and rectifiers.</p><a href="/contact" class="d-text-link">Explore power requirements <b>↗</b></a></article>
+              <article class="d-cap-story-panel" data-story-step="2"><small>03 / 06 — ELECTRIC PROPULSION</small><h3>Efficient propulsion.<br /><em>Precise motor control.</em></h3><p>High-performance electric motors, electronic speed controllers and motor-control solutions for unmanned platforms and demanding electric applications. ZEPCO’s published motor range spans 250W to 40kW.</p><a href="/contact" class="d-text-link">Explore propulsion solutions <b>↗</b></a></article>
+              <article class="d-cap-story-panel" data-story-step="3"><small>04 / 06 — EMBEDDED ELECTRONICS</small><h3>Intelligent control.<br /><em>Dependable electronics.</em></h3><p>Embedded electronics and control systems that support platform functionality, system coordination and practical integration across complex engineering applications.</p><a href="/contact" class="d-text-link">Discuss embedded systems <b>↗</b></a></article>
+              <article class="d-cap-story-panel" data-story-step="4"><small>05 / 06 — SYSTEM INTEGRATION</small><h3>From architecture<br /><em>to a complete system.</em></h3><p>Multidisciplinary engineering across hardware, embedded firmware, system architecture and manufacturing support — bringing the right disciplines together around the wider platform.</p><a href="/technology" class="d-text-link">Explore engineering capabilities <b>↗</b></a></article>
+              <article class="d-cap-story-panel" data-story-step="5"><small>06 / 06 — TESTING & VALIDATION</small><h3>Confidence engineered<br /><em>through verification.</em></h3><p>Testing, validation and automatic test equipment support development teams in evaluating performance, checking requirements and preparing solutions for their intended operating environment.</p><a href="/contact" class="d-text-link">Plan a technical discussion <b>↗</b></a></article>
+            </div>
+            <div class="d-cap-story-count"><span>01</span><span>—</span><span>06</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -182,6 +188,39 @@ const applications = [
         requestAnimationFrame(tick); observer.unobserve(el);
       }), { threshold: .55 });
       counters.forEach(el => counterObserver.observe(el));
+    }
+    const capTrack = page.querySelector<HTMLElement>('.d-cap-scroll-track');
+    const capSticky = page.querySelector<HTMLElement>('.d-cap-sticky');
+    const capPanels = Array.from(page.querySelectorAll<HTMLElement>('[data-story-step]'));
+    const capCurrent = page.querySelector<HTMLElement>('.d-cap-current');
+    const capCount = page.querySelector<HTMLElement>('.d-cap-story-count span:first-child');
+    const capRail = page.querySelector<HTMLElement>('.d-cap-rail-line i');
+    let capFrame = 0;
+    const updateCapabilityStory = () => {
+      capFrame = 0;
+      if (!capTrack || !capSticky || !capPanels.length) return;
+      const rect = capTrack.getBoundingClientRect();
+      const scrollable = Math.max(1, capTrack.offsetHeight - capSticky.offsetHeight);
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollable));
+      const activeIndex = Math.min(capPanels.length - 1, Math.floor(progress * capPanels.length));
+      capPanels.forEach((panel,index) => {
+        const active = index === activeIndex;
+        panel.classList.toggle('active',active);
+        panel.setAttribute('aria-hidden',String(!active));
+      });
+      const number = String(activeIndex + 1).padStart(2,'0');
+      if (capCurrent) capCurrent.textContent = number;
+      if (capCount) capCount.textContent = number;
+      if (capRail) capRail.style.transform = 'scaleY(' + ((activeIndex + 1) / capPanels.length) + ')';
+    };
+    const requestCapabilityUpdate = () => {
+      if (!capFrame) capFrame = requestAnimationFrame(updateCapabilityStory);
+    };
+    if (capTrack && capPanels.length) {
+      capPanels.forEach((panel,index) => panel.setAttribute('aria-hidden',String(index !== 0)));
+      updateCapabilityStory();
+      window.addEventListener('scroll',requestCapabilityUpdate,{passive:true});
+      window.addEventListener('resize',requestCapabilityUpdate);
     }
     const filters = Array.from(page.querySelectorAll<HTMLButtonElement>('[data-product-filter]'));
     const cards = Array.from(page.querySelectorAll<HTMLElement>('[data-product-card]'));
@@ -778,6 +817,56 @@ html[data-theme='light'] .defence-page .d-scroll{color:#5F5F5F}
   .defence-page .d-hero-copy>.d-button,.defence-page .d-radar-wrap{
     animation:none!important;transition:none!important;opacity:1!important;transform:none!important;
   }
+}
+
+
+/* Restore the original scroll-pinned, one-capability-at-a-time story. */
+.defence-page .d-capabilities{padding:0;background:var(--d-bg)}
+.defence-page .d-cap-scroll-track{position:relative;height:600vh;background:var(--d-bg)}
+.defence-page .d-cap-sticky{position:sticky;top:72px;height:calc(100svh - 72px);min-height:560px;display:flex;flex-direction:column;justify-content:center;padding-top:28px;padding-bottom:28px;overflow:hidden}
+.defence-page .d-cap-story-heading{flex:0 0 auto;grid-template-columns:1fr .72fr;gap:7%;margin-bottom:26px}
+.defence-page .d-cap-story-heading h2{color:inherit;font-size:clamp(2.5rem,4.7vw,4.6rem)}
+.defence-page .d-cap-story-heading>p{color:var(--d-story-copy);font-size:12px;line-height:1.8}
+.defence-page .d-cap-story{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) 48px;gap:24px;align-items:center;min-height:300px;border-top:1px solid var(--d-story-line);border-bottom:1px solid var(--d-story-line)}
+.defence-page .d-cap-story-rail{display:flex;flex-direction:column;align-items:center;gap:12px;height:205px}
+.defence-page .d-cap-current{color:var(--d-cyan);font-size:18px;font-weight:700}
+.defence-page .d-cap-rail-line{position:relative;width:2px;flex:1;background:var(--d-story-line);overflow:hidden}
+.defence-page .d-cap-rail-line i{position:absolute;inset:0 0 auto;width:100%;height:100%;background:var(--d-cyan);transform:scaleY(.1667);transform-origin:top;transition:transform .35s}
+.defence-page .d-cap-total{color:var(--d-story-copy);font-size:10px}
+.defence-page .d-cap-story-rail>small{writing-mode:vertical-rl;color:var(--d-story-copy);font-size:8px;letter-spacing:.15em}
+.defence-page .d-cap-story-panels{position:relative;min-height:300px}
+.defence-page .d-cap-story-panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .42s ease,transform .42s ease,visibility .42s}
+.defence-page .d-cap-story-panel.active{opacity:1;visibility:visible;transform:translateY(0)}
+.defence-page .d-cap-story-panel>small{margin-bottom:18px;color:var(--d-cyan);font-size:9px;font-weight:750;letter-spacing:.15em}
+.defence-page .d-cap-story-panel h3{max-width:850px;margin:0 0 17px;color:inherit;font-size:clamp(2rem,4vw,4rem);line-height:1.03;letter-spacing:-.05em}
+.defence-page .d-cap-story-panel h3 em{color:var(--d-cyan)}
+.defence-page .d-cap-story-panel>p{max-width:690px;margin:0 0 22px;color:var(--d-story-copy);font-size:12px;line-height:1.85}
+.defence-page .d-cap-story-panel .d-text-link{color:var(--d-cyan)}
+.defence-page .d-cap-story-count{display:flex;gap:6px;align-items:center;color:var(--d-story-copy);font-size:10px;letter-spacing:.12em}
+.defence-page .d-cap-story-count span:first-child{color:var(--d-cyan);font-weight:750}
+.defence-page .d-cap-card-grid{display:none}
+.defence-page{--d-story-copy:#9babbc;--d-story-line:rgba(153,190,214,.2)}
+html[data-theme='light'] .defence-page{--d-story-copy:#617286;--d-story-line:rgba(22,48,72,.16)}
+html[data-theme='light'] .defence-page .d-capabilities,
+html[data-theme='light'] .defence-page .d-cap-scroll-track{background:#fff;color:#14263a}
+html[data-theme='light'] .defence-page .d-cap-story-panel h3{color:#14263a}
+@media(max-width:760px){
+  .defence-page .d-cap-scroll-track{height:600vh}
+  .defence-page .d-cap-sticky{top:64px;height:calc(100svh - 64px);min-height:500px;padding-top:20px;padding-bottom:20px}
+  .defence-page .d-cap-story-heading{grid-template-columns:1fr;gap:8px;margin-bottom:18px}
+  .defence-page .d-cap-story-heading h2{font-size:clamp(2.2rem,8.5vw,3.4rem)}
+  .defence-page .d-cap-story-heading>p{font-size:10px;line-height:1.55}
+  .defence-page .d-cap-story{grid-template-columns:34px minmax(0,1fr) 28px;gap:10px;min-height:270px}
+  .defence-page .d-cap-story-rail{height:175px}
+  .defence-page .d-cap-story-panels{min-height:270px}
+  .defence-page .d-cap-story-panel>small{font-size:8px;line-height:1.5;margin-bottom:13px}
+  .defence-page .d-cap-story-panel h3{font-size:clamp(1.65rem,6.6vw,2.45rem)}
+  .defence-page .d-cap-story-panel>p{font-size:10px;line-height:1.7}
+  .defence-page .d-cap-story-count{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .defence-page .d-cap-story-panel,
+  .defence-page .d-cap-rail-line i{transition:none!important}
 }
 
 </style>
