@@ -237,9 +237,11 @@ html[data-theme='light'] .section-industries { background: #fff !important; }
 button, input, select, textarea { font-family: 'Inter', sans-serif; }
 
 
-/* Site-wide square-corner design: remove rounded corners across every page. */
-*,
-*::before,
-*::after {
+/* Keep buttons square while preserving each component's original corner treatment. */
+button,
+.button,
+.btn,
+[class*="button"],
+[class*="cta"] {
   border-radius: 0 !important;
 }
