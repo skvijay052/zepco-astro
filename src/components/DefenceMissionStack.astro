@@ -1,0 +1,111 @@
+---
+const steps = [
+  { number: '01', label: 'MISSION-FIRST ENGINEERING', title: 'Built around the mission.', emphasis: 'Not off-the-shelf assumptions.', body: 'Every platform brings its own operating environment, constraints and performance demands. ZEPCO approaches each requirement by understanding the mission first, then shaping the engineering around it.', link: 'Discuss your application', href: '/contact' },
+  { number: '02', label: 'POWER CONVERSION', title: 'Indigenous power electronics.', emphasis: 'Designed for demanding systems.', body: 'Ruggedised power conversion technologies for radar, communications and other mission-critical applications, including AC-DC power supplies, DC-DC converters, inverters and rectifiers.', link: 'Explore power requirements', href: '/contact' },
+  { number: '03', label: 'ELECTRIC PROPULSION', title: 'Efficient propulsion.', emphasis: 'Precise motor control.', body: 'High-performance electric motors, electronic speed controllers and motor-control solutions for unmanned platforms and demanding electric applications. ZEPCO’s published motor range spans 250W to 40kW.', link: 'Explore propulsion solutions', href: '/contact' },
+  { number: '04', label: 'EMBEDDED ELECTRONICS', title: 'Intelligent control.', emphasis: 'Dependable electronics.', body: 'Embedded electronics and control systems that support platform functionality, system coordination and practical integration across complex engineering applications.', link: 'Discuss embedded systems', href: '/contact' },
+  { number: '05', label: 'SYSTEM INTEGRATION', title: 'From architecture', emphasis: 'to a complete system.', body: 'Multidisciplinary engineering across hardware, embedded firmware, system architecture and manufacturing support — bringing the right disciplines together around the wider platform.', link: 'Explore engineering capabilities', href: '/technology' },
+  { number: '06', label: 'TESTING & VALIDATION', title: 'Confidence engineered', emphasis: 'through verification.', body: 'Testing, validation and automatic test equipment support development teams in evaluating performance, checking requirements and preparing solutions for their intended operating environment.', link: 'Plan a technical discussion', href: '/contact' },
+];
+---
+<section class="mission-stack-section" id="capabilities" aria-labelledby="mission-stack-title">
+  <div class="mission-stack-wrap">
+    <p class="mission-stack-kicker">02 / ENGINEERING CAPABILITIES</p>
+    <h2 id="mission-stack-title">Technology built around the <em>mission.</em></h2>
+    <p class="mission-stack-intro">Six connected engineering strengths. Scroll to explore each one — the next section begins after all six have been revealed.</p>
+    <div class="mission-stack-list">
+      {steps.map((step, index) => (
+        <article class:list={['mission-stack-card', index % 2 === 1 && 'is-dark']} style={`--stack-index:${index};`} aria-labelledby={`mission-step-${step.number}`}>
+          <div class="mission-stack-card-heading">
+            <p class="mission-stack-label">{step.number} / 06 — {step.label}</p>
+            <h3 id={`mission-step-${step.number}`}>{step.title} <em>{step.emphasis}</em></h3>
+          </div>
+          <div class="mission-stack-card-detail">
+            <p>{step.body}</p>
+            <a href={step.href}>{step.link} <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap');
+
+  .mission-stack-section {
+    --mission-orange: #b93d0a;
+    --mission-ink: #0b0f14;
+    --mission-muted: #4b5563;
+    --mission-line: #d7dce3;
+    padding: 104px 0 116px;
+    background: #f2f4f7;
+    color: var(--mission-ink);
+    font-family: 'Barlow', Inter, sans-serif;
+  }
+  .mission-stack-wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
+  .mission-stack-kicker, .mission-stack-label {
+    margin: 0 0 14px;
+    color: var(--mission-orange);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .mission-stack-section h2, .mission-stack-card h3 {
+    margin: 0;
+    font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    font-weight: 700;
+    line-height: .98;
+    text-transform: uppercase;
+  }
+  .mission-stack-section h2 { max-width: 900px; font-size: clamp(42px, 6vw, 76px); letter-spacing: -.025em; }
+  .mission-stack-section h2 em, .mission-stack-card h3 em { color: var(--mission-orange); font-style: normal; }
+  .mission-stack-intro { max-width: 680px; margin: 22px 0 36px; color: var(--mission-muted); font-size: 17px; line-height: 1.65; }
+  .mission-stack-list { position: relative; padding-bottom: 8px; }
+  .mission-stack-card {
+    position: sticky;
+    top: calc(88px + var(--stack-index) * 12px);
+    z-index: calc(1 + var(--stack-index));
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(24px, 5vw, 64px);
+    min-height: 270px;
+    margin: 0 0 22px;
+    padding: clamp(26px, 4vw, 48px);
+    border: 1px solid var(--mission-line);
+    background: #fff;
+    box-shadow: 0 -10px 28px rgba(11, 15, 20, .08);
+  }
+  .mission-stack-card.is-dark { border-color: #2a323d; background: #0b0f14; color: #fff; }
+  .mission-stack-card-heading { min-width: 0; }
+  .mission-stack-label { margin-bottom: 20px; }
+  .mission-stack-card h3 { max-width: 520px; font-size: clamp(30px, 4vw, 52px); letter-spacing: -.02em; }
+  .mission-stack-card-detail p { margin: 0 0 20px; color: var(--mission-muted); font-size: 16px; line-height: 1.7; }
+  .mission-stack-card.is-dark .mission-stack-card-detail p { color: #b8c0cc; }
+  .mission-stack-card-detail a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; transition: gap .2s, color .2s; }
+  .mission-stack-card-detail a:hover { gap: 17px; color: var(--mission-orange); }
+  .mission-stack-card-detail a span { color: var(--mission-orange); }
+  @media (max-width: 760px) {
+    .mission-stack-section { padding: 76px 0 84px; }
+    .mission-stack-wrap { width: min(100% - 32px, 600px); }
+    .mission-stack-intro { margin: 16px 0 26px; font-size: 15px; }
+    .mission-stack-card {
+      top: calc(70px + var(--stack-index) * 8px);
+      grid-template-columns: 1fr;
+      gap: 18px;
+      min-height: 0;
+      margin-bottom: 16px;
+      padding: 24px 20px;
+    }
+    .mission-stack-label { margin-bottom: 12px; font-size: 10px; }
+    .mission-stack-card h3 { font-size: clamp(30px, 8vw, 42px); }
+    .mission-stack-card-detail p { margin-bottom: 12px; font-size: 14px; }
+    .mission-stack-card-detail a { min-height: 36px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mission-stack-card-detail a { transition: none; }
+  }
+</style>
