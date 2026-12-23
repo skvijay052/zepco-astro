@@ -158,6 +158,7 @@ import FinalCTA from '../components/FinalCTA.astro';
     map.loading = 'lazy';
     map.referrerPolicy = 'strict-origin-when-cross-origin';
     map.allowFullscreen = true;
+    map.style.cssText = 'display:block; position:relative; width:100%; height:340px; min-height:340px; border:0;';
     mapContainer.classList.add('is-interactive');
     mapContainer.replaceChildren(map);
   });
@@ -264,7 +265,8 @@ import FinalCTA from '../components/FinalCTA.astro';
   .location-map-preview img { display: block; width: 100%; height: auto; object-fit: contain; object-position: center; background: #07182a; transition: opacity .3s ease; }
   .location-map-preview:hover img, .location-map-preview:focus-visible img { opacity: .88; }
   .map-preview-action { position: absolute; right: 28px; bottom: 28px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 19px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; background: rgba(5,18,34,.82); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; backdrop-filter: blur(10px); }
-  .location-map iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; filter: saturate(.82); }
+  .location-map iframe { position: relative; display: block; width: 100%; height: 340px; min-height: 340px; border: 0; filter: saturate(.82); }
+  .location-map.is-interactive { height: 340px !important; min-height: 340px; }
   .location-map-preview:focus-visible { outline: 3px solid var(--contact-cyan); outline-offset: -5px; }
   .location-caption { display: flex; width: min(1200px, calc(100% - 64px)); align-items: center; justify-content: space-between; gap: 30px; margin: 0 auto; padding: 28px 0 54px; }
   .location-caption > div { max-width: 720px; }
