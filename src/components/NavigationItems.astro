@@ -140,8 +140,8 @@ const categoryIcons: Record<string, string> = {
   @media (min-width: 768px) and (max-width: 1199px) { .mobile .nav-link { font-size: .9375rem; } }
   .desktop .navigation-group { position: relative; }
   .desktop .mega-navigation-group { position: static; }
-  .desktop .mega-menu-panel { position: fixed; top: 64px; left: 50%; z-index: 60; width: min(1320px, calc(100vw - 48px)); max-width: none; padding-top: 0; transform: translateX(-50%); }
-  .mega-menu-layout { display: grid; grid-template-columns: 235px minmax(0,1fr) 270px; min-height: 420px; max-height: min(78vh,680px); overflow: hidden; background: #fff; border: 1px solid #dce6f1; border-top: 3px solid #0756b8; border-radius: 0 0 16px 16px; box-shadow: 0 24px 65px rgba(6,26,53,.2); color: #10233f; animation: mega-enter .22s ease both; }
+  .desktop .mega-menu-panel { position: fixed; top: 64px; left: 50%; z-index: 60; width: 100vw; max-width: none; padding-top: 0; transform: translateX(-50%); }
+  .mega-menu-layout { display: grid; grid-template-columns: minmax(230px,.9fr) 1.5fr minmax(240px,1fr); width: 100%; max-width: 1200px; box-sizing: border-box; margin: 0 auto; padding: 0 clamp(18px,4vw,40px); min-height: 420px; max-height: min(78vh,680px); overflow: hidden; background: #fff; border: 1px solid #dce6f1; border-top: 3px solid #0756b8; border-radius: 0 0 16px 16px; box-shadow: 0 24px 65px rgba(6,26,53,.2); color: #10233f; animation: mega-enter .22s ease both; }
   @keyframes mega-enter { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
   .mega-category-column { padding: 1.6rem 1rem; background: #f0f6fc; border-right: 1px solid #e0eaf5; }
   .mega-eyebrow { margin: 0 0 1rem; color: #64748b; font-size: .62rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
