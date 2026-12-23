@@ -1,0 +1,192 @@
+---
+/**
+ * ZEPCO Defence hero.
+ * Kept as a standalone Astro component so the banner can evolve independently.
+ */
+---
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+<section class="z-defence-hero" aria-label="ZEPCO Defence">
+  <div class="z-defence-wrap z-defence-split">
+    <div class="z-defence-copy">
+      <div class="z-defence-eyebrow z-rise">Zepco Technologies / Defence</div>
+      <h1 class="z-rise z-delay-1">Engineering for <span>mission-critical</span> performance.</h1>
+      <p class="z-defence-lead z-rise z-delay-2">Indigenous power electronics, electric propulsion and engineering capabilities for demanding defence and aerospace applications.</p>
+      <div class="z-defence-actions z-rise z-delay-3">
+        <a class="z-defence-button z-primary" href="#capabilities">Explore Capabilities <span aria-hidden="true">↘</span></a>
+        <a class="z-defence-button" href="#overview">Scroll to explore · 01 / 07</a>
+      </div>
+    </div>
+
+    <div class="z-defence-radar z-rise z-delay-2" role="img" aria-label="Radar graphic: radar and communications, unmanned platforms, power conversion">
+      <span class="z-radar-ring z-ring-outer"></span>
+      <span class="z-radar-ring z-ring-middle"></span>
+      <span class="z-radar-ring z-ring-inner"></span>
+      <span class="z-radar-sweep"></span>
+      <span class="z-radar-dot" style="top:28%;left:66%"></span>
+      <span class="z-radar-dot" style="top:64%;left:30%;animation-delay:.8s"></span>
+      <span class="z-radar-dot" style="top:48%;left:48%;animation-delay:1.6s"></span>
+      <span class="z-radar-tag" style="top:12%;left:0">Radar &amp; comms</span>
+      <span class="z-radar-tag" style="top:44%;right:0;animation-delay:-2s">Unmanned platforms</span>
+      <span class="z-radar-tag" style="bottom:9%;left:14%;animation-delay:-4s">Power conversion</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .z-defence-hero {
+    --z-bg:#060E1A;
+    --z-surface:#0D1A2D;
+    --z-line:rgba(160,190,230,.18);
+    --z-text:#EAF2FF;
+    --z-muted:#A3B6D1;
+    --z-accent:#4FD1FF;
+    position:relative;
+    overflow:hidden;
+    background:var(--z-bg);
+    color:var(--z-text);
+    font:16px/1.6 Inter,sans-serif;
+  }
+  .z-defence-hero * { box-sizing:border-box; }
+  .z-defence-wrap { max-width:1160px; margin:0 auto; padding:96px 24px; }
+  .z-defence-split {
+    position:relative;
+    display:grid;
+    gap:48px;
+    align-items:center;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));
+  }
+  .z-defence-copy { display:grid; gap:24px; justify-items:start; }
+  .z-defence-eyebrow,.z-defence-hero .z-kicker {
+    margin:0 0 10px;
+    color:var(--z-accent);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+  .z-defence-hero h1,.z-defence-hero h2,.z-defence-hero h3 {
+    margin:0;
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.15;
+  }
+  .z-defence-hero h1 {
+    font-size:clamp(38px,5.4vw,68px);
+    letter-spacing:-.02em;
+  }
+  .z-defence-hero h1 span { color:var(--z-accent); }
+  .z-defence-lead {
+    margin:0;
+    color:var(--z-muted);
+    font-size:19px;
+  }
+  .z-defence-actions { display:flex; flex-wrap:wrap; gap:12px; }
+  .z-defence-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-height:48px;
+    padding:0 24px;
+    border:1px solid var(--z-line);
+    border-radius:10px;
+    background:transparent;
+    color:var(--z-text);
+    font:600 15px Inter,sans-serif;
+    text-decoration:none;
+    cursor:pointer;
+    transition:translate .2s,box-shadow .2s;
+  }
+  .z-defence-button:hover {
+    translate:0 -3px;
+    color:var(--z-text);
+    text-decoration:none;
+  }
+  .z-defence-button.z-primary,.z-defence-button.z-primary:hover {
+    border-color:var(--z-accent);
+    background:var(--z-accent);
+    color:#04121F;
+  }
+  .z-defence-button.z-primary:hover { box-shadow:0 12px 32px rgba(79,209,255,.4); }
+  .z-defence-hero::before {
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(var(--z-line) 1px,transparent 1px) 0 0/56px 56px,
+      linear-gradient(90deg,var(--z-line) 1px,transparent 1px) 0 0/56px 56px;
+    -webkit-mask-image:radial-gradient(circle at 70% 40%,#000,transparent 70%);
+    mask-image:radial-gradient(circle at 70% 40%,#000,transparent 70%);
+    content:"";
+    pointer-events:none;
+  }
+  .z-defence-radar {
+    position:relative;
+    width:100%;
+    max-width:460px;
+    aspect-ratio:1;
+    margin:auto;
+  }
+  .z-radar-ring,.z-radar-sweep {
+    position:absolute;
+    border:1px solid var(--z-line);
+    border-radius:50%;
+  }
+  .z-ring-outer { inset:0; }
+  .z-ring-middle { inset:17%; }
+  .z-ring-inner { inset:34%; }
+  .z-radar-sweep {
+    inset:0;
+    border:0;
+    background:conic-gradient(transparent 260deg,rgba(79,209,255,.4));
+    animation:z-radar-spin 5s linear infinite;
+  }
+  .z-radar-dot {
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--z-accent);
+    animation:z-radar-ping 2.4s infinite;
+  }
+  .z-radar-tag {
+    position:absolute;
+    padding:8px 14px;
+    border:1px solid var(--z-line);
+    border-radius:99px;
+    background:var(--z-surface);
+    color:var(--z-text);
+    font-size:13px;
+    font-weight:600;
+    white-space:nowrap;
+    animation:z-radar-float 6s ease-in-out infinite;
+  }
+  .z-rise { animation:z-rise-in .9s cubic-bezier(.2,.7,.2,1) both; }
+  .z-delay-1 { animation-delay:.12s; }
+  .z-delay-2 { animation-delay:.24s; }
+  .z-delay-3 { animation-delay:.36s; }
+  @keyframes z-rise-in { from { opacity:0; transform:translateY(34px); } }
+  @keyframes z-radar-spin { to { transform:rotate(1turn); } }
+  @keyframes z-radar-ping {
+    from { box-shadow:0 0 0 0 rgba(79,209,255,.7); }
+    to { box-shadow:0 0 0 18px rgba(79,209,255,0); }
+  }
+  @keyframes z-radar-float { 50% { translate:0 -10px; } }
+  @media(max-width:760px) {
+    .z-defence-wrap { padding:72px 24px 96px; }
+    .z-defence-split { gap:32px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+    .z-defence-copy { gap:20px; }
+    .z-defence-hero h1 { font-size:clamp(38px,9vw,54px); }
+    .z-defence-lead { font-size:17px; }
+    .z-defence-radar { max-width:390px; }
+  }
+  @media(max-width:420px) {
+    .z-defence-wrap { padding-left:20px; padding-right:20px; }
+    .z-defence-radar { width:100%; }
+    .z-radar-tag { padding:7px 10px; font-size:11px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .z-defence-hero * { animation:none!important; transition:none!important; }
+  }
+</style>
