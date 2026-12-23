@@ -98,20 +98,24 @@ import FinalCTA from '../components/FinalCTA.astro';
 
           <div class="form-step">
             <h3><span>03</span> Your enquiry</h3>
-            <fieldset class="enquiry-fieldset">
-              <legend>Nature of Enquiry*</legend>
-              <div class="enquiry-options">
-                <label><input type="radio" name="enquiryType" value="Product Enquiry" required /><span>Product Enquiry</span></label>
-                <label><input type="radio" name="enquiryType" value="Custom Engineering Solutions" /><span>Custom Engineering Solutions</span></label>
-                <label><input type="radio" name="enquiryType" value="Request for Quotation (RFQ)" /><span>Request for Quotation (RFQ)</span></label>
-                <label><input type="radio" name="enquiryType" value="Technical Support" /><span>Technical Support</span></label>
-                <label><input type="radio" name="enquiryType" value="Partnership & Collaboration" /><span>Partnership &amp; Collaboration</span></label>
-                <label><input type="radio" name="enquiryType" value="Vendor & Supplier Registration" /><span>Vendor &amp; Supplier Registration</span></label>
-                <label><input type="radio" name="enquiryType" value="Careers & Internships" /><span>Careers &amp; Internships</span></label>
-                <label><input type="radio" name="enquiryType" value="Media & Public Relations" /><span>Media &amp; Public Relations</span></label>
-                <label><input type="radio" name="enquiryType" value="Other Enquiries" /><span>Other Enquiries</span></label>
-              </div>
-            </fieldset>
+            <label class="enquiry-select-field">
+              <span>Nature of Enquiry*</span>
+              <span class="select-control">
+                <select name="enquiryType" required>
+                  <option value="" selected disabled>Select an enquiry type</option>
+                  <option value="Product Enquiry">Product Enquiry</option>
+                  <option value="Custom Engineering Solutions">Custom Engineering Solutions</option>
+                  <option value="Request for Quotation (RFQ)">Request for Quotation (RFQ)</option>
+                  <option value="Technical Support">Technical Support</option>
+                  <option value="Partnership &amp; Collaboration">Partnership &amp; Collaboration</option>
+                  <option value="Vendor &amp; Supplier Registration">Vendor &amp; Supplier Registration</option>
+                  <option value="Careers &amp; Internships">Careers &amp; Internships</option>
+                  <option value="Media &amp; Public Relations">Media &amp; Public Relations</option>
+                  <option value="Other Enquiries">Other Enquiries</option>
+                </select>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5" /></svg>
+              </span>
+            </label>
             <label class="message-field"><span>Message*</span><textarea name="message" rows="5" required placeholder="Tell us about your requirement..."></textarea></label>
           </div>
 
@@ -223,14 +227,14 @@ import FinalCTA from '../components/FinalCTA.astro';
   .form-grid input::placeholder, .message-field textarea::placeholder { color: #8a9bb0; }
   .form-grid input:focus, .message-field textarea:focus { border-color: var(--contact-cyan); box-shadow: 0 0 0 3px rgba(2,173,226,.13); }
   .form-full { grid-column: 1 / -1; }
-  .enquiry-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-  .enquiry-fieldset legend { margin-bottom: 12px; }
-  .enquiry-options { display: flex; flex-wrap: wrap; gap: 8px; }
-  .enquiry-options label { position: relative; display: inline-flex; cursor: pointer; }
-  .enquiry-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-  .enquiry-options label > span { display: inline-flex; min-height: 38px; align-items: center; padding: 0 13px; border: 1px solid var(--contact-line); border-radius: 999px; background: var(--contact-bg); color: var(--contact-muted); font-size: 11px; font-weight: 600; transition: border-color .2s, background .2s, color .2s; }
-  .enquiry-options label:has(input:checked) > span { border-color: #08204a; background: #08204a; color: #fff; }
-  .enquiry-options label:has(input:focus-visible) > span { outline: 3px solid rgba(2,173,226,.3); outline-offset: 2px; }
+  .enquiry-select-field { display: grid; gap: 9px; min-width: 0; }
+  .enquiry-select-field > span:first-child { color: var(--contact-muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+  .select-control { position: relative; display: block; }
+  .select-control select { display: block; width: 100%; min-height: 54px; box-sizing: border-box; appearance: none; -webkit-appearance: none; padding: 0 50px 0 16px; border: 1px solid var(--contact-line); border-radius: 10px; outline: 0; background: var(--contact-bg); color: var(--contact-ink); font: 500 13px/1.4 Inter, sans-serif; cursor: pointer; transition: border-color .2s, box-shadow .2s, background .2s; }
+  .select-control select:required:invalid { color: #8a9bb0; }
+  .select-control select:focus { border-color: var(--contact-cyan); box-shadow: 0 0 0 4px rgba(2,173,226,.13); }
+  .select-control select option { background: var(--contact-card); color: var(--contact-ink); }
+  .select-control > svg { position: absolute; top: 50%; right: 17px; width: 19px; height: 19px; transform: translateY(-50%); pointer-events: none; fill: none; stroke: var(--contact-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .message-field textarea { min-height: 130px; resize: vertical; }
   .privacy-consent { display: flex; align-items: flex-start; gap: 9px; color: var(--contact-muted); font-size: 12px; line-height: 1.5; }
   .privacy-consent input { width: 16px; height: 16px; flex: 0 0 16px; margin: 1px 0 0; accent-color: var(--contact-accent); }
@@ -246,7 +250,6 @@ import FinalCTA from '../components/FinalCTA.astro';
   .location-caption strong { display: block; margin-bottom: 5px; color: var(--contact-ink); font-size: 16px; }
   .location-caption p { margin: 0; color: var(--contact-muted); font-size: 12px; line-height: 1.6; }
   :global(html[data-theme='dark']) .contact-icon { background: rgba(79,209,255,.13); color: #4fd1ff; }
-  :global(html[data-theme='dark']) .enquiry-options label:has(input:checked) > span { border-color: #087eb2; background: #087eb2; }
   :global(html[data-theme='dark']) .location-map iframe { filter: grayscale(.18) invert(.88) hue-rotate(175deg) saturate(.65); }
   @media (max-width: 1000px) {
     .contact-shell { width: min(100% - 48px, 760px); }
@@ -276,8 +279,6 @@ import FinalCTA from '../components/FinalCTA.astro';
     .contact-form { gap: 25px; padding: 20px 16px; border-radius: 15px; }
     .form-grid { grid-template-columns: 1fr; gap: 14px; }
     .form-full { grid-column: auto; }
-    .enquiry-options { gap: 7px; }
-    .enquiry-options label > span { min-height: 36px; padding: 0 11px; font-size: 10px; }
     .location-map { height: 360px; }
     .location-caption { width: calc(100% - 36px); align-items: flex-start; flex-direction: column; padding: 24px 0 40px; }
   }
