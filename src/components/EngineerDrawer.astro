@@ -140,18 +140,18 @@
   .form-grid label > span, .message-field > span, .enquiry-select-field > span:first-child { color: var(--drawer-muted); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
   .form-grid input, .message-field textarea {
     width: 100%; min-width: 0; min-height: 46px; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--drawer-line);
-    outline: 0; background: transparent; color: var(--drawer-ink); padding: 11px 2px;
+    outline: 0; box-shadow: none; background: transparent; color: var(--drawer-ink); padding: 11px 2px;
     font: 400 13px/1.5 Inter, sans-serif; transition: border-color .2s, box-shadow .2s;
   }
   .form-grid input::placeholder, .message-field textarea::placeholder { color: #8a9bb0; }
-  .form-grid input:focus, .message-field textarea:focus, .select-control select:focus { border-bottom-color: var(--drawer-cyan); box-shadow: 0 1px 0 var(--drawer-cyan); }
+  .form-grid input:focus, .message-field textarea:focus, .select-control select:focus { border-bottom-color: var(--drawer-cyan); outline: 0; box-shadow: none; }
   .form-full { grid-column: 1 / -1; }
   .enquiry-select-field { gap: 8px; }
   .select-control { position: relative; display: block; }
   .select-control select {
     display: block; width: 100%; min-height: 48px; box-sizing: border-box; appearance: none; -webkit-appearance: none;
     padding: 0 42px 0 2px; border: 0; border-bottom: 1px solid var(--drawer-line); outline: 0;
-    background: transparent; color: var(--drawer-ink); font: 500 13px/1.4 Inter, sans-serif; cursor: pointer;
+    background: transparent; color: var(--drawer-ink); font: 500 13px/1.4 Inter, sans-serif; cursor: pointer; box-shadow: none;
   }
   .select-control select:required:invalid { color: #8a9bb0; }
   .select-control select option { background: var(--drawer-card); color: var(--drawer-ink); }
