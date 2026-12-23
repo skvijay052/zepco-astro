@@ -26,7 +26,7 @@ import FinalCTA from '../components/FinalCTA.astro';
           </div>
 
           <div class="intro-visual">
-            <img src="https://zepcotek.com/wp-content/uploads/2026/03/ADVANCED-MANUFACTURING.webp" alt="Zepco Technologies advanced manufacturing facility" fetchpriority="high" />
+            <img src="/images/ZEPCO_BUILDING.png" alt="ZEPCO Technologies building in Bengaluru" fetchpriority="high" />
             <div class="address-float">
               <span>Our Location</span>
               <strong>Zepco Technologies Private Limited</strong>
@@ -127,8 +127,11 @@ import FinalCTA from '../components/FinalCTA.astro';
     </section>
 
     <section class="contact-location" aria-label="Zepco Technologies location">
-      <div class="location-map">
-        <iframe title="Map showing Zepco Technologies, Bikasipura Main Road, Bengaluru" src="https://www.google.com/maps?q=Zepco+Technologies+Private+Limited%2C+Ground+Floor%2C+Survey+No+19%2F3%2C+Bikasipura+Main+Road%2C+JC+Industrial+Estate%2C+Bengaluru+560062&z=20&t=k&output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <div class="location-map" id="location-map">
+        <button class="location-map-preview" type="button" aria-label="Open interactive map for ZEPCO Technologies">
+          <img src="/images/IMG-20261208-WA0007.jpg" alt="Photograph of the ZEPCO Technologies location" loading="lazy" />
+          <span class="map-preview-action"><span aria-hidden="true">↗</span> View interactive map</span>
+        </button>
       </div>
       <div class="location-caption">
         <div><span>VISIT ZEPCO</span><strong>Zepco Technologies Private Limited</strong><p>Ground Floor, Survey No: 19/3, Bikasipura Main Road, JC Industrial Estate, Bengaluru – 560 062, Karnataka, India</p></div>
@@ -145,6 +148,18 @@ import FinalCTA from '../components/FinalCTA.astro';
 <script>
   const form = document.querySelector<HTMLFormElement>('#contact-form');
   const status = document.querySelector<HTMLElement>('#contact-form-status');
+  const mapContainer = document.querySelector<HTMLElement>('#location-map');
+  const mapPreview = mapContainer?.querySelector<HTMLButtonElement>('.location-map-preview');
+  mapPreview?.addEventListener('click', () => {
+    if (!mapContainer) return;
+    const map = document.createElement('iframe');
+    map.title = 'Interactive map showing ZEPCO Technologies, Bikasipura Main Road, Bengaluru';
+    map.src = 'https://www.google.com/maps?q=Zepco+Technologies+Private+Limited%2C+Ground+Floor%2C+Survey+No+19%2F3%2C+Bikasipura+Main+Road%2C+JC+Industrial+Estate%2C+Bengaluru+560062&z=20&t=k&output=embed';
+    map.loading = 'lazy';
+    map.referrerPolicy = 'strict-origin-when-cross-origin';
+    map.allowFullscreen = true;
+    mapContainer.replaceChildren(map);
+  });
 
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -242,8 +257,13 @@ import FinalCTA from '../components/FinalCTA.astro';
   .form-submit { justify-self: start; min-width: 180px; }
   .form-status { min-height: 18px; margin: -18px 0 0; color: var(--contact-accent); font-size: 12px; }
   .contact-location { background: var(--contact-bg); }
-  .location-map { width: 100%; height: 500px; overflow: hidden; background: var(--contact-soft); }
+  .location-map { position: relative; width: 100%; height: 500px; overflow: hidden; background: var(--contact-soft); }
+  .location-map-preview { position: relative; display: block; width: 100%; height: 100%; padding: 0; overflow: hidden; border: 0; background: #07182a; cursor: pointer; }
+  .location-map-preview img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, opacity .3s ease; }
+  .location-map-preview:hover img, .location-map-preview:focus-visible img { transform: scale(1.025); opacity: .82; }
+  .map-preview-action { position: absolute; right: 28px; bottom: 28px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 19px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; background: rgba(5,18,34,.82); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; backdrop-filter: blur(10px); }
   .location-map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.82); }
+  .location-map-preview:focus-visible { outline: 3px solid var(--contact-cyan); outline-offset: -5px; }
   .location-caption { display: flex; width: min(1200px, calc(100% - 64px)); align-items: center; justify-content: space-between; gap: 30px; margin: 0 auto; padding: 28px 0 54px; }
   .location-caption > div { max-width: 720px; }
   .location-caption > div > span { color: var(--contact-accent); }
