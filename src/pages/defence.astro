@@ -63,19 +63,55 @@ const applications = [
       </div>
     </section>
 
-    <section class="d-capabilities" id="capabilities">
+    <section class="d-capabilities" id="capabilities" aria-labelledby="d-cap-title">
       <div class="d-cap-scroll-track">
         <div class="d-wrap d-cap-sticky">
-          <div class="d-heading-split d-cap-story-heading"><div><p class="d-eyebrow">02 / ENGINEERING CAPABILITIES</p><h2>Technology built<br />around the <em>mission.</em></h2></div><p>Six connected engineering strengths. Scroll to explore each one — the next section begins after all six have been revealed.</p></div>
+          <div class="d-cap-design-head">
+            <div class="d-cap-heading-copy">
+              <p class="d-cap-design-eyebrow"><span>04 / ENGINEERING CAPABILITIES</span><i aria-hidden="true"></i></p>
+              <h2 id="d-cap-title">Technology built<br />around the <em>mission.</em></h2>
+              <p class="d-cap-intro">Indigenous innovation and deep engineering expertise to power defence and aerospace applications.</p>
+              <a class="d-cap-design-cta" href="/contact">Explore Capabilities <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="d-cap-aerospace" aria-label="ZEPCO defence and aerospace applications">
+              <img src="/images/photo-1564410267841-915d8e4d71ea-900.jpg" alt="Aerospace and defence application" loading="lazy" decoding="async" />
+              <span class="d-cap-orbit d-cap-orbit-one" aria-hidden="true"></span>
+              <span class="d-cap-orbit d-cap-orbit-two" aria-hidden="true"></span>
+              <span class="d-cap-orbit-dot" aria-hidden="true"></span>
+              <span class="d-cap-visual-label">ENGINEERED FOR THE MISSION <b>ZEPCO / DEFENCE</b></span>
+            </div>
+          </div>
           <div class="d-cap-story">
-            <div class="d-cap-story-rail"><span class="d-cap-current">01</span><span class="d-cap-rail-line"><i></i></span><span class="d-cap-total">06</span><small>SCROLL TO EXPLORE</small></div>
-            <div class="d-cap-story-panels">
-              <article class="d-cap-story-panel active" data-story-step="0"><small>01 / 06 — MISSION-FIRST ENGINEERING</small><h3>Built around the mission.<br /><em>Not off-the-shelf assumptions.</em></h3><p>Every platform brings its own operating environment, constraints and performance demands. ZEPCO approaches each requirement by understanding the mission first, then shaping the engineering around it.</p><a href="/contact" class="d-text-link">Discuss your application <b>↗</b></a></article>
-              <article class="d-cap-story-panel" data-story-step="1"><small>02 / 06 — POWER CONVERSION</small><h3>Indigenous power electronics.<br /><em>Designed for demanding systems.</em></h3><p>Ruggedised power conversion technologies for radar, communications and other mission-critical applications, including AC-DC power supplies, DC-DC converters, inverters and rectifiers.</p><a href="/contact" class="d-text-link">Explore power requirements <b>↗</b></a></article>
-              <article class="d-cap-story-panel" data-story-step="2"><small>03 / 06 — ELECTRIC PROPULSION</small><h3>Efficient propulsion.<br /><em>Precise motor control.</em></h3><p>High-performance electric motors, electronic speed controllers and motor-control solutions for unmanned platforms and demanding electric applications. ZEPCO’s published motor range spans 250W to 40kW.</p><a href="/contact" class="d-text-link">Explore propulsion solutions <b>↗</b></a></article>
-              <article class="d-cap-story-panel" data-story-step="3"><small>04 / 06 — EMBEDDED ELECTRONICS</small><h3>Intelligent control.<br /><em>Dependable electronics.</em></h3><p>Embedded electronics and control systems that support platform functionality, system coordination and practical integration across complex engineering applications.</p><a href="/contact" class="d-text-link">Discuss embedded systems <b>↗</b></a></article>
-              <article class="d-cap-story-panel" data-story-step="4"><small>05 / 06 — SYSTEM INTEGRATION</small><h3>From architecture<br /><em>to a complete system.</em></h3><p>Multidisciplinary engineering across hardware, embedded firmware, system architecture and manufacturing support — bringing the right disciplines together around the wider platform.</p><a href="/technology" class="d-text-link">Explore engineering capabilities <b>↗</b></a></article>
-              <article class="d-cap-story-panel" data-story-step="5"><small>06 / 06 — TESTING & VALIDATION</small><h3>Confidence engineered<br /><em>through verification.</em></h3><p>Testing, validation and automatic test equipment support development teams in evaluating performance, checking requirements and preparing solutions for their intended operating environment.</p><a href="/contact" class="d-text-link">Plan a technical discussion <b>↗</b></a></article>
+            <div class="d-cap-story-rail" aria-label="Capability progress">
+              <span class="d-cap-current" aria-live="polite">01</span>
+              <span class="d-cap-rail-line"><i></i></span>
+              <span class="d-cap-total">06</span>
+            </div>
+            <div class="d-cap-card-grid" aria-label="Engineering capabilities">
+              <article class="d-capability-card active" data-story-step="0" aria-current="step">
+                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 27 20 14l4 8 17-7-9 17-8-4-10 12-2-11-5-2Z"/><path d="m20 14 2-7 5 5M11 40l-4 2"/></svg></span>
+                <h3>Mission-First Engineering</h3><p>Built for the most demanding missions.</p>
+              </article>
+              <article class="d-capability-card" data-story-step="1">
+                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 18h12v12H18zM18 5v7m12-7v7M18 36v7m12-7v7M5 18h7m-7 12h7m24-12h7m-7 12h7"/></svg></span>
+                <h3>Indigenous Power Conversion</h3><p>Efficient, reliable and made in India.</p>
+              </article>
+              <article class="d-capability-card" data-story-step="2">
+                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v12m17 5H29M24 41V29M7 24h12M12 12l8 8m16-8-8 8m8 16-8-8m-16 8 8-8"/></svg></span>
+                <h3>Electric Propulsion</h3><p>Cleaner, smarter propulsion systems.</p>
+              </article>
+              <article class="d-capability-card" data-story-step="3">
+                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3"/><path d="M18 18h12v12H18zM18 5v7m12-7v7M18 36v7m12-7v7M5 18h7m-7 12h7m24-12h7m-7 12h7"/></svg></span>
+                <h3>Embedded Electronics</h3><p>Intelligent electronics for advanced systems.</p>
+              </article>
+              <article class="d-capability-card" data-story-step="4">
+                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="38" cy="30" r="4"/><circle cx="24" cy="40" r="4"/><path d="m22 13-9 13m13-13 9 13M14 30h20M12 33l9 5m15-5-9 5"/></svg></span>
+                <h3>System Integration</h3><p>Seamless integration across platforms.</p>
+              </article>
+              <article class="d-capability-card" data-story-step="5">
+                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 16-15 21C15 38 9 32 9 22V11l15-6Z"/><path d="m16 24 6 6 11-13"/></svg></span>
+                <h3>Testing &amp; Validation</h3><p>Rigorous validation for assured performance.</p>
+              </article>
             </div>
             <div class="d-cap-story-count"><span>01</span><span>—</span><span>06</span></div>
           </div>
@@ -177,7 +213,7 @@ const applications = [
       capPanels.forEach((panel,index) => {
         const active = index === activeIndex;
         panel.classList.toggle('active',active);
-        panel.setAttribute('aria-hidden',String(!active));
+        if (active) panel.setAttribute('aria-current','step'); else panel.removeAttribute('aria-current');
       });
       const number = String(activeIndex + 1).padStart(2,'0');
       if (capCurrent) capCurrent.textContent = number;
@@ -188,7 +224,7 @@ const applications = [
       if (!capFrame) capFrame = requestAnimationFrame(updateCapabilityStory);
     };
     if (capTrack && capPanels.length) {
-      capPanels.forEach((panel,index) => panel.setAttribute('aria-hidden',String(index !== 0)));
+      capPanels.forEach((panel,index) => { if (index === 0) panel.setAttribute('aria-current','step'); });
       updateCapabilityStory();
       window.addEventListener('scroll',requestCapabilityUpdate,{passive:true});
       window.addEventListener('resize',requestCapabilityUpdate);
@@ -878,4 +914,63 @@ html[data-theme='dark'] .defence-page .d-lead{color:rgba(255,255,255,.78)!import
 html[data-theme='light'] .defence-page .d-radar-tag,
 html[data-theme='dark'] .defence-page .d-radar-tag{background:rgba(3,16,35,.82)!important;color:rgba(255,255,255,.88)!important}
 
+
+
+/* Engineering Capabilities — visual redesign aligned to the supplied reference. */
+.defence-page .d-capabilities{padding:0;background:#f5f8fc;color:#10233f}
+.defence-page .d-cap-scroll-track{height:600vh;background:#f5f8fc}
+.defence-page .d-cap-sticky{top:72px;height:calc(100svh - 72px);min-height:650px;padding-top:34px;padding-bottom:30px;justify-content:center;overflow:hidden}
+.defence-page .d-cap-design-head{position:relative;display:grid;grid-template-columns:1fr .95fr;gap:4%;align-items:center;min-height:330px;margin-bottom:26px;padding:4px 0 10px}
+.defence-page .d-cap-heading-copy{position:relative;z-index:2;max-width:650px}
+.defence-page .d-cap-design-eyebrow{display:flex;align-items:center;gap:18px;margin:0 0 28px;color:#08a9d6;font-size:10px;font-weight:800;letter-spacing:.17em}
+.defence-page .d-cap-design-eyebrow i{display:block;width:min(34vw,270px);height:1px;background:rgba(7,86,184,.3)}
+.defence-page .d-cap-design-head h2{margin:0 0 20px;color:#10233f;font-size:clamp(2.7rem,5.2vw,5.3rem);font-weight:750;line-height:.99;letter-spacing:-.065em}
+.defence-page .d-cap-design-head h2 em{color:#08a9d6;font-style:normal}
+.defence-page .d-cap-intro{max-width:540px;margin:0 0 22px;color:#52677f;font-size:clamp(13px,1.15vw,16px);line-height:1.7}
+.defence-page .d-cap-design-cta{display:inline-flex;align-items:center;gap:24px;min-height:46px;padding:0 20px;border-radius:999px;background:linear-gradient(110deg,#0788c4,#08a9d6);color:#fff;font-size:12px;font-weight:750;text-decoration:none;box-shadow:0 9px 24px rgba(8,169,214,.18);transition:transform .25s,box-shadow .25s}
+.defence-page .d-cap-design-cta:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(8,169,214,.26)}
+.defence-page .d-cap-design-cta span{font-size:20px;line-height:1}
+.defence-page .d-cap-aerospace{position:relative;isolation:isolate;min-height:300px;height:100%;overflow:hidden;border-radius:4px;background:linear-gradient(135deg,#eaf5fd,#cde8fa 60%,#f5f9fd)}
+.defence-page .d-cap-aerospace:before{position:absolute;z-index:1;inset:0;content:"";pointer-events:none;background:linear-gradient(90deg,#f5f8fc 0%,rgba(245,248,252,.32) 28%,transparent 70%),linear-gradient(0deg,rgba(245,248,252,.48),transparent 52%),linear-gradient(rgba(8,169,214,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(8,169,214,.08) 1px,transparent 1px);background-size:auto,auto,56px 56px,56px 56px}
+.defence-page .d-cap-aerospace img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.86;mix-blend-mode:multiply}
+.defence-page .d-cap-orbit{position:absolute;z-index:2;top:50%;left:57%;width:min(78%,390px);aspect-ratio:1;border:1px solid rgba(8,169,214,.34);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.defence-page .d-cap-orbit-two{width:min(56%,280px);border-color:rgba(8,169,214,.24)}
+.defence-page .d-cap-orbit-dot{position:absolute;z-index:3;top:17%;left:78%;width:11px;height:11px;border-radius:50%;background:#08a9d6;box-shadow:0 0 0 8px rgba(8,169,214,.12)}
+.defence-page .d-cap-visual-label{position:absolute;z-index:3;right:18px;bottom:16px;display:flex;flex-direction:column;gap:4px;color:#0756b8;font-size:8px;font-weight:800;letter-spacing:.15em}
+.defence-page .d-cap-visual-label b{color:#10233f;font-size:9px}
+.defence-page .d-cap-story{display:grid;grid-template-columns:48px minmax(0,1fr) 38px;gap:18px;align-items:stretch;min-height:220px;border:0}
+.defence-page .d-cap-story-rail{height:auto;min-height:190px;align-self:center;gap:10px}
+.defence-page .d-cap-current{color:#08a9d6;font-size:17px;font-weight:800}
+.defence-page .d-cap-rail-line{width:2px;background:#d7e5ef}
+.defence-page .d-cap-rail-line i{background:#08a9d6;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.defence-page .d-cap-total{color:#08a9d6;font-size:11px;font-weight:750}
+.defence-page .d-cap-story-rail>small{display:none}
+.defence-page .d-cap-card-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;min-width:0;align-items:stretch}
+.defence-page .d-capability-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:220px;padding:20px 16px 22px;overflow:hidden;border:1px solid #e5edf4;border-radius:17px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(28,67,101,.045);opacity:.76;transform:translateY(0);transition:border-color .35s,box-shadow .35s,opacity .35s,transform .35s}
+.defence-page .d-capability-card:after{position:absolute;right:0;bottom:0;left:0;height:5px;background:#08a9d6;content:"";transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.defence-page .d-capability-card.active{border-color:#08a9d6;box-shadow:0 14px 30px rgba(8,169,214,.12);opacity:1;transform:translateY(-3px)}
+.defence-page .d-capability-card.active:after{transform:scaleX(1)}
+.defence-page .d-cap-icon{display:grid;place-items:center;width:56px;height:56px;margin-bottom:16px;border-radius:50%;background:#e1f5fc;color:#08a9d6}
+.defence-page .d-cap-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.defence-page .d-capability-card h3{margin:0 0 9px;color:#10233f;font-size:clamp(11px,.98vw,15px);font-weight:800;line-height:1.24;letter-spacing:-.025em}
+.defence-page .d-capability-card p{margin:0;color:#5c7088;font-size:clamp(10px,.82vw,13px);line-height:1.55}
+.defence-page .d-cap-story-count{align-self:center;justify-content:flex-end;color:#8297aa;font-size:9px}
+.defence-page .d-cap-story-count span:first-child{color:#08a9d6;font-weight:800}
+html[data-theme='dark'] .defence-page .d-capabilities,html[data-theme='dark'] .defence-page .d-cap-scroll-track{background:#061a35;color:#fff}
+html[data-theme='dark'] .defence-page .d-cap-design-head h2{color:#fff}
+html[data-theme='dark'] .defence-page .d-cap-intro{color:#a3b6d1}
+html[data-theme='dark'] .defence-page .d-cap-aerospace{background:linear-gradient(135deg,#0a2342,#153d61)}
+html[data-theme='dark'] .defence-page .d-cap-aerospace:before{background:linear-gradient(90deg,#061a35 0%,rgba(6,26,53,.28) 28%,transparent 70%),linear-gradient(0deg,rgba(6,26,53,.42),transparent 52%),linear-gradient(rgba(79,209,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(79,209,255,.1) 1px,transparent 1px);background-size:auto,auto,56px 56px,56px 56px}
+html[data-theme='dark'] .defence-page .d-cap-aerospace img{opacity:.66;mix-blend-mode:screen}
+html[data-theme='dark'] .defence-page .d-cap-visual-label b{color:#fff}
+html[data-theme='dark'] .defence-page .d-cap-story-rail .d-cap-total,html[data-theme='dark'] .defence-page .d-cap-story-count{color:#a3b6d1}
+html[data-theme='dark'] .defence-page .d-cap-rail-line{background:rgba(163,182,209,.22)}
+html[data-theme='dark'] .defence-page .d-capability-card{border-color:rgba(163,182,209,.16);background:#102b4c;box-shadow:0 10px 26px rgba(0,0,0,.16)}
+html[data-theme='dark'] .defence-page .d-capability-card h3{color:#fff}
+html[data-theme='dark'] .defence-page .d-capability-card p{color:#a3b6d1}
+html[data-theme='dark'] .defence-page .d-cap-icon{background:rgba(8,169,214,.16);color:#4fd1ff}
+@media(max-width:1100px){.defence-page .d-cap-sticky{min-height:620px}.defence-page .d-cap-design-head{grid-template-columns:1fr .8fr;min-height:290px}.defence-page .d-cap-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.defence-page .d-capability-card{min-height:170px;padding:15px}.defence-page .d-cap-icon{width:44px;height:44px;margin-bottom:10px}.defence-page .d-cap-icon svg{width:25px;height:25px}}
+@media(max-width:760px){.defence-page .d-cap-scroll-track{height:600vh}.defence-page .d-cap-sticky{top:64px;height:calc(100svh - 64px);min-height:620px;padding-top:16px;padding-bottom:16px}.defence-page .d-cap-design-head{grid-template-columns:1fr;gap:14px;min-height:0;margin-bottom:16px}.defence-page .d-cap-design-eyebrow{margin-bottom:12px;font-size:8px}.defence-page .d-cap-design-eyebrow i{width:22vw}.defence-page .d-cap-design-head h2{margin-bottom:10px;font-size:clamp(2rem,7.5vw,3.2rem)}.defence-page .d-cap-intro{max-width:100%;margin-bottom:12px;font-size:11px}.defence-page .d-cap-design-cta{min-height:36px;padding:0 15px;font-size:10px}.defence-page .d-cap-aerospace{min-height:130px;height:130px}.defence-page .d-cap-story{grid-template-columns:25px minmax(0,1fr) 24px;gap:7px;min-height:0}.defence-page .d-cap-story-rail{min-height:270px}.defence-page .d-cap-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.defence-page .d-capability-card{min-height:126px;padding:10px;border-radius:12px}.defence-page .d-cap-icon{width:34px;height:34px;margin-bottom:7px}.defence-page .d-cap-icon svg{width:20px;height:20px}.defence-page .d-capability-card h3{margin-bottom:5px;font-size:10px}.defence-page .d-capability-card p{font-size:9px;line-height:1.35}.defence-page .d-cap-story-count{font-size:8px}}
+@media(max-width:390px){.defence-page .d-cap-sticky{min-height:590px}.defence-page .d-cap-aerospace{height:110px;min-height:110px}.defence-page .d-capability-card{min-height:118px;padding:8px}.defence-page .d-capability-card h3{font-size:9px}.defence-page .d-capability-card p{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.defence-page .d-capability-card,.defence-page .d-capability-card:after,.defence-page .d-cap-rail-line i,.defence-page .d-cap-design-cta{transition:none!important;transform:none!important}}
 </style>
