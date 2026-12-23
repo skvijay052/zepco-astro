@@ -1,0 +1,251 @@
+---
+/**
+ * ZEPCO Defence capability story.
+ * Native Astro markup with a small progressive-enhancement script.
+ */
+const capabilities = [
+  { title: 'Mission-First Engineering', description: 'Built for the most demanding missions.', detail: 'Every platform brings its own operating environment, constraints and performance demands. ZEPCO starts by understanding the mission, then shapes the engineering around it.', label: '01 / MISSION-FIRST ENGINEERING', icon: 'mission' },
+  { title: 'Indigenous Power Conversion', description: 'Efficient, reliable and made in India.', detail: 'Ruggedised power conversion technologies for radar, communications and other mission-critical applications, including AC-DC power supplies, DC-DC converters, inverters and rectifiers.', label: '02 / POWER CONVERSION', icon: 'power' },
+  { title: 'Electric Propulsion', description: 'Cleaner, smarter propulsion systems.', detail: 'High-performance electric motors, electronic speed controllers and motor-control solutions for unmanned platforms and demanding electric applications. ZEPCO’s published motor range spans 250W to 40kW.', label: '03 / ELECTRIC PROPULSION', icon: 'propulsion' },
+  { title: 'Embedded Electronics', description: 'Intelligent electronics for advanced systems.', detail: 'Embedded electronics and control systems that support platform functionality, system coordination and practical integration across complex engineering applications.', label: '04 / EMBEDDED ELECTRONICS', icon: 'embedded' },
+  { title: 'System Integration', description: 'Seamless integration across platforms.', detail: 'Multidisciplinary engineering across hardware, embedded firmware, system architecture and manufacturing support — bringing the right disciplines together around the wider platform.', label: '05 / SYSTEM INTEGRATION', icon: 'integration' },
+  { title: 'Testing & Validation', description: 'Rigorous validation for assured performance.', detail: 'Testing, validation and automatic test equipment support development teams in evaluating performance, checking requirements and preparing solutions for their intended operating environment.', label: '06 / TESTING & VALIDATION', icon: 'validation' },
+];
+---
+
+<section class="d-capabilities" id="capabilities" aria-labelledby="d-cap-title" data-capability-story data-active-step="0">
+  <div class="d-cap-scroll-track">
+    <div class="d-cap-sticky">
+      <div class="d-cap-top">
+        <div class="d-cap-heading">
+          <p class="d-cap-eyebrow"><span>02 / ENGINEERING CAPABILITIES</span><i aria-hidden="true"></i></p>
+          <h2 id="d-cap-title">Technology built<br />around the <em>mission.</em></h2>
+          <p class="d-cap-intro">Indigenous innovation and deep engineering expertise to power defence and aerospace applications.</p>
+          <a class="d-cap-cta" href="/contact">Explore Capabilities <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="d-cap-scene">
+          <img class="d-cap-scene-image" src="https://raw.githubusercontent.com/skvijay052/zepco-astro/main/testing/dc0830879042814a1132d8f8551703ad.jpg" alt="Defence aircraft, radar and mission platforms" loading="lazy" decoding="async" />
+          <div class="d-cap-scene-shade"></div>
+          <div class="d-cap-scene-scan" aria-hidden="true"></div>
+          <span class="d-cap-scene-label">ENGINEERED FOR THE MISSION <b>ZEPCO / DEFENCE</b></span>
+          <span class="d-cap-scene-index" aria-hidden="true">0<span data-cap-scene-index>1</span> <i>/ 06</i></span>
+        </div>
+      </div>
+
+      <div class="d-cap-story">
+        <div class="d-cap-progress" aria-label="Capability story progress">
+          <span data-cap-current aria-live="polite">01</span>
+          <span class="d-cap-progress-line"><i data-cap-progress-fill></i></span>
+          <span>06</span>
+        </div>
+        <div class="d-cap-cards" aria-label="Six engineering capabilities">
+          {capabilities.map((capability, index) => (
+            <article class:list={['d-cap-card', { 'is-active': index === 0 }]} data-cap-step={index} aria-current={index === 0 ? 'step' : undefined} tabindex="0" role="button" aria-label={capability.title}>
+              <span class="d-cap-card-icon" aria-hidden="true">
+                {capability.icon === 'mission' && <svg viewBox="0 0 24 24"><path d="M14 14l-4-4c2-5 6-7 11-7 0 5-2 9-7 11Z M10 10H6l-3 4h5M14 14v4l-4 3v-5M7 16c-3 1-4 5-4 5s4-1 5-4Z"/><circle cx="15.5" cy="8.5" r="1.6"/></svg>}
+                {capability.icon === 'power' && <svg viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10.5 10.5h3v3h-3zM9 3v4m3-4v4m3-4v4M9 17v4m3-4v4m3-4v4M3 9h4m-4 3h4m-4 3h4m10-6h4m-4 3h4m-4 3h4"/></svg>}
+                {capability.icon === 'propulsion' && <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7m0 4v7M3 12h7m4 0h7M5.6 5.6l5 5m2.8 2.8 5 5m0-12.8-5 5m-2.8 2.8-5 5"/></svg>}
+                {capability.icon === 'embedded' && <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 9h6v6H9zM9 2v4m3-4v4m3-4v4M9 18v4m3-4v4m3-4v4M2 9h4m-4 3h4m-4 3h4m12-6h4m-4 3h4m-4 3h4"/></svg>}
+                {capability.icon === 'integration' && <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="3.5" r="1.8"/><circle cx="12" cy="20.5" r="1.8"/><circle cx="4.5" cy="7.5" r="1.8"/><circle cx="19.5" cy="7.5" r="1.8"/><circle cx="4.5" cy="16.5" r="1.8"/><circle cx="19.5" cy="16.5" r="1.8"/><path d="M12 5.3v4.2M12 14.5v4.2M6 8.4l3.8 2.3m4.4 2.6 3.8 2.3M18 8.4l-3.8 2.3m-4.4 2.6L6 15.6"/></svg>}
+                {capability.icon === 'validation' && <svg viewBox="0 0 24 24"><path d="m12 2.5 8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6l8-3Z M8.5 12l2.5 2.5 4.5-5"/></svg>}
+              </span>
+              <span class="d-cap-card-number">0{index + 1}</span>
+              <h3>{capability.title}</h3>
+              <p>{capability.description}</p>
+              <span class="d-cap-card-detail">{capability.detail}</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const stories = document.querySelectorAll<HTMLElement>('[data-capability-story]');
+  stories.forEach((story) => {
+    const track = story.querySelector<HTMLElement>('.d-cap-scroll-track');
+    const sticky = story.querySelector<HTMLElement>('.d-cap-sticky');
+    const cards = Array.from(story.querySelectorAll<HTMLElement>('[data-cap-step]'));
+    const current = story.querySelector<HTMLElement>('[data-cap-current]');
+    const sceneIndex = story.querySelector<HTMLElement>('[data-cap-scene-index]');
+    const fill = story.querySelector<HTMLElement>('[data-cap-progress-fill]');
+    let frame = 0;
+
+    const activate = (index: number) => {
+      const safeIndex = Math.max(0, Math.min(cards.length - 1, index));
+      story.dataset.activeStep = String(safeIndex);
+      cards.forEach((card, cardIndex) => {
+        const active = cardIndex === safeIndex;
+        card.classList.toggle('is-active', active);
+        if (active) card.setAttribute('aria-current', 'step');
+        else card.removeAttribute('aria-current');
+      });
+      const number = String(safeIndex + 1).padStart(2, '0');
+      if (current) current.textContent = number;
+      if (sceneIndex) sceneIndex.textContent = number;
+      if (fill) fill.style.transform = 'scaleY(' + ((safeIndex + 1) / cards.length) + ')';
+    };
+
+    const update = () => {
+      frame = 0;
+      if (!track || !sticky || !cards.length) return;
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - sticky.offsetHeight);
+      const progress = Math.max(0, Math.min(0.9999, -rect.top / scrollable));
+      activate(Math.floor(progress * cards.length));
+    };
+    const requestUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    cards.forEach((card, index) => {
+      const select = () => {
+        if (!track || !sticky) return;
+        const scrollable = Math.max(1, track.offsetHeight - sticky.offsetHeight);
+        const target = track.getBoundingClientRect().top + window.scrollY + scrollable * index / cards.length;
+        window.scrollTo({ top: target, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        activate(index);
+      };
+      card.addEventListener('click', select);
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          select();
+        }
+      });
+    });
+
+    activate(0);
+    update();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+  });
+</script>
+
+<style>
+  .d-capabilities {
+    --cap-ink: #08204a;
+    --cap-muted: #56688a;
+    --cap-blue: #0078ba;
+    --cap-cyan: #02ade2;
+    position: relative;
+    background: #edf5fd;
+    color: var(--cap-ink);
+    overflow: clip;
+  }
+  .d-cap-scroll-track { position: relative; height: 600vh; background: linear-gradient(180deg,#edf5fd 0%,#f9fcff 100%); }
+  .d-cap-sticky {
+    position: sticky;
+    top: 72px;
+    width: min(1440px,calc(100% - 64px));
+    height: calc(100svh - 72px);
+    min-height: 650px;
+    margin: 0 auto;
+    padding: clamp(26px,3.5vh,48px) 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(24px,4vh,48px);
+    overflow: hidden;
+  }
+  .d-cap-top { position: relative; display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; min-height: 42%; gap: 4%; }
+  .d-cap-heading { position: relative; z-index: 2; max-width: 620px; }
+  .d-cap-eyebrow { display: flex; align-items: center; gap: 18px; margin: 0 0 22px; color: #0072ad; font-size: 12px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+  .d-cap-eyebrow i { width: min(120px,12vw); height: 2px; background: #a9b8cc; }
+  .d-cap-heading h2 { margin: 0 0 22px; color: #08204a; font: 800 clamp(42px,5.2vw,76px)/1.04 Inter,sans-serif; letter-spacing: -.055em; }
+  .d-cap-heading h2 em { color: #0398d6; font-style: normal; }
+  .d-cap-intro { max-width: 440px; margin: 0 0 26px; color: #56688a; font-size: clamp(14px,1.2vw,17px); line-height: 1.7; }
+  .d-cap-cta { display: inline-flex; align-items: center; gap: 20px; min-height: 48px; padding: 0 23px; background: #0078ba; color: #fff; font: 600 14px Inter,sans-serif; text-decoration: none; transition: gap .25s,translate .25s; }
+  .d-cap-cta:hover { gap: 28px; translate: 0 -2px; color: #fff; }
+  .d-cap-scene { position: relative; align-self: stretch; min-height: 260px; overflow: hidden; background: #d8e9f5; -webkit-mask-image: linear-gradient(90deg,transparent 0%,#000 12%),linear-gradient(0deg,transparent 0%,#000 12%); mask-image: linear-gradient(90deg,transparent 0%,#000 12%),linear-gradient(0deg,transparent 0%,#000 12%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .d-cap-scene-image { display: block; width: 100%; height: 100%; min-height: 320px; object-fit: cover; object-position: right bottom; transform: scale(1.03); transition: transform 1s cubic-bezier(.65,0,.2,1),object-position 1s cubic-bezier(.65,0,.2,1); }
+  .d-cap-scene-shade { position: absolute; inset: 0; background: linear-gradient(90deg,rgba(237,245,253,.06),transparent 48%),linear-gradient(0deg,rgba(4,22,44,.52),transparent 48%); pointer-events: none; }
+  .d-cap-scene-scan { position: absolute; top: 8%; bottom: 8%; left: 12%; width: 2px; background: #02ade2; box-shadow: 0 0 26px 10px rgba(2,173,226,.32); opacity: .75; animation: d-cap-scan 3.4s ease-in-out infinite alternate; }
+  .d-cap-scene-label { position: absolute; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+  .d-cap-scene-label b { color: #9be7ff; font-size: 10px; }
+  .d-cap-scene-index { position: absolute; top: 18px; right: 20px; color: #fff; font-size: 24px; font-weight: 800; letter-spacing: -.05em; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+  .d-cap-scene-index i { font-size: 11px; font-style: normal; font-weight: 600; opacity: .75; }
+  .d-cap-story { display: grid; grid-template-columns: 34px minmax(0,1fr); gap: 18px; align-items: stretch; min-height: 220px; }
+  .d-cap-progress { display: flex; flex-direction: column; align-items: center; gap: 9px; color: #0078ba; font-size: 12px; font-weight: 800; }
+  .d-cap-progress-line { position: relative; width: 3px; flex: 1; overflow: hidden; background: #b8d1e3; }
+  .d-cap-progress-line i { position: absolute; inset: 0; background: #02ade2; transform: scaleY(.1667); transform-origin: top; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .d-cap-cards { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px; min-width: 0; }
+  .d-cap-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 205px; padding: 17px 16px 20px; overflow: hidden; border: 1px solid rgba(8,32,74,.08); border-radius: 14px; background: rgba(255,255,255,.9); box-shadow: 0 12px 30px rgba(8,32,74,.07); color: var(--cap-ink); text-align: left; cursor: pointer; opacity: .82; transform: translateY(0); transition: opacity .35s,border-color .35s,box-shadow .35s,transform .35s,background .35s; }
+  .d-cap-card:hover,.d-cap-card:focus-visible { border-color: #b8e4f7; outline: none; transform: translateY(-4px); }
+  .d-cap-card.is-active { border-color: #02ade2; background: #fff; opacity: 1; transform: translateY(-8px); box-shadow: 0 5px 0 #02ade2,0 22px 36px rgba(2,130,200,.16); }
+  .d-cap-card-icon { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 50%; background: #e0f3fc; color: #0a8fd0; transition: background .35s,color .35s; }
+  .d-cap-card-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .d-cap-card.is-active .d-cap-card-icon { background: #02ade2; color: #fff; }
+  .d-cap-card-number { margin-bottom: 8px; color: #0078ba; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+  .d-cap-card h3 { margin: 0 0 8px; color: #08204a; font-size: clamp(13px,1.05vw,16px); font-weight: 800; line-height: 1.25; letter-spacing: -.025em; }
+  .d-cap-card p { margin: 0; color: #56688a; font-size: clamp(11px,.88vw,13px); line-height: 1.45; }
+  .d-cap-card-detail { display: none; }
+  .d-capabilities[data-active-step="0"] .d-cap-scene-image { object-position: right bottom; transform: scale(1.03); }
+  .d-capabilities[data-active-step="1"] .d-cap-scene-image { object-position: 70% 45%; transform: scale(1.22); }
+  .d-capabilities[data-active-step="2"] .d-cap-scene-image { object-position: 88% 70%; transform: scale(1.28); }
+  .d-capabilities[data-active-step="3"] .d-cap-scene-image { object-position: 45% 50%; transform: scale(1.2); }
+  .d-capabilities[data-active-step="4"] .d-cap-scene-image { object-position: 20% 60%; transform: scale(1.3); }
+  .d-capabilities[data-active-step="5"] .d-cap-scene-image { object-position: center center; transform: scale(1.36); }
+  @keyframes d-cap-scan { from { left: 12%; } to { left: 94%; } }
+  html[data-theme='dark'] .d-capabilities { --cap-ink: #eaf2ff; --cap-muted: #a3b6d1; background: #061a35; color: #eaf2ff; }
+  html[data-theme='dark'] .d-cap-scroll-track { background: linear-gradient(180deg,#061a35 0%,#0a2340 100%); }
+  html[data-theme='dark'] .d-cap-heading h2 { color: #fff; }
+  html[data-theme='dark'] .d-cap-eyebrow { color: #69d9ff; }
+  html[data-theme='dark'] .d-cap-eyebrow i { background: rgba(163,182,209,.42); }
+  html[data-theme='dark'] .d-cap-intro { color: #c1d1e3; }
+  html[data-theme='dark'] .d-cap-card { border-color: rgba(163,182,209,.16); background: #102b4c; color: #eaf2ff; box-shadow: 0 8px 20px rgba(0,0,0,.14); }
+  html[data-theme='dark'] .d-cap-card h3 { color: #fff; }
+  html[data-theme='dark'] .d-cap-card p { color: #a3b6d1; }
+  html[data-theme='dark'] .d-cap-card.is-active { border-color: #08a9d6; background: #153858; box-shadow: 0 5px 0 #08a9d6,0 18px 34px rgba(0,0,0,.22); }
+  html[data-theme='dark'] .d-cap-card-icon { background: rgba(8,169,214,.18); color: #4fd1ff; }
+  html[data-theme='dark'] .d-cap-card.is-active .d-cap-card-icon { background: #08a9d6; color: #fff; }
+  html[data-theme='dark'] .d-cap-progress { color: #69d9ff; }
+  html[data-theme='dark'] .d-cap-progress-line { background: rgba(163,182,209,.2); }
+  @media (max-width: 1100px) {
+    .d-cap-sticky { min-height: 650px; }
+    .d-cap-top { grid-template-columns: .9fr 1.1fr; gap: 2%; }
+    .d-cap-cards { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+    .d-cap-card { min-height: 140px; padding: 12px 14px; }
+    .d-cap-card-icon { flex-basis: 38px; width: 38px; height: 38px; margin-bottom: 8px; }
+    .d-cap-card-icon svg { width: 21px; height: 21px; }
+  }
+  @media (max-width: 760px) {
+    .d-cap-scroll-track { height: 600vh; }
+    .d-cap-sticky { top: 64px; width: calc(100% - 32px); height: calc(100svh - 64px); min-height: 620px; padding: 16px 0; gap: 14px; }
+    .d-cap-top { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 12px; min-height: 0; }
+    .d-cap-heading { max-width: none; }
+    .d-cap-eyebrow { gap: 9px; margin-bottom: 9px; font-size: 9px; }
+    .d-cap-eyebrow i { width: 20vw; }
+    .d-cap-heading h2 { margin-bottom: 8px; font-size: clamp(30px,8.2vw,44px); }
+    .d-cap-intro { margin-bottom: 9px; font-size: 11px; line-height: 1.45; }
+    .d-cap-cta { min-height: 34px; padding: 0 14px; font-size: 10px; gap: 14px; }
+    .d-cap-scene { min-height: 112px; height: 112px; }
+    .d-cap-scene-image { min-height: 112px; }
+    .d-cap-scene-label { right: 9px; bottom: 8px; font-size: 7px; }
+    .d-cap-scene-label b { font-size: 8px; }
+    .d-cap-scene-index { top: 8px; right: 9px; font-size: 15px; }
+    .d-cap-story { grid-template-columns: 20px minmax(0,1fr); gap: 8px; min-height: 0; }
+    .d-cap-progress { gap: 5px; font-size: 10px; }
+    .d-cap-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+    .d-cap-card { min-height: 102px; padding: 8px 9px; border-radius: 10px; }
+    .d-cap-card-icon { flex-basis: 28px; width: 28px; height: 28px; margin-bottom: 5px; }
+    .d-cap-card-icon svg { width: 17px; height: 17px; }
+    .d-cap-card-number { margin-bottom: 4px; font-size: 8px; }
+    .d-cap-card h3 { margin-bottom: 4px; font-size: 10px; }
+    .d-cap-card p { font-size: 8px; line-height: 1.25; }
+  }
+  @media (max-width: 390px) {
+    .d-cap-sticky { min-height: 590px; padding-top: 10px; }
+    .d-cap-heading h2 { font-size: clamp(28px,8.5vw,36px); }
+    .d-cap-intro { font-size: 10px; }
+    .d-cap-scene { height: 92px; min-height: 92px; }
+    .d-cap-scene-image { min-height: 92px; }
+    .d-cap-card { min-height: 94px; padding: 7px; }
+    .d-cap-card h3 { font-size: 9px; }
+    .d-cap-card p { font-size: 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .d-capabilities *, .d-capabilities *::before, .d-capabilities *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
