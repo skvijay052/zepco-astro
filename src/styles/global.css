@@ -248,8 +248,8 @@ button,
 
 
 /* Homepage Industries section and card surfaces — explicit light/dark palette. */
-html[data-theme='light'] #industries.section-industries { background:#FFFFFF !important; }
-html[data-theme='dark'] #industries.section-industries { background:#03091A !important; }
+html[data-theme='light'] #industries.section-industries { background:#F0F7FC !important; }
+html[data-theme='dark'] #industries.section-industries { background:#071A2B !important; }
 html[data-theme='light'] #industries .industry-card { background:#FFFFFF !important; border:1px solid #EEEEEE; }
 html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) { background:#F8FBFD !important; }
 html[data-theme='dark'] #industries .industry-card { background:#071A2B !important; border:1px solid #29405B; }
@@ -265,8 +265,8 @@ html[data-theme='light'] #trust .trust-card:is(:hover, :focus-within) { backgrou
 html[data-theme='dark'] #trust .trust-card { background:rgba(255,255,255,0%) !important; }
 html[data-theme='dark'] #trust .trust-card:is(:hover, :focus-within) { background:rgba(247,247,247,0.05) !important; }
 
-html[data-theme='light'] #industries.section-industries { background:#FFFFFF !important; }
-html[data-theme='dark'] #industries.section-industries { background:#03091A !important; }
+html[data-theme='light'] #industries.section-industries { background:#F0F7FC !important; }
+html[data-theme='dark'] #industries.section-industries { background:#071A2B !important; }
 html[data-theme='light'] #industries .industry-card { background:#FFFFFF !important; border:1px solid #EEEEEE !important; }
 html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) { background:#F8FBFD !important; }
 html[data-theme='dark'] #industries .industry-card { background:#071A2B !important; border:1px solid #29405B !important; }
