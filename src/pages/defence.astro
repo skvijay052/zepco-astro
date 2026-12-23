@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import { products as catalogueProducts } from '../data/products';
 import ProductVisual from '../components/ProductVisual.astro';
 import DefenceHero from '../components/DefenceHero.astro';
+import DefenceCapabilities from '../components/DefenceCapabilities.astro';
 
 const capabilities = [
   { id:'power', n:'01', title:'Mission-critical power conversion', eyebrow:'POWER ELECTRONICS', desc:'Indigenous, ruggedised power electronics for demanding applications including radar, communications and other mission-critical defence systems. ZEPCO develops conversion technologies around the needs of the wider platform.', tags:['AC-DC power supplies','DC-DC converters','DC-AC inverters','Rectifiers'], image:'/images/photo-1518770660439-4636190af475-450.jpg', alt:'Advanced electronic circuitry and power components' },
@@ -63,61 +64,7 @@ const applications = [
       </div>
     </section>
 
-    <section class="d-capabilities" id="capabilities" aria-labelledby="d-cap-title">
-      <div class="d-cap-scroll-track">
-        <div class="d-wrap d-cap-sticky">
-          <div class="d-cap-design-head">
-            <div class="d-cap-heading-copy">
-              <p class="d-cap-design-eyebrow"><span>02 / ENGINEERING CAPABILITIES</span><i aria-hidden="true"></i></p>
-              <h2 id="d-cap-title">Technology built<br />around the <em>mission.</em></h2>
-              <p class="d-cap-intro">Indigenous innovation and deep engineering expertise to power defence and aerospace applications.</p>
-              <a class="d-cap-design-cta" href="#capabilities">Explore Capabilities <span aria-hidden="true">→</span></a>
-            </div>
-            <div class="d-cap-aerospace" aria-label="ZEPCO defence and aerospace applications">
-              <img src="/images/photo-1564410267841-915d8e4d71ea-900.jpg" alt="Aerospace and defence application" loading="lazy" decoding="async" />
-              <span class="d-cap-orbit d-cap-orbit-one" aria-hidden="true"></span>
-              <span class="d-cap-orbit d-cap-orbit-two" aria-hidden="true"></span>
-              <span class="d-cap-orbit-dot" aria-hidden="true"></span>
-              <span class="d-cap-visual-label">ENGINEERED FOR THE MISSION <b>ZEPCO / DEFENCE</b></span>
-            </div>
-          </div>
-          <div class="d-cap-story">
-            <div class="d-cap-story-rail" aria-label="Capability progress">
-              <span class="d-cap-current" aria-live="polite">01</span>
-              <span class="d-cap-rail-line"><i></i></span>
-              <span class="d-cap-total">06</span>
-            </div>
-            <div class="d-cap-card-grid" aria-label="Engineering capabilities">
-              <article class="d-capability-card active" data-story-step="0" aria-current="step">
-                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 27 20 14l4 8 17-7-9 17-8-4-10 12-2-11-5-2Z"/><path d="m20 14 2-7 5 5M11 40l-4 2"/></svg></span>
-                <h3>Mission-First Engineering</h3><p>Built for the most demanding missions.</p>
-              </article>
-              <article class="d-capability-card" data-story-step="1">
-                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="4"/><path d="M18 18h12v12H18zM18 5v7m12-7v7M18 36v7m12-7v7M5 18h7m-7 12h7m24-12h7m-7 12h7"/></svg></span>
-                <h3>Indigenous Power Conversion</h3><p>Efficient, reliable and made in India.</p>
-              </article>
-              <article class="d-capability-card" data-story-step="2">
-                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v12m17 5H29M24 41V29M7 24h12M12 12l8 8m16-8-8 8m8 16-8-8m-16 8 8-8"/></svg></span>
-                <h3>Electric Propulsion</h3><p>Cleaner, smarter propulsion systems.</p>
-              </article>
-              <article class="d-capability-card" data-story-step="3">
-                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3"/><path d="M18 18h12v12H18zM18 5v7m12-7v7M18 36v7m12-7v7M5 18h7m-7 12h7m24-12h7m-7 12h7"/></svg></span>
-                <h3>Embedded Electronics</h3><p>Intelligent electronics for advanced systems.</p>
-              </article>
-              <article class="d-capability-card" data-story-step="4">
-                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="9" r="4"/><circle cx="10" cy="30" r="4"/><circle cx="38" cy="30" r="4"/><circle cx="24" cy="40" r="4"/><path d="m22 13-9 13m13-13 9 13M14 30h20M12 33l9 5m15-5-9 5"/></svg></span>
-                <h3>System Integration</h3><p>Seamless integration across platforms.</p>
-              </article>
-              <article class="d-capability-card" data-story-step="5">
-                <span class="d-cap-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 16-15 21C15 38 9 32 9 22V11l15-6Z"/><path d="m16 24 6 6 11-13"/></svg></span>
-                <h3>Testing &amp; Validation</h3><p>Rigorous validation for assured performance.</p>
-              </article>
-            </div>
-            <div class="d-cap-story-count"><span>01</span><span>—</span><span>06</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <DefenceCapabilities />
 
     <section class="d-applications">
       <div class="d-wrap">
