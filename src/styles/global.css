@@ -235,3 +235,11 @@ html[data-theme='light'] .industry-vignette { background: linear-gradient(90deg,
 /* Global Inter typography and white Industries surface. */
 html[data-theme='light'] .section-industries { background: #fff !important; }
 button, input, select, textarea { font-family: 'Inter', sans-serif; }
+
+
+/* Site-wide square-corner design: remove rounded corners across every page. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
