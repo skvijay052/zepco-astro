@@ -74,8 +74,8 @@
   .z-defence-hero h1 :global(span) { color:var(--z-accent); }
   .z-defence-lead {
     margin:0;
-    color:var(--z-muted);
-    font-size:19px;
+    color:#8b9bb4!important;
+    font-size:20px;
   }
   .z-defence-actions { display:flex; flex-wrap:wrap; gap:12px; }
   .z-defence-button {
@@ -100,11 +100,10 @@
     text-decoration:none;
   }
   .z-defence-button.z-primary,.z-defence-button.z-primary:hover {
-    border-color:var(--z-accent);
-    background:var(--z-accent);
-    color:#04121F;
+    border-color:#018ac1!important;
+    color:#fff!important;
+    background:#018ac1!important;
   }
-  .z-defence-button.z-primary:hover { box-shadow:0 12px 32px rgba(79,209,255,.4); }
   .z-defence-hero::before {
     position:absolute;
     inset:0;
@@ -173,7 +172,6 @@
     .z-defence-split { gap:32px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
     .z-defence-copy { gap:20px; }
     .z-defence-hero h1 { font-size:clamp(38px,9vw,54px); }
-    .z-defence-lead { font-size:17px; }
     .z-defence-radar { max-width:390px; }
   }
   @media(max-width:420px) {
