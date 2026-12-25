@@ -32,18 +32,18 @@ import { PILLARS } from '../data/homepage';
 <style>
   .section-trust{padding:85px 0 95px;background:#FFFFFF;color:#111}
   .trust-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
-  .trust-label{display:flex;align-items:center;gap:12px;color:var(--color-gold-500);font-size:.92rem;letter-spacing:.3em;text-transform:capitalize;font-weight:600;margin-bottom:16px}
+  .trust-label{display:flex;align-items:center;gap:12px;color:var(--color-gold-500);font-size:.92rem;letter-spacing:.3em;text-transform:capitalize;font-weight:600;margin-bottom:0}
   .trust-label span:first-child{display:block;width:32px;height:1px;background:var(--color-gold-500);flex:0 0 32px}
   .trust-heading{font-size:3rem;line-height:1.25;letter-spacing:.02em;margin:0;font-weight:700;color:#03091a}
   .trust-heading span{color:var(--color-gold-500)}
-  .trust-intro{max-width:930px;color:#8b9bb4;font-size:14px;line-height:1.75;margin:32px 0 52px}
+  .trust-intro{color:#3f3f3f !important;font-size:.92rem;line-height:1.75;margin:8px 0 52px}
   .trust-grid{display:grid;grid-template-columns:repeat(5,1fr);background:transparent;border:1px solid #eee}
   .trust-card{min-height:315px;padding:30px 20px 27px;border-right:1px solid #eee;background:#F0F7FC;transition:.25s;display:flex;flex-direction:column}
   .trust-card:last-child{border-right:0}
   .trust-card:hover{background:rgba(247,247,247,0.68);transform:translateY(-3px)}
-  .trust-card>strong{display:block;color:var(--color-gold-500);font-size:38px;line-height:1;font-weight:800;margin-bottom:42px;letter-spacing:-.04em}
-  .trust-card h3{font-size:20px;line-height:1.35;text-transform:none;margin:0 0 11px;font-weight:800;color:#111}
-  .trust-card p{font-size:14px;line-height:1.62;color:#8b9bb4;margin:0}
+  .trust-card>strong{display:block;color:var(--color-gold-500);font-size:clamp(3.2rem, 7vw, 2rem);line-height:1;font-weight:800;margin-bottom:42px;letter-spacing:-.04em}
+  .trust-card h3{font-size:18px;line-height:1.35;text-transform:none;margin:0 0 11px;font-weight:800;color:#111}
+  .trust-card p{font-size:.92rem;line-height:1.62;color:#3f3f3f !important;margin:0}
 
   @media(max-width:1050px){
     .trust-grid{grid-template-columns:repeat(3,1fr)}
@@ -62,14 +62,15 @@ import { PILLARS } from '../data/homepage';
     .section-trust{padding:58px 0 65px}
     .trust-container{width:calc(100% - 36px)}
     .trust-heading{font-size:clamp(38px,11vw,56px)}
-    .trust-intro{font-size:13px}
+
     .trust-grid{grid-template-columns:1fr}
     .trust-card,.trust-card:nth-child(n){border-right:0;border-bottom:1px solid #eee;min-height:260px}
     .trust-card:last-child{border-bottom:0}
   }
   html[data-theme='dark'] .section-trust{background:#03091A;color:#fff}
   html[data-theme='dark'] .trust-heading{color:#fff}
-  html[data-theme='dark'] .trust-intro,.dark .trust-card p{color:#aeb8c8}
+  html[data-theme='dark'] .trust-intro{color:#aeb8c8 !important}
+  html[data-theme='dark'] .trust-card p{color:#aeb8c8 !important}
   html[data-theme='dark'] .trust-grid{background:transparent;border-color:#29405b}
   html[data-theme='dark'] .trust-card{border-color:#29405b;background:rgba(255,255,255,0%)}
   html[data-theme='dark'] .trust-card:hover{background:rgba(247,247,247,0.05)}
