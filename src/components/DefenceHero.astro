@@ -37,7 +37,7 @@
     --z-line:rgba(160,190,230,.18);
     --z-text:#EAF2FF;
     --z-muted:#A3B6D1;
-    --z-accent:#4FD1FF;
+    --z-accent:#018ac1;
     position:relative;
     overflow:hidden;
     background:var(--z-bg);
@@ -133,7 +133,7 @@
   .z-radar-sweep {
     inset:0;
     border:0;
-    background:conic-gradient(transparent 260deg,rgba(79,209,255,.4));
+    background:conic-gradient(transparent 260deg,rgba(1,138,193,.4));
     animation:z-radar-spin 5s linear infinite;
   }
   .z-radar-dot {
@@ -163,8 +163,8 @@
   @keyframes z-rise-in { from { opacity:0; transform:translateY(34px); } }
   @keyframes z-radar-spin { to { transform:rotate(1turn); } }
   @keyframes z-radar-ping {
-    from { box-shadow:0 0 0 0 rgba(79,209,255,.7); }
-    to { box-shadow:0 0 0 18px rgba(79,209,255,0); }
+    from { box-shadow:0 0 0 0 rgba(1,138,193,.7); }
+    to { box-shadow:0 0 0 18px rgba(1,138,193,0); }
   }
   @keyframes z-radar-float { 50% { translate:0 -10px; } }
   @media(max-width:760px) {
