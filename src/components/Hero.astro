@@ -12,7 +12,7 @@ import Icon from './Icon.astro';
   <div class="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true"></div>
   <div class="hero-accent absolute top-0 left-0 w-px h-full" aria-hidden="true"></div>
 
-  <div class="hero-content absolute inset-x-0 bottom-[40px] w-full" style="padding-inline: 6rem;">
+  <div class="hero-content absolute inset-x-0 bottom-[40px] w-full">
     <div class="w-full">
       <h1 class="font-display font-bold leading-none mb-8" style="text-transform: none;">
         <span class="hero-intro hero-reveal" style="--reveal-delay: 120ms">Engineering Advanced</span>
@@ -73,7 +73,11 @@ import Icon from './Icon.astro';
   .hero-bottom-shade { background: linear-gradient(to bottom, transparent, #03091A); }
   .hero-grid { background-image: linear-gradient(rgba(196,154,46,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(196,154,46,.03) 1px, transparent 1px); background-size: 80px 80px; }
   .hero-accent { background: linear-gradient(to bottom, transparent 10%, #C49A2E 50%, transparent 90%); }
+  .hero .hero-content { padding-inline: 6rem; }
   .hero-content { opacity: var(--hero-opacity, 1); transform: translateY(var(--hero-offset, 0px)); transition: opacity .05s linear, transform .05s linear; }
+  @media (min-width: 2001px) {
+    .hero .hero-content { bottom: 80px; padding-inline: 10rem; }
+  }
   .hero-content[data-faded='true']:not(:focus-within) { pointer-events: none; }
   .hero-content:focus-within { opacity: 1; transform: none; }
   .hero-content:focus-within .hero-reveal { animation: none; }
