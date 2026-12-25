@@ -954,4 +954,47 @@ html[data-theme='dark'] .defence-page .d-cap-icon{background:rgba(8,169,214,.18)
 @media(prefers-reduced-motion:reduce){
  .defence-page .d-capability-card,.defence-page .d-capability-card:after,.defence-page .d-cap-rail-line i,.defence-page .d-cap-design-cta{transition:none!important;transform:none!important}
 }
+
+/* Homepage-aligned Inter typography scale. Keep labels and data metadata compact. */
+.defence-page { font-family: 'Inter', sans-serif; }
+.defence-page .d-hero h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(3rem, 7.5vw, 5.3125rem);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: .02em;
+}
+.defence-page .d-heading-split h2,
+.defence-page .d-engineering-copy h2,
+.defence-page .d-assurance h2,
+.defence-page .d-cap-story-heading h2,
+.defence-page .d-cap-design-head h2,
+.defence-page .d-cta-copy h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2.375rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+.defence-page .d-cap-story-panel h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.875rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+.defence-page .d-heading-split > p,
+.defence-page .d-stats b,
+.defence-page .d-stats p,
+.defence-page .d-cap-copy > p,
+.defence-page .d-cap-story-panel > p,
+.defence-page .d-app-copy p,
+.defence-page .d-cap-card p,
+.defence-page .d-product-copy p,
+.defence-page .d-engineering-copy > p:not(.d-eyebrow),
+.defence-page .d-steps div,
+.defence-page .d-platform-list p,
+.defence-page .d-assurance-grid > div:nth-child(2) > p,
+.defence-page .d-cta-copy > p:not(.d-eyebrow) {
+  font-size: clamp(14px, 1vw, 16px);
+}
 </style>
