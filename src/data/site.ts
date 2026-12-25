@@ -33,7 +33,7 @@ export interface NavigationItem extends NavigationLink {
 export const navigation: readonly NavigationItem[] = [
   { id: 'story', label: 'Who We Are', href: site.links.companyStory },
   {
-    id: 'industries', label: 'Whom We Work For', href: '/#industries',
+    id: 'industries', label: 'What We Do', href: '/#industries',
     megaGroups: [
       { label: 'Power Electronics', items: [
         { label: 'AC-DC Power Supplies', href: '/technology' },
@@ -66,7 +66,7 @@ export const navigation: readonly NavigationItem[] = [
     ],
   },
   {
-    id: 'technologies', label: 'What We Do', href: '/technology',
+    id: 'technologies', label: 'Whom We Work For', href: '/technology',
     children: [
       { label: 'Advanced Power Electronics', href: '/technology' },
       { label: 'Electric Propulsion', href: '/technology#propulsion' },
