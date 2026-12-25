@@ -1,19 +1,36 @@
 ---
-const metrics = [
-  { value: '370+', label: 'Combined leadership Experience' },
-  { value: '45+', label: 'Design Engineers' },
-  { value: '360°', label: 'Concept-to-Manufacturing Engineering' },
-  { value: '5', label: 'Core industry verticals' },
-  { value: '19,024 ft', label: 'World record altitude achieved by Zepco Motors with 30kg payload' },
-  { value: '250W – 40kW', label: 'Wide range of drone motors' },
-];
+interface Metric {
+  value: string;
+  label: string;
+  description?: string;
+}
+
+interface Props {
+  metrics?: Metric[];
+  sectionId?: string;
+  ariaLabel?: string;
+}
+
+const {
+  metrics = [
+    { value: '370+', label: 'Combined leadership Experience' },
+    { value: '45+', label: 'Design Engineers' },
+    { value: '360°', label: 'Concept-to-Manufacturing Engineering' },
+    { value: '5', label: 'Core industry verticals' },
+    { value: '19,024 ft', label: 'World record altitude achieved by Zepco Motors with 30kg payload' },
+    { value: '250W – 40kW', label: 'Wide range of drone motors' },
+  ],
+  sectionId = 'about',
+  ariaLabel = 'Zepco in numbers',
+} = Astro.props;
 ---
-<section id="about" class="section-about zepco-metrics" aria-label="Zepco in numbers">
+<section id={sectionId} class="section-about zepco-metrics" aria-label={ariaLabel}>
   <dl class="metrics-grid">
     {metrics.map(({ value, label }) => (
       <div class="metric">
         <dt>{label}</dt>
         <dd>{value}</dd>
+        {description && <p>{description}</p>}
       </div>
     ))}
   </dl>
@@ -26,6 +43,8 @@ const metrics = [
   .metric:nth-child(n+4) { border-bottom: 0; }
   .metric dd { order: -1; margin: 0 0 12px; font-size: clamp(3.2rem, 7vw, 3.6rem); line-height: 1; font-family: Outfit, 'Helvetica Neue', Arial, sans-serif; font-weight: 200; letter-spacing: -.01em; color: #60b9fa; white-space: nowrap; }
   .metric dt { overflow-wrap: anywhere; max-width: 300px; margin: 0; font-weight: 400; line-height: 1.4; display: block; margin-top: 12px; font-size: .92rem; text-align: left; }
+  .metric p { max-width: 300px; margin: 8px 0 0; font-size: .82rem; line-height: 1.55; color: rgba(214, 221, 232, .78); text-align: left; }
+  :global(html[data-theme='light']) .metric p { color: #596574; }
   :global(html[data-theme='light']) .zepco-metrics { background: #fff !important; }
   :global(html[data-theme='light']) .metric dd { color: #006e9f; }
   :global(html[data-theme='light']) .metric dt { color: #111; }
