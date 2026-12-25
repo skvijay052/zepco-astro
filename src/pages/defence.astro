@@ -999,4 +999,9 @@ html[data-theme='dark'] .defence-page .d-cap-icon{background:rgba(8,169,214,.18)
 .defence-page .d-cta-copy > p:not(.d-eyebrow) {
   font-size: clamp(14px, 1vw, 16px);
 }
+
+/* Keep the Defence metrics section from inheriting a zero-padding override. */
+:global(.defence-page #defence-metrics.zepco-metrics) {
+  padding: clamp(3rem, 6vw, 6rem) 0 !important;
+}
 </style>
