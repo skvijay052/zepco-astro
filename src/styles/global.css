@@ -251,7 +251,7 @@ button,
 html[data-theme='light'] #industries.section-industries { background:#F0F7FC !important; }
 html[data-theme='dark'] #industries.section-industries { background:#071A2B !important; }
 html[data-theme='light'] #industries .industry-card { background:#FFFFFF !important; border:1px solid #EEEEEE; }
-html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) { background:#F8FBFD !important; }
+html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) { background:rgba(247,247,247,.45) !important; }
 html[data-theme='dark'] #industries .industry-card { background:#071A2B !important; border:1px solid #29405B; }
 html[data-theme='dark'] #industries .industry-card:is(:hover, :focus-within) { background:#0C1B38 !important; }
 
@@ -268,7 +268,7 @@ html[data-theme='dark'] #trust .trust-card:is(:hover, :focus-within) { backgroun
 html[data-theme='light'] #industries.section-industries { background:#F0F7FC !important; }
 html[data-theme='dark'] #industries.section-industries { background:#071A2B !important; }
 html[data-theme='light'] #industries .industry-card { background:#FFFFFF !important; border:1px solid #EEEEEE !important; }
-html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) { background:#F8FBFD !important; }
+html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) { background:rgba(247,247,247,.45) !important; }
 html[data-theme='dark'] #industries .industry-card { background:#071A2B !important; border:1px solid #29405B !important; }
 html[data-theme='dark'] #industries .industry-card:is(:hover, :focus-within) { background:#0C1B38 !important; }
 
