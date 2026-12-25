@@ -20,16 +20,16 @@ const metrics = [
 </section>
 <style>
   .zepco-metrics { display: flex; align-items: center; justify-content: center; width: 100%; background: #03091a; color: #60b9fa; padding: clamp(3rem, 6vw, 6rem) 0; }
-  .metrics-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, auto); align-items: stretch; justify-items: stretch; gap: clamp(18px, 3vw, 40px); width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
-  .metric { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; min-width: 0; }
+  .metrics-grid { grid-template-rows: repeat(2, auto); grid-template-columns: repeat(3, minmax(0, 1fr)); place-items: stretch stretch; gap: 0; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; display: grid; }
+  .metric { text-align: center; flex-direction: column; justify-content: flex-start; align-items: flex-start; min-width: 0; display: flex; padding: clamp(30px, 4.5vw, 56px) clamp(18px, 3.5vw, 44px); border-right: 1px solid rgba(10, 60, 100, .15); border-bottom: 1px solid rgba(10, 60, 100, .15); }
+  .metric:nth-child(3n) { border-right: none; }
+  .metric:nth-child(n+4) { border-bottom: 0; }
   .metric dd { order: -1; margin: 0 0 12px; font-size: clamp(3.2rem, 7vw, 3.6rem); line-height: 1; font-family: Outfit, 'Helvetica Neue', Arial, sans-serif; font-weight: 200; letter-spacing: -.01em; color: #60b9fa; white-space: nowrap; }
-  .metric dt { margin: 0; max-width: 300px; font-size: clamp(.875rem, 1.45vw, 1.2rem); line-height: 1.4; font-weight: 500; color: #fff; overflow-wrap: anywhere; }
+  .metric dt { overflow-wrap: anywhere; max-width: 300px; margin: 0; font-weight: 400; line-height: 1.4; display: block; margin-top: 12px; font-size: .92rem; text-align: left; }
   :global(html[data-theme='light']) .zepco-metrics { background: #fff !important; }
   :global(html[data-theme='light']) .metric dd { color: #006e9f; }
   :global(html[data-theme='light']) .metric dt { color: #111; }
   @media (max-width: 767px) {
-    .metrics-grid { gap: 16px 10px; padding-inline: 16px; }
     .metric dd { margin-bottom: 8px; }
-    .metric dt { font-size: clamp(11px, 2.2vw, 14px); line-height: 1.35; }
   }
 </style>
