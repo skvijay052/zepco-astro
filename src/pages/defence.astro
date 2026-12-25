@@ -6,12 +6,21 @@ import { products as catalogueProducts } from '../data/products';
 import ProductVisual from '../components/ProductVisual.astro';
 import DefenceHero from '../components/DefenceHero.astro';
 import DefenceMissionStack from '../components/DefenceMissionStack.astro';
+import WhoWeAre from '../components/WhoWeAre.astro';
 
 const capabilities = [
   { id:'power', n:'01', title:'Mission-critical power conversion', eyebrow:'POWER ELECTRONICS', desc:'Indigenous, ruggedised power electronics for demanding applications including radar, communications and other mission-critical defence systems. ZEPCO develops conversion technologies around the needs of the wider platform.', tags:['AC-DC power supplies','DC-DC converters','DC-AC inverters','Rectifiers'], image:'/images/photo-1518770660439-4636190af475-450.jpg', alt:'Advanced electronic circuitry and power components' },
   { id:'propulsion', n:'02', title:'Efficient propulsion. Precise control.', eyebrow:'ELECTRIC PROPULSION', desc:'High-performance electric motors and control electronics for unmanned platforms and demanding electric applications. ZEPCO’s published propulsion range spans 250W to 40kW.', tags:['Drone motors','Electronic speed controllers','Motor controllers','Integrated propulsion'], image:'/images/photo-1508614999368-9260051292e5-450.jpg', alt:'Unmanned aerial platform in flight' },
   { id:'embedded', n:'03', title:'Intelligent electronics. Dependable testing.', eyebrow:'EMBEDDED ELECTRONICS & ATE', desc:'Embedded electronics and automatic test equipment supporting system control, product development and verification, with a focus on practical integration and repeatable testing.', tags:['Embedded systems','Automatic test equipment','Control electronics','Test platforms'], image:'/images/photo-1531297484001-80022131f5a1-450.jpg', alt:'Electronics engineering and test equipment' },
   { id:'engineering', n:'04', title:'From system architecture to manufacturing.', eyebrow:'ENGINEERING SERVICES', desc:'A multidisciplinary engineering team supports the development lifecycle, from architecture and hardware design to embedded firmware, simulation, validation and manufacturing support.', tags:['System architecture','Hardware design','Embedded firmware','Simulation & validation'], image:'/images/photo-1581091226825-a6a2a5aee158-450.jpg', alt:'Engineer working at an electronics design workstation' },
+];
+const defenceMetrics = [
+  { value: '370+', label: 'Combined leadership experience', description: 'Deep engineering and industry experience.' },
+  { value: '45+', label: 'Design engineers', description: 'Multidisciplinary design and development.' },
+  { value: '360°', label: 'Concept to manufacturing', description: 'Engineering across the development lifecycle.' },
+  { value: '5', label: 'Core industry verticals', description: 'Solutions across demanding sectors.' },
+  { value: '19,024 ft', label: 'World-record altitude achieved', description: 'By ZEPCO Motors with a 30 kg payload.' },
+  { value: '250W–40kW', label: 'Drone motor range', description: 'A broad range of electric propulsion capability.' },
 ];
 const defenceProductSlugs = [
   'kav-10kw',
@@ -53,14 +62,7 @@ const applications = [
     <section class="d-overview" id="overview" data-reveal>
       <div class="d-wrap">
         <div class="d-heading-split"><div><p class="d-eyebrow">01 / ZEPCO AT A GLANCE</p><h2>Engineering depth.<br /><em>Real-world execution.</em></h2></div><p>A multidisciplinary engineering company focused on advanced power electronics and electric propulsion — bringing design, development and manufacturing support together for demanding applications.</p></div>
-        <div class="d-stats" data-reveal>
-          <article><strong data-count="370" data-suffix="+">370+</strong><b>Combined leadership experience</b><p>Deep engineering and industry experience.</p></article>
-          <article><strong data-count="45" data-suffix="+">45+</strong><b>Design engineers</b><p>Multidisciplinary design and development.</p></article>
-          <article><strong data-count="360" data-suffix="°">360°</strong><b>Concept to manufacturing</b><p>Engineering across the development lifecycle.</p></article>
-          <article><strong data-count="5" data-suffix="">5</strong><b>Core industry verticals</b><p>Solutions across demanding sectors.</p></article>
-          <article><strong data-count="19024" data-suffix=" ft">19,024 ft</strong><b>World-record altitude achieved</b><p>By ZEPCO Motors with a 30 kg payload.</p></article>
-          <article><strong>250W–40kW</strong><b>Drone motor range</b><p>A broad range of electric propulsion capability.</p></article>
-        </div>
+        <WhoWeAre metrics={defenceMetrics} sectionId="defence-metrics" ariaLabel="ZEPCO defence engineering metrics" />
       </div>
     </section>
 
