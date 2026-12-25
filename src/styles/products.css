@@ -1,11 +1,11 @@
 .catalog {
-  --surface:#fff; --line:#dbe2e8; --muted:#526172; --accent:#006e9a;
+  --surface:#fff; --line:#dbe2e8; --muted:#526172; --accent:#018ac1;
   padding-top:64px; color:#101b2e; background:var(--surface);
   .wrap { width:min(1180px,calc(100% - 48px)); margin:auto }
   .catalog-banner { color:white; background:linear-gradient(90deg,#03091af5,#03091a55),url(/images/technology-hero.png) center 48%/cover; padding:clamp(64px,9vw,132px) 0 }
   .catalog-banner p { font-size:clamp(15px,1.6vw,22px); margin-bottom:12px }
   h1 { font-size:clamp(46px,6vw,86px); line-height:1.05; font-weight:600; letter-spacing:-.045em }
-  em { color:#34b9ed; font-weight:400 }
+  em { color:#018ac1; font-weight:400 }
   h2 { font-size:24px; line-height:1.2; font-weight:600; letter-spacing:-.025em }
   .inventory { padding:44px 0 88px }
   .filters,.resource,.view,dl div { display:flex; align-items:center; justify-content:space-between; gap:18px }
@@ -43,8 +43,8 @@
   dd { text-align:right; font-weight:600 }
   .resources { grid-template-columns:1fr 2fr; margin-top:60px; border-top:1px solid var(--line); padding-top:32px }
   .resource+.resource { border-top:1px solid var(--line); margin-top:20px; padding-top:20px }
-  .resource button,button[type=submit] { background:#0076a4; color:white; padding:12px 20px; border-radius:4px; flex:none }
-  .resource button:hover,button[type=submit]:hover { background:#00587c }
+  .resource button,button[type=submit] { background:#018ac1; color:white; padding:12px 20px; border-radius:4px; flex:none }
+  .resource button:hover,button[type=submit]:hover { background:#018ac1 }
   dialog { margin:auto; width:min(460px,92vw); max-height:92dvh; background:var(--surface); color:inherit; border-radius:12px }
   dialog::backdrop { background:#03091abf }
   form { display:grid; gap:18px; padding:clamp(20px,4vw,36px) }
@@ -63,7 +63,7 @@
   }
   @media(max-width:600px) { .products-grid { grid-template-columns:minmax(0,1fr) } }
 }
-html[data-theme=dark] .catalog { --surface:#060f26; --muted:#b8c6dd; --line:#344762; --accent:#50cbfc; color:white; color-scheme:dark }
+html[data-theme=dark] .catalog { --surface:#060f26; --muted:#b8c6dd; --line:#344762; --accent:#018ac1; color:white; color-scheme:dark }
 body:has(#download[open]) { overflow:hidden }
 @media (max-width: 1280px) {
   .catalog .filters,.catalog .resources { padding-right:32px }
