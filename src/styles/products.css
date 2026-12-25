@@ -25,7 +25,7 @@
   .product-card:hover { border-color:var(--accent) }
   .product-art { background:#f6f8fa; display:grid; place-items:center; aspect-ratio:1.65; padding:7%; overflow:hidden; position:relative }
   .product-art img { position:absolute; width:84%; height:80%; object-fit:contain; mix-blend-mode:multiply }
-  .rating { color:#163955; text-align:center }
+  .rating { color:#018ac1; text-align:center }
   .rating strong { display:block; font-size:clamp(25px,2.6vw,42px); line-height:1.25; letter-spacing:-.04em }
   .card-copy { padding:24px; flex:1 }
   .eyebrow { font-size:14px; margin-bottom:10px }
