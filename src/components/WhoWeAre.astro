@@ -26,7 +26,7 @@ const {
 ---
 <section id={sectionId} class="section-about zepco-metrics" aria-label={ariaLabel}>
   <dl class="metrics-grid">
-    {metrics.map(({ value, label }) => (
+    {metrics.map(({ value, label, description }) => (
       <div class="metric">
         <dt>{label}</dt>
         <dd>{value}</dd>
