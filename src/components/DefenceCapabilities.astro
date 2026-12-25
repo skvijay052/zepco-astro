@@ -173,7 +173,7 @@ const capabilities = [
   .d-cap-cards { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 12px; min-width: 0; }
   .d-cap-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; min-height: 205px; padding: 17px 16px 20px; overflow: hidden; border: 1px solid rgba(8,32,74,.08); border-radius: 14px; background: rgba(255,255,255,.9); box-shadow: 0 12px 30px rgba(8,32,74,.07); color: var(--cap-ink); text-align: left; cursor: pointer; opacity: .82; transform: translateY(0); transition: opacity .35s,border-color .35s,box-shadow .35s,transform .35s,background .35s; }
   .d-cap-card:hover,.d-cap-card:focus-visible { border-color: #018ac1; outline: none; transform: translateY(-4px); }
-  .d-cap-card.is-active { border-color: #018ac1; background: #fff; opacity: 1; transform: translateY(-8px); box-shadow: 0 5px 0 #018ac1,0 22px 36px rgba(2,130,200,.16); }
+  .d-cap-card.is-active { border-color: #018ac1; background: #fff; opacity: 1; transform: translateY(-8px); box-shadow: 0 5px 0 #018ac1,0 22px 36px rgba(1, 138, 193, ,.16); }
   .d-cap-card-icon { display: grid; place-items: center; flex: 0 0 48px; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 50%; background: #e0f3fc; color: #018ac1; transition: background .35s,color .35s; }
   .d-cap-card-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .d-cap-card.is-active .d-cap-card-icon { background: #018ac1; color: #fff; }
