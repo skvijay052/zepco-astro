@@ -60,7 +60,11 @@ const steps = [
     line-height: 1.04;
     letter-spacing: -.055em;
   }
-  .mission-stack-section h2 { max-width: 900px; font-size: clamp(2.375rem, 4.5vw, 3.5rem); }
+  .mission-stack-section h2 {
+    max-width: 900px;
+    font-size: var(--text-5xl);
+    line-height: var(--tw-leading, var(--text-5xl--line-height));
+  }
   .mission-stack-section h2 em, .mission-stack-card h3 em { color: var(--mission-accent); font-style: normal; }
   .mission-stack-intro { max-width: 680px; margin: 22px 0 36px; color: var(--mission-muted); font-size: 16px; line-height: 1.75; }
   .mission-stack-list { position: relative; padding-bottom: 8px; }
