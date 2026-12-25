@@ -168,7 +168,7 @@ const { items, variant } = Astro.props;
   /* Mega menu — matched to the supplied Defence reference HTML. */
   .desktop .mega-menu-panel {
     position: fixed;
-    top: 64px;
+    top: 55px;
     left: 0;
     right: 0;
     z-index: 60;
@@ -178,20 +178,20 @@ const { items, variant } = Astro.props;
     border: 0;
     border-bottom: 1px solid var(--mega-line);
     background: var(--mega-bg);
-    box-shadow: 0 32px 60px -30px rgba(0,0,0,.55);
+    box-shadow: 0 32px 60px -30px #0000008c;
     transform: none;
   }
   .mega-menu-layout {
     display: grid;
-    grid-template-columns: minmax(230px,.9fr) 1.5fr minmax(240px,1fr);
+    grid-template-columns: minmax(230px, .9fr) 1.5fr minmax(240px, 1fr);
     gap: 0;
     width: 100%;
     max-width: 1200px;
     min-height: 0;
-    max-height: min(78vh,680px);
+    max-height: 78vh;
     box-sizing: border-box;
-    margin: 0 auto;
-    padding: 0 clamp(18px,4vw,40px);
+    margin: 0;
+    padding: 0 40px;
     overflow: auto;
     border: 0;
     border-radius: 0;
