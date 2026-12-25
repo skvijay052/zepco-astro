@@ -11,67 +11,27 @@ const { items, variant } = Astro.props;
   {items.map((item) => (
     <li class="navigation-item">
       {item.megaGroups?.length ? (
-        <details class="navigation-group mega-navigation-group" data-mega-details>
+        <details class="navigation-group" name={`${variant}-navigation`}>
           <summary class="nav-link" aria-controls={`${variant}-${item.id}-submenu`}>
             <span>{item.label}</span><span class="chevron" aria-hidden="true"></span>
           </summary>
-          <div class="submenu-panel mega-menu-panel">
-            <div id={`${variant}-${item.id}-submenu`} class="mega-menu-layout" data-mega-menu>
-              <aside class="mega-category-column" aria-label="Explore categories">
-                <p class="mega-eyebrow">Explore by category</p>
-                <div class="mega-category-list" role="tablist" aria-label="Whom we work for categories" aria-orientation="vertical">
-                  {item.megaGroups.map((group, groupIndex) => (
-                    <button type="button" class:list={['mega-category-button', { active: groupIndex === 0 }]} id={`${variant}-mega-tab-${groupIndex}`} role="tab" aria-selected={groupIndex === 0 ? 'true' : 'false'} aria-controls={`${variant}-mega-panel-${groupIndex}`} tabindex={groupIndex === 0 ? 0 : -1} data-mega-tab={groupIndex}>
-                      <span class="mega-category-copy">
-                        <b class="mega-category-name">{group.label}</b>
-                        <small>{group.label === 'Power Electronics' ? 'Conversion and power supplies' : group.label === 'Mobility' ? 'Flying and rolling propulsion' : 'Concept to manufacturing'}</small>
-                      </span>
-                      <span class="mega-category-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path d="M6.5 5l3 3-3 3"/></svg></span>
-                    </button>
-                  ))}
-                </div>
-              </aside>
-              <div class="mega-content-area">
-                {item.megaGroups.map((group, groupIndex) => (
-                  <section class="mega-content-panel" id={`${variant}-mega-panel-${groupIndex}`} role="tabpanel" aria-labelledby={`${variant}-mega-tab-${groupIndex}`} data-mega-panel={groupIndex} hidden={groupIndex !== 0}>
-                    {group.label === 'Mobility' ? (
-                      <div class="mega-mobility-columns">
-                        {[
-                          { title: 'Flying Mobility', items: group.items.slice(1, 4) },
-                          { title: 'Rolling Mobility', items: group.items.slice(5, 8) },
-                        ].map((mobilityGroup) => (
-                          <section class="mega-mobility-group">
-                            <h4 class="mega-subgroup">{mobilityGroup.title}</h4>
-                            <ul class="mega-mobility-list">
-                              {mobilityGroup.items.map(({ label, href }) => (
-                                <li><a class="mega-capability-card" href={href}>
-                                  <span class="mega-capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={mobilityGroup.title === 'Flying Mobility' ? 'M3 5h7v2H3zM14 5h7v2h-7zM8 9h8l1 4H7zM10 13h4v5h-4z' : 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'} fill="currentColor" fill-rule="evenodd"/></svg></span>
-                                  <span>{label}</span>
-                                </a></li>
-                              ))}
-                            </ul>
-                          </section>
-                        ))}
-                      </div>
-                    ) : (
-                      <ul class="mega-product-list">
-                        {group.items.map(({ label, href }) => (
-                          <li><a class="mega-capability-card" href={href}>
-                            <span class="mega-capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={group.label === 'Power Electronics' ? 'M13 2L4 14h6l-2 8 10-13h-6z' : 'M12 2l2 3h3l1 3 3 2-1 3 1 3-3 2-1 3h-3l-2 3-2-3H7l-1-3-3-2 1-3-1-3 3-2 1-3h3zm0 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'} fill="currentColor" fill-rule="evenodd"/></svg></span>
-                                  <span>{label}</span>
-                          </a></li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                ))}
-              </div>
-              {item.megaGroups.map((group, groupIndex) => (
-                <aside class="mega-promo" data-mega-promo={groupIndex} hidden={groupIndex !== 0}>
-                  <h3>{group.label === 'Power Electronics' ? 'Power Conversion, Designed And Made In India' : group.label === 'Mobility' ? '19,024 ft World Record Altitude' : 'Concept To Manufacturing'}</h3>
-                  <p>{group.label === 'Power Electronics' ? 'AC-DC, DC-DC and DC-AC conversion, rectifiers, programmable supplies and amplifiers for demanding applications.' : group.label === 'Mobility' ? 'Achieved by Zepco Motors with a 30 kg payload, powered by our own propulsion engineering.' : 'Design, validation, industrialisation and indigenous development under one roof.'}</p>
-                  <a class="mega-promo-cta" href={group.label === 'Power Electronics' ? '/technology#power' : group.label === 'Mobility' ? '/technology#propulsion' : '/technology#services'}>{group.label === 'Power Electronics' ? 'Explore Power Electronics' : group.label === 'Mobility' ? 'Explore Mobility' : 'Explore Engineering Services'} <i aria-hidden="true">→</i></a>
-                </aside>
+          <div class="submenu-panel what-we-do-panel what-we-do-groups-panel">
+            <div class="what-we-do-intro">
+              <span class="what-we-do-kicker">OUR EXPERTISE</span>
+              <h3>What We Do</h3>
+              <p>Engineering advanced power and propulsion technologies that move critical industries forward.</p>
+              <a class="what-we-do-all" href={item.href}>Explore all capabilities <span aria-hidden="true">→</span></a>
+            </div>
+            <div id={`${variant}-${item.id}-submenu`} class="what-we-do-group-grid">
+              {item.megaGroups.map((group) => (
+                <section class="what-we-do-group-card">
+                  <h4>{group.label}</h4>
+                  <ul>
+                    {group.items.map(({ label, href }) => (
+                      <li><a href={href}><span>{label}</span><span aria-hidden="true">↗</span></a></li>
+                    ))}
+                  </ul>
+                </section>
               ))}
             </div>
           </div>
@@ -157,6 +117,32 @@ const { items, variant } = Astro.props;
   .what-we-do-number { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 8px; background: #eaf4fc; color: #018ac1; font-size: .65rem; font-weight: 750; }
   .what-we-do-label { min-width: 0; }
   .what-we-do-arrow { color: #018ac1; font-size: .9rem; }
+  /* What We Do uses the same compact dropdown treatment as Whom We Work For. */
+  .desktop .what-we-do-groups-panel { grid-template-columns: 225px minmax(0,1fr); width: min(1040px,calc(100vw - 48px)); }
+  .what-we-do-group-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-content: start; gap: .65rem; min-width: 0; }
+  .what-we-do-group-card { min-width: 0; padding: .85rem .75rem; border: 1px solid #e4edf5; border-radius: 10px; background: #fff; }
+  .what-we-do-group-card h4 { margin: 0 0 .55rem; color: #18334f; font-size: .78rem; font-weight: 750; line-height: 1.35; }
+  .what-we-do-group-card ul { display: grid; gap: .18rem; margin: 0; padding: 0; list-style: none; }
+  .what-we-do-group-card li { min-width: 0; }
+  .what-we-do-group-card a { display: flex; align-items: flex-start; justify-content: space-between; gap: .35rem; padding: .35rem .25rem; border-radius: 5px; color: #18334f; font-size: .66rem; font-weight: 450; line-height: 1.4; text-decoration: none; transition: background .2s,color .2s; }
+  .what-we-do-group-card a:hover, .what-we-do-group-card a:focus-visible { background: #f4f9fe; color: #018ac1; }
+  .what-we-do-group-card a span:first-child { min-width: 0; }
+  .what-we-do-group-card a span:last-child { flex: none; color: #018ac1; }
+  .mobile .what-we-do-groups-panel { display: block; position: static; width: auto; padding: .4rem 0 .75rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none; animation: none; }
+  .mobile .what-we-do-group-grid { grid-template-columns: 1fr; gap: .5rem; }
+  .mobile .what-we-do-group-card { padding: .55rem .7rem; border-color: rgba(139,155,180,.16); background: rgba(255,255,255,.035); }
+  .mobile .what-we-do-group-card h4 { color: var(--color-slate-blue); }
+  .mobile .what-we-do-group-card a { color: var(--color-slate-blue); font-size: .7rem; }
+  @media (max-width: 1199px) and (min-width: 768px) {
+    .desktop .what-we-do-groups-panel { width: min(900px,calc(100vw - 32px)); grid-template-columns: 190px minmax(0,1fr); gap: .8rem; padding: 1rem; }
+    .what-we-do-group-grid { gap: .45rem; }
+    .what-we-do-group-card { padding: .65rem .55rem; }
+    .what-we-do-group-card a { font-size: .61rem; }
+  }
+  @media (max-width: 900px) and (min-width: 768px) {
+    .what-we-do-group-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+
   .mobile .what-we-do-panel { display: block; position: static; width: auto; padding: .4rem 0 .75rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: none; animation: none; }
   .mobile .what-we-do-intro { display: none; }
   .mobile .what-we-do-links { grid-template-columns: 1fr; gap: .35rem; padding: 0; }
