@@ -176,8 +176,8 @@ import FinalCTA from '../components/FinalCTA.astro';
     --contact-ink: #08204a;
     --contact-muted: #56688a;
     --contact-line: #dce6f2;
-    --contact-accent: #0078ba;
-    --contact-cyan: #02ade2;
+    --contact-accent: #018ac1;
+    --contact-cyan: #018ac1;
     background: var(--contact-bg);
     color: var(--contact-ink);
     overflow: clip;
@@ -189,8 +189,8 @@ import FinalCTA from '../components/FinalCTA.astro';
     --contact-ink: #f3f7fc;
     --contact-muted: #aabbd0;
     --contact-line: rgba(163, 182, 209, .2);
-    --contact-accent: #28a9df;
-    --contact-cyan: #4fd1ff;
+    --contact-accent: #018ac1;
+    --contact-cyan: #018ac1;
   }
   .contact-shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
   .contact-intro { padding: 96px 0 72px; background: var(--contact-bg); }
@@ -205,19 +205,19 @@ import FinalCTA from '../components/FinalCTA.astro';
   .intro-lead { max-width: 490px; margin: 0; color: var(--contact-muted); font-size: 18px; line-height: 1.7; }
   .intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .contact-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 24px; border: 1px solid var(--contact-accent); border-radius: 10px; background: var(--contact-accent); color: #fff; font: 600 15px/1 Inter, sans-serif; text-decoration: none; transition: translate .2s ease, box-shadow .2s ease, background .2s ease; cursor: pointer; }
-  .contact-button:hover { translate: 0 -3px; box-shadow: 0 12px 32px rgba(0, 120, 186, .2); color: #fff; }
+  .contact-button:hover { translate: 0 -3px; box-shadow: 0 12px 32px rgba(1, 138, 193, , .2); color: #fff; }
   .contact-button--outline { border-color: var(--contact-line); background: transparent; color: var(--contact-ink); }
-  .contact-button--outline:hover { border-color: var(--contact-cyan); background: rgba(2, 173, 226, .07); color: var(--contact-ink); }
+  .contact-button--outline:hover { border-color: var(--contact-cyan); background: rgba(1, 138, 193, , .07); color: var(--contact-ink); }
   .intro-visual { position: relative; min-height: 360px; }
   .intro-visual > img { display: block; width: 100%; height: 390px; border-radius: 22px; object-fit: cover; object-position: center; box-shadow: 0 24px 55px rgba(8, 32, 74, .13); }
   .address-float { position: absolute; left: -24px; bottom: -25px; width: min(360px, 82%); padding: 20px 22px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: #08204a; color: #fff; box-shadow: 0 18px 42px rgba(8,32,74,.25); }
-  .address-float > span, .location-caption > div > span { display: block; margin-bottom: 8px; color: #70d5f6; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+  .address-float > span, .location-caption > div > span { display: block; margin-bottom: 8px; color: #018ac1; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
   .address-float strong { display: block; margin-bottom: 7px; font-size: 14px; }
   .address-float p { margin: 0; color: #d1dfef; font-size: 11px; line-height: 1.6; }
   .contact-cards { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 78px; }
   .contact-card { position: relative; display: flex; min-width: 0; min-height: 172px; flex-direction: column; align-items: flex-start; padding: 22px; border: 1px solid var(--contact-line); border-radius: 16px; background: var(--contact-card); box-shadow: 0 12px 30px rgba(8,32,74,.055); color: var(--contact-ink); text-decoration: none; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
   .contact-card:hover { transform: translateY(-5px); border-color: var(--contact-cyan); box-shadow: 0 18px 38px rgba(8,32,74,.1); color: var(--contact-ink); }
-  .contact-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 14px; border-radius: 13px; background: #e0f3fc; color: #0a8fd0; }
+  .contact-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 14px; border-radius: 13px; background: #e0f3fc; color: #018ac1; }
   .contact-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .contact-card-label { margin-bottom: 5px; color: var(--contact-muted); font-size: 11px; line-height: 1.5; }
   .contact-card strong { padding-right: 12px; overflow-wrap: anywhere; font-size: clamp(12px, 1.1vw, 15px); line-height: 1.4; }
@@ -229,7 +229,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   .conversation-aside h2 { max-width: none; margin-bottom: 18px; }
   .conversation-aside > p:not(.contact-kicker) { max-width: none; margin: 0; color: var(--contact-muted); font-size: 16px; line-height: 1.75; }
   .aside-note { display: flex; gap: 14px; align-items: center; margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--contact-line); }
-  .aside-note-mark { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 50%; background: rgba(2,173,226,.12); color: var(--contact-cyan); font-size: 20px; }
+  .aside-note-mark { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 50%; background: rgba(1,138,193,.12); color: var(--contact-cyan); font-size: 20px; }
   .aside-note div { display: grid; gap: 4px; }
   .aside-note strong { color: var(--contact-ink); font-size: 13px; }
   .aside-note div span { color: var(--contact-muted); font-size: 11px; line-height: 1.5; }
@@ -272,7 +272,7 @@ import FinalCTA from '../components/FinalCTA.astro';
   .location-caption > div > span { color: var(--contact-accent); }
   .location-caption strong { display: block; margin-bottom: 5px; color: var(--contact-ink); font-size: 16px; }
   .location-caption p { margin: 0; color: var(--contact-muted); font-size: 12px; line-height: 1.6; }
-  :global(html[data-theme='dark']) .contact-icon { background: rgba(79,209,255,.13); color: #4fd1ff; }
+  :global(html[data-theme='dark']) .contact-icon { background: rgba(1,138,193,.13); color: #018ac1; }
   :global(html[data-theme='dark']) .location-map iframe { filter: grayscale(.18) invert(.88) hue-rotate(175deg) saturate(.65); }
   @media (max-width: 1000px) {
     .contact-shell { width: min(100% - 48px, 760px); }
