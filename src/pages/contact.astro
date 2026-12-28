@@ -121,16 +121,48 @@ import FinalCTA from '../components/FinalCTA.astro';
       </div>
     </section>
 
-    <section class="contact-location" aria-label="Zepco Technologies location">
-      <div class="location-map" id="location-map">
-        <button class="location-map-preview" type="button" aria-label="Open interactive map for ZEPCO Technologies">
-          <img src="/images/IMG-20261208-WA0007.jpg" alt="Photograph of the ZEPCO Technologies location" loading="lazy" />
-          <span class="map-preview-action"><span aria-hidden="true">↗</span> View interactive map</span>
-        </button>
-      </div>
-      <div class="location-caption">
-        <div><span>VISIT ZEPCO</span><strong>Zepco Technologies Private Limited</strong><p>Ground Floor, Survey No: 19/3, Bikasipura Main Road, JC Industrial Estate, Bengaluru – 560 062, Karnataka, India</p></div>
-        <a class="contact-button contact-button--outline" href="https://www.google.com/maps/dir/?api=1&destination=Zepco+Technologies%2C+Bikasipura+Main+Road%2C+Bengaluru%2C+Karnataka+560062" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+    <section class="contact-location" aria-labelledby="location-title">
+      <div class="contact-map-layout">
+        <div class="contact-map-details">
+          <p class="contact-kicker"><span></span> Visit ZEPCO</p>
+          <h2 id="location-title">Find us in <em>Bengaluru.</em></h2>
+          <p class="contact-map-address">Zepco Technologies Private Limited</p>
+          <p class="contact-map-copy">Ground Floor, Survey No: 19/3, Bikasipura Main Road, JC Industrial Estate, Bengaluru – 560 062, Karnataka, India</p>
+          <a class="contact-map-contact" href="tel:+917795847373">
+            <span>Sales &amp; Marketing</span>
+            <strong>+91 77958 47373</strong>
+          </a>
+          <a class="contact-map-contact" href="tel:+918068954293">
+            <span>Security Land Line</span>
+            <strong>+91 80 6895 4293</strong>
+          </a>
+          <a class="contact-map-contact" href="mailto:info@zepcotek.com">
+            <span>General Enquiries</span>
+            <strong>info@zepcotek.com</strong>
+          </a>
+          <div class="contact-map-actions">
+            <a class="contact-button" href="https://www.google.com/maps/dir/?api=1&destination=Zepco+Technologies+Private+Limited%2C+Bikasipura+Main+Road%2C+JC+Industrial+Estate%2C+Bengaluru+560062" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+            <a class="contact-button contact-button--outline" href="tel:+917795847373">Call Sales</a>
+          </div>
+        </div>
+        <a class="contact-map-visual" href="https://www.google.com/maps/search/?api=1&query=Zepco+Technologies+Private+Limited%2C+Bikasipura+Main+Road%2C+JC+Industrial+Estate%2C+Bengaluru+560062" target="_blank" rel="noopener noreferrer" aria-label="Open ZEPCO Technologies location in Google Maps">
+          <svg class="contact-map-art" viewBox="0 0 740 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><pattern id="contact-map-grid" width="96" height="74" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><path d="M0 0H96M0 0V74" stroke="#fff" stroke-width="8" /></pattern></defs>
+            <rect width="740" height="560" fill="#E4EEF4" />
+            <rect width="740" height="560" fill="url(#contact-map-grid)" />
+            <path d="M40 60L190 30L220 130L80 165ZM520 390L660 360L690 470L550 500Z" fill="#C9E4D3" />
+            <path d="M-20 470C160 420 250 540 420 490S620 560 770 520" fill="none" stroke="#B5D9EE" stroke-width="30" />
+            <path d="M230-20C260 130 180 280 250 580M560-20C500 140 620 300 560 580" fill="none" stroke="#fff" stroke-width="15" />
+            <path id="contact-map-road" d="M-20 340C160 330 250 292 370 290S620 210 760 190" fill="none" stroke="#FFD889" stroke-width="24" />
+            <text font-size="13" font-weight="600" fill="#5A4300" dy="5"><textPath href="#contact-map-road" startOffset="62%">Bikasipura Main Road</textPath></text>
+            <circle cx="370" cy="280" r="62" fill="#007CB0" opacity=".14" />
+          </svg>
+          <span class="contact-map-pin">
+            <span class="contact-map-tag">Zepco Technologies</span>
+            <svg viewBox="0 0 46 58" aria-hidden="true"><path d="M23 57C10 40 2 32 2 22a21 21 0 0142 0C44 32 36 40 23 57Z" fill="#007CB0" stroke="#fff" stroke-width="3" /><circle cx="23" cy="22" r="8" fill="#fff" /></svg>
+          </span>
+          <span class="contact-map-open">Open in Google Maps <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
     </section>
 
@@ -143,21 +175,7 @@ import FinalCTA from '../components/FinalCTA.astro';
 <script>
   const form = document.querySelector<HTMLFormElement>('#contact-form');
   const status = document.querySelector<HTMLElement>('#contact-form-status');
-  const mapContainer = document.querySelector<HTMLElement>('#location-map');
-  const mapPreview = mapContainer?.querySelector<HTMLButtonElement>('.location-map-preview');
-  mapPreview?.addEventListener('click', () => {
-    if (!mapContainer) return;
-    mapContainer.style.height = '340px';
-    const map = document.createElement('iframe');
-    map.title = 'Interactive map showing ZEPCO Technologies, Bikasipura Main Road, Bengaluru';
-    map.src = 'https://www.google.com/maps?q=Zepco+Technologies+Private+Limited%2C+Ground+Floor%2C+Survey+No+19%2F3%2C+Bikasipura+Main+Road%2C+JC+Industrial+Estate%2C+Bengaluru+560062&z=20&t=k&output=embed';
-    map.loading = 'lazy';
-    map.referrerPolicy = 'strict-origin-when-cross-origin';
-    map.allowFullscreen = true;
-    map.style.cssText = 'display:block; position:relative; width:100%; height:500px; min-height:500px; border:0;';
-    mapContainer.classList.add('is-interactive');
-    mapContainer.replaceChildren(map);
-  });
+
 
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -258,22 +276,47 @@ import FinalCTA from '../components/FinalCTA.astro';
   .privacy-consent a { color: var(--contact-accent); text-decoration: underline; text-underline-offset: 3px; }
   .form-submit { justify-self: start; min-width: 180px; }
   .form-status { min-height: 18px; margin: -18px 0 0; color: var(--contact-accent); font-size: 12px; }
-  .contact-location { background: var(--contact-bg); }
-  .location-map { position: relative; left: auto; width: 100vw; max-width: none; height: auto; margin-left: calc(50% - 50vw); overflow: hidden; background: #07182a; }
-  .location-map-preview { position: relative; display: block; width: 100%; height: auto; padding: 0; overflow: hidden; border: 0; background: #07182a; cursor: pointer; }
-  .location-map-preview img { display: block; width: 100%; height: auto; object-fit: contain; object-position: center; background: #07182a; transition: opacity .3s ease; }
-  .location-map-preview:hover img, .location-map-preview:focus-visible img { opacity: .88; }
-  .map-preview-action { position: absolute; right: 28px; bottom: 28px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 19px; border: 1px solid rgba(255,255,255,.35); border-radius: 3px; background: rgba(5,18,34,.82); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; backdrop-filter: blur(10px); }
-  .location-map iframe { position: relative; display: block; width: 100%; height: 340px; min-height: 340px; border: 0; filter: saturate(.82); }
-  .location-map.is-interactive { height: 500px !important; min-height: 500px; }
-  .location-map-preview:focus-visible { outline: 3px solid var(--contact-cyan); outline-offset: -5px; }
-  .location-caption { display: flex; width: min(1200px, calc(100% - 64px)); align-items: center; justify-content: space-between; gap: 30px; margin: 0 auto; padding: 28px 0 54px; }
-  .location-caption > div { max-width: 720px; }
-  .location-caption > div > span { color: var(--contact-accent); }
-  .location-caption strong { display: block; margin-bottom: 5px; color: var(--contact-ink); font-size: 16px; }
-  .location-caption p { margin: 0; color: var(--contact-muted); font-size: 12px; line-height: 1.6; }
-  :global(html[data-theme='dark']) .contact-icon { background: rgba(1,138,193,.13); color: #018ac1; }
-  :global(html[data-theme='dark']) .location-map iframe { filter: grayscale(.18) invert(.88) hue-rotate(175deg) saturate(.65); }
+  .contact-location { padding: 76px 0 84px; background: var(--contact-bg); }
+  .contact-map-layout { display: grid; grid-template-columns: minmax(330px, .82fr) minmax(0, 1.18fr); width: min(1200px, calc(100% - 64px)); min-height: 560px; margin: 0 auto; overflow: hidden; border: 1px solid var(--contact-line); border-radius: 22px; background: var(--contact-card); box-shadow: 0 20px 50px rgba(8,32,74,.10); }
+  .contact-map-details { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 42px; background: #08204a; color: #fff; }
+  .contact-map-details .contact-kicker { margin: 0 0 2px; color: #63c5eb; }
+  .contact-map-details h2 { margin: 0; color: #fff; font: 700 clamp(2rem, 3.4vw, 2.65rem)/1.12 'Inter', sans-serif; letter-spacing: -.035em; }
+  .contact-map-details h2 em { color: #63c5eb; font-style: normal; }
+  .contact-map-address { margin: 4px 0 0; color: #fff; font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .contact-map-copy { margin: -12px 0 4px; color: #d1dfef; font-size: 13px; line-height: 1.75; }
+  .contact-map-contact { display: block; width: 100%; padding-top: 13px; border-top: 1px solid rgba(169,200,228,.24); color: #fff; text-decoration: none; }
+  .contact-map-contact span { display: block; margin-bottom: 4px; color: #a9c8e4; font-size: 11px; }
+  .contact-map-contact strong { font-size: 14px; font-weight: 600; }
+  .contact-map-contact:hover strong { color: #63c5eb; }
+  .contact-map-actions { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; margin-top: auto; padding-top: 16px; }
+  .contact-map-actions .contact-button { min-height: 46px; padding: 0 16px; border-radius: 8px; font-size: 13px; }
+  .contact-map-actions .contact-button--outline { border-color: rgba(255,255,255,.42); color: #fff; }
+  .contact-map-actions .contact-button--outline:hover { border-color: #63c5eb; background: rgba(255,255,255,.08); color: #fff; }
+  .contact-map-visual { position: relative; display: block; min-height: 560px; overflow: hidden; background: #e4eef4; text-decoration: none; }
+  .contact-map-art { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s ease; }
+  .contact-map-visual:hover .contact-map-art { transform: scale(1.045); }
+  .contact-map-pin { position: absolute; top: 50%; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 8px; transform: translate(-50%, -58%); transition: transform .25s ease; }
+  .contact-map-visual:hover .contact-map-pin { transform: translate(-50%, -65%); }
+  .contact-map-pin > svg { width: 46px; height: 58px; filter: drop-shadow(0 5px 8px rgba(10,31,68,.2)); }
+  .contact-map-tag { padding: 10px 16px; border-radius: 10px; background: #fff; color: #0a1f44; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 20px rgba(10,31,68,.2); }
+  .contact-map-open { position: absolute; right: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 1px solid rgba(255,255,255,.7); border-radius: 9px; background: rgba(255,255,255,.94); color: #0a1f44; font-size: 13px; font-weight: 700; box-shadow: 0 6px 16px rgba(10,31,68,.15); }
+  :global(html[data-theme='dark']) .contact-map-layout { border-color: var(--contact-line); }
+  :global(html[data-theme='dark']) .contact-map-details { background: #071a32; }
+  @media (max-width: 760px) {
+    .contact-location { padding: 52px 0 60px; }
+    .contact-map-layout { grid-template-columns: 1fr; width: calc(100% - 36px); min-height: 0; border-radius: 16px; }
+    .contact-map-visual { grid-row: 1; min-height: 360px; }
+    .contact-map-details { padding: 28px 24px; gap: 15px; }
+    .contact-map-details h2 { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+    .contact-map-actions { margin-top: 8px; }
+  }
+  @media (max-width: 420px) {
+    .contact-map-visual { min-height: 290px; }
+    .contact-map-details { padding: 24px 18px; }
+    .contact-map-actions .contact-button { flex: 1 1 auto; }
+    .contact-map-open { right: 10px; bottom: 10px; padding: 10px 12px; font-size: 11px; }
+  }
+  :global(html[data-theme='dark']) .contact-map-visual { filter: saturate(.88); }
   @media (max-width: 1000px) {
     .contact-shell { width: min(100% - 48px, 760px); }
     .intro-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
