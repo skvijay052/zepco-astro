@@ -379,6 +379,32 @@ const { items, variant } = Astro.props;
     --mega-accent: #018ac1;
     --mega-accent-light: #018ac1;
   }
+  /* Whom We Work For only: compact dropdown anchored below its own nav item. */
+  .desktop .whom-work-mega-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: auto;
+    left: 50%;
+    width: max-content;
+    min-width: 340px;
+    max-width: min(440px, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid var(--mega-line);
+    border-top: 2px solid #018ac1;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 18px 38px rgba(3,9,26,.18);
+    transform: translateX(-50%);
+  }
+  .whom-work-mega-layout {
+    width: max-content;
+    min-width: 340px;
+    max-width: min(440px, calc(100vw - 32px));
+    max-height: 70vh;
+    padding: 8px 10px;
+    overflow: auto;
+  }
+  .whom-work-links-area { padding: 10px 12px; }
+
   @media (max-width: 820px) {
     .desktop .mega-menu-panel { position: static; width: 100%; box-shadow: none; }
     .mega-menu-layout { grid-template-columns: 1fr; max-height: 70vh; padding: 0; overflow: auto; background: transparent; border: 0; box-shadow: none; }
