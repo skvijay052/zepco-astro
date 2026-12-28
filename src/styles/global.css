@@ -280,7 +280,7 @@ html[data-theme='dark'] #industries .industry-backdrop.active {
 }
 html[data-theme='light'] #industries .industry-vignette,
 html[data-theme='dark'] #industries .industry-vignette {
-  background: linear-gradient(90deg, rgba(3,9,26,.68) 0%, rgba(3,9,26,.42) 50%, rgba(3,9,26,.68) 100%) !important;
+  background: transparent !important;
 }
 html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within),
 html[data-theme='dark'] #industries .industry-card:is(:hover, :focus-within) {
