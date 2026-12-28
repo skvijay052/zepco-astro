@@ -50,5 +50,9 @@ const {
   :global(html[data-theme='light']) .metric dt { color: #3f3f3f; }
   @media (max-width: 767px) {
     .metric dd { margin-bottom: 8px; }
+    :global(#about .metric dd),
+    :global(#defence-metrics .metric dd) {
+      font-size: clamp(2.1rem, 7.5vw, 2.65rem);
+    }
   }
 </style>
