@@ -6,7 +6,7 @@ import { navigation } from '../data/site';
 ---
 <header class="site-header fixed top-0 left-0 right-0 z-50">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
-    <a href="/" aria-label="Zepco Technologies home" class="shrink-0"><Brand /></a>
+    <a href="/" aria-label="Zepco Technologies home" class="shrink-0 site-logo-home-link"><Brand /></a>
     <nav aria-label="Main navigation" class="desktop-navigation">
       <NavigationItems items={navigation} variant="desktop" />
     </nav>
@@ -153,6 +153,7 @@ import { navigation } from '../data/site';
 <style>
   .site-header { background: rgba(3,9,26,.95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(196,154,46,.15); }
   .desktop-navigation, .header-actions { display: none; }
+  .site-logo-home-link { position: relative; z-index: 70; }
   .desktop-navigation { position: absolute; left: 0; right: 0; justify-content: center; transform: none; padding-right: 0; z-index: 60; pointer-events: auto; }
   .desktop-navigation > .navigation-list { pointer-events: auto; }
   .header-actions, .compact-theme-toggle, .menu-toggle { position: relative; z-index: 70; }
