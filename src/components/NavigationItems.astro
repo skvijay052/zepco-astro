@@ -385,23 +385,23 @@ const { items, variant } = Astro.props;
     top: calc(100% + 8px);
     right: auto;
     left: 50%;
-    width: max-content;
-    min-width: 340px;
-    max-width: min(440px, calc(100vw - 32px));
+    width: 320px;
+    min-width: 0;
+    max-width: min(360px, calc(100vw - 32px));
     padding: 0;
     border: 1px solid var(--mega-line);
-    border-top: 2px solid #018ac1;
+    border-top: 0;
     border-radius: 0 0 10px 10px;
     box-shadow: 0 18px 38px rgba(3,9,26,.18);
     transform: translateX(-50%);
   }
   .whom-work-mega-layout {
-    width: max-content;
-    min-width: 340px;
-    max-width: min(440px, calc(100vw - 32px));
-    max-height: 70vh;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: none;
     padding: 8px 10px;
-    overflow: auto;
+    overflow: visible;
   }
   .whom-work-links-area { padding: 10px 12px; }
 
