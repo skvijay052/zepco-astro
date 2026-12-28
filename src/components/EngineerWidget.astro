@@ -1,11 +1,78 @@
 ---
 import EngineerDrawer from './EngineerDrawer.astro';
 ---
-<button type="button" class="engineer-widget" data-open-engineer aria-controls="engineer-drawer" aria-expanded="false">Talk to an Engineer</button>
+<button type="button" class="engineer-widget" data-open-engineer aria-controls="engineer-drawer" aria-expanded="false">
+  <span class="engineer-widget__label">Talk to an Engineer</span>
+  <span class="engineer-widget__arrow" aria-hidden="true">↗</span>
+</button>
 <EngineerDrawer />
 <style>
-  .engineer-widget { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 70; writing-mode: vertical-rl; padding: 20px 12px; min-width: 44px; border: 0; border-radius: 6px 0 0 6px; background: #018ac1; color: #fff; font: 600 14px/1.2 Arial, Helvetica, sans-serif; cursor: pointer; box-shadow: 0 4px 18px #0003; }
-  .engineer-widget:hover { background: #018ac1; }
+  .engineer-widget {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+    padding: 20px 12px;
+    min-width: 48px;
+    border: 1px solid rgba(255,255,255,.24);
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+    background: linear-gradient(160deg, #079bd2 0%, #018ac1 55%, #0875a7 100%);
+    color: #fff;
+    font: 600 14px/1.2 Inter, Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(1, 89, 130, .22);
+    isolation: isolate;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, background .28s ease;
+  }
+  .engineer-widget::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.34) 48%, transparent 70%);
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+  .engineer-widget:hover,
+  .engineer-widget:focus-visible {
+    transform: translate(-4px, -50%);
+    box-shadow: 0 8px 28px rgba(1, 138, 193, .34), 0 0 0 1px rgba(1, 138, 193, .18);
+  }
+  .engineer-widget:hover::before,
+  .engineer-widget:focus-visible::before {
+    animation: engineer-widget-shimmer .75s ease-out;
+  }
+  .engineer-widget__arrow {
+    display: inline-block;
+    font-size: 16px;
+    line-height: 1;
+    transition: transform .25s ease;
+  }
+  .engineer-widget:hover .engineer-widget__arrow,
+  .engineer-widget:focus-visible .engineer-widget__arrow {
+    transform: translateY(-3px);
+  }
+  .engineer-widget:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
   :global(html.drawer-open) .engineer-widget { visibility: hidden; }
-  @media (max-width: 640px) { .engineer-widget { padding: 14px 8px; font-size: 12px; } }
+  @keyframes engineer-widget-shimmer {
+    from { transform: translateX(-130%); }
+    to { transform: translateX(130%); }
+  }
+  @media (max-width: 640px) {
+    .engineer-widget { gap: 9px; padding: 14px 8px; min-width: 42px; font-size: 12px; }
+    .engineer-widget__arrow { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .engineer-widget, .engineer-widget::before, .engineer-widget__arrow { transition: none; animation: none; }
+  }
 </style>
