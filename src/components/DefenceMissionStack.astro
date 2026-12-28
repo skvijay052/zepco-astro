@@ -1,133 +1,409 @@
 ---
 const steps = [
-  { number: '01', label: 'MISSION-FIRST ENGINEERING', title: 'Built around the mission.', emphasis: 'Not off-the-shelf assumptions.', body: 'Every platform brings its own operating environment, constraints and performance demands. ZEPCO approaches each requirement by understanding the mission first, then shaping the engineering around it.', link: 'Discuss your application', href: '/contact' },
-  { number: '02', label: 'POWER CONVERSION', title: 'Indigenous power electronics.', emphasis: 'Designed for demanding systems.', body: 'Ruggedised power conversion technologies for radar, communications and other mission-critical applications, including AC-DC power supplies, DC-DC converters, inverters and rectifiers.', link: 'Explore power requirements', href: '/contact' },
-  { number: '03', label: 'ELECTRIC PROPULSION', title: 'Efficient propulsion.', emphasis: 'Precise motor control.', body: 'High-performance electric motors, electronic speed controllers and motor-control solutions for unmanned platforms and demanding electric applications. ZEPCO’s published motor range spans 250W to 40kW.', link: 'Explore propulsion solutions', href: '/contact' },
-  { number: '04', label: 'EMBEDDED ELECTRONICS', title: 'Intelligent control.', emphasis: 'Dependable electronics.', body: 'Embedded electronics and control systems that support platform functionality, system coordination and practical integration across complex engineering applications.', link: 'Discuss embedded systems', href: '/contact' },
-  { number: '05', label: 'SYSTEM INTEGRATION', title: 'From architecture', emphasis: 'to a complete system.', body: 'Multidisciplinary engineering across hardware, embedded firmware, system architecture and manufacturing support — bringing the right disciplines together around the wider platform.', link: 'Explore engineering capabilities', href: '/technology' },
-  { number: '06', label: 'TESTING & VALIDATION', title: 'Confidence engineered', emphasis: 'through verification.', body: 'Testing, validation and automatic test equipment support development teams in evaluating performance, checking requirements and preparing solutions for their intended operating environment.', link: 'Plan a technical discussion', href: '/contact' },
+  { id: 'mission', label: 'MISSION-FIRST ENGINEERING', title: 'Built around the mission.', emphasis: 'Not off-the-shelf assumptions.', body: 'Every platform brings its own operating environment, constraints and performance demands. ZEPCO approaches each requirement by understanding the mission first, then shaping the engineering around it.', link: 'Discuss your application', href: '/contact' },
+  { id: 'power', label: 'POWER CONVERSION', title: 'Indigenous power electronics.', emphasis: 'Designed for demanding systems.', body: 'Ruggedised power conversion technologies for radar, communications and other mission-critical applications, including AC-DC power supplies, DC-DC converters, inverters and rectifiers.', link: 'Explore power requirements', href: '/contact' },
+  { id: 'propulsion', label: 'ELECTRIC PROPULSION', title: 'Efficient propulsion.', emphasis: 'Precise motor control.', body: 'High-performance electric motors, electronic speed controllers and motor-control solutions for unmanned platforms and demanding electric applications. ZEPCO’s published motor range spans 250W to 40kW.', link: 'Explore propulsion solutions', href: '/contact' },
+  { id: 'embedded', label: 'EMBEDDED ELECTRONICS', title: 'Intelligent control.', emphasis: 'Dependable electronics.', body: 'Embedded electronics and control systems that support platform functionality, system coordination and practical integration across complex engineering applications.', link: 'Discuss embedded systems', href: '/contact' },
+  { id: 'integration', label: 'SYSTEM INTEGRATION', title: 'From architecture', emphasis: 'to a complete system.', body: 'Multidisciplinary engineering across hardware, embedded firmware, system architecture and manufacturing support — bringing the right disciplines together around the wider platform.', link: 'Explore engineering capabilities', href: '/technology' },
+  { id: 'validation', label: 'TESTING & VALIDATION', title: 'Confidence engineered', emphasis: 'through verification.', body: 'Testing, validation and automatic test equipment support development teams in evaluating performance, checking requirements and preparing solutions for their intended operating environment.', link: 'Plan a technical discussion', href: '/contact' },
 ];
 ---
 <section class="mission-stack-section" id="capabilities" aria-labelledby="mission-stack-title">
   <div class="mission-stack-wrap">
-    <h2 id="mission-stack-title">Technology built around the <em>mission.</em></h2>
-    <p class="mission-stack-intro">Six connected engineering strengths. Scroll to explore each one — the next section begins after all six have been revealed.</p>
-    <div class="mission-stack-list">
-      {steps.map((step, index) => (
-        <article class:list={['mission-stack-card', index % 2 === 1 && 'is-dark']} style={`--stack-index:${index};`} aria-labelledby={`mission-step-${step.number}`}>
-          <div class="mission-stack-card-heading">
-            <p class="mission-stack-label">{step.number} / 06 — {step.label}</p>
-            <h3 id={`mission-step-${step.number}`}>{step.title} <em>{step.emphasis}</em></h3>
-          </div>
-          <div class="mission-stack-card-detail">
-            <p>{step.body}</p>
-            <a href={step.href}>{step.link} <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      ))}
+    <div class="mission-stack-heading">
+      <p class="mission-stack-kicker">THE ZEPCO ENGINEERING APPROACH</p>
+      <h2 id="mission-stack-title">Technology built around the <em>mission.</em></h2>
+      <p class="mission-stack-intro">Explore six connected engineering disciplines, from understanding the mission to validating the complete system.</p>
     </div>
+
+    <div class="mission-journey" data-mission-journey style="--active-progress: 8.333%;">
+      <nav class="mission-journey-nav" aria-label="Engineering journey stages">
+        <span class="mission-journey-track" aria-hidden="true"></span>
+        <span class="mission-journey-progress" aria-hidden="true"></span>
+        {steps.map((step, index) => (
+          <button
+            class="mission-journey-step"
+            type="button"
+            data-stage-trigger={index}
+            aria-controls="mission-stage-panel"
+            aria-current={index === 0 ? 'step' : undefined}
+          >
+            <span class="mission-journey-dot" aria-hidden="true"></span>
+            <span class="mission-journey-step-label">{step.label}</span>
+          </button>
+        ))}
+      </nav>
+
+      <div class="mission-journey-content" id="mission-stage-panel" aria-live="polite">
+        {steps.map((step, index) => (
+          <article class="mission-stage-panel" data-stage-panel={index} aria-labelledby={`mission-stage-title-${step.id}`} hidden={index !== 0}>
+            <p class="mission-stage-eyebrow"><span class="mission-stage-pulse" aria-hidden="true"></span>{step.label}</p>
+            <h3 id={`mission-stage-title-${step.id}`}>{step.title} <em>{step.emphasis}</em></h3>
+            <p class="mission-stage-body">{step.body}</p>
+            <a class="mission-stage-link" href={step.href}>{step.link}<span aria-hidden="true">↗</span></a>
+            <span class="mission-stage-watermark" aria-hidden="true">ZEPCO</span>
+          </article>
+        ))}
+      </div>
+    </div>
+    <p class="mission-journey-hint"><span aria-hidden="true">↗</span> Select any stage to explore the engineering process.</p>
   </div>
 </section>
+
+<script>
+  const journeys = document.querySelectorAll<HTMLElement>('[data-mission-journey]');
+
+  journeys.forEach((journey) => {
+    const triggers = Array.from(journey.querySelectorAll<HTMLButtonElement>('[data-stage-trigger]'));
+    const panels = Array.from(journey.querySelectorAll<HTMLElement>('[data-stage-panel]'));
+    if (!triggers.length || !panels.length) return;
+
+    const activateStage = (activeIndex: number) => {
+      triggers.forEach((trigger, index) => {
+        if (index === activeIndex) {
+          trigger.setAttribute('aria-current', 'step');
+        } else {
+          trigger.removeAttribute('aria-current');
+        }
+      });
+
+      panels.forEach((panel, index) => {
+        panel.hidden = index !== activeIndex;
+        if (index === activeIndex) {
+          panel.classList.remove('is-entering');
+          requestAnimationFrame(() => panel.classList.add('is-entering'));
+        } else {
+          panel.classList.remove('is-entering');
+        }
+      });
+
+      journey.style.setProperty('--active-progress', `${((activeIndex + 0.5) / triggers.length) * 100}%`);
+    };
+
+    triggers.forEach((trigger, index) => {
+      trigger.addEventListener('click', () => activateStage(index));
+    });
+  });
+</script>
 
 <style>
   .mission-stack-section {
     --mission-accent: #018AC1;
     --mission-bg: #03091A;
-    --mission-card: #060F26;
-    --mission-card-alt: #0C1B38;
+    --mission-panel: #07152B;
     --mission-ink: #FFFFFF;
     --mission-muted: #B7C5D8;
-    --mission-line: rgba(139, 155, 180, .22);
-    padding: 104px 0 116px;
+    --mission-line: rgba(139, 155, 180, .24);
+    padding: 104px 0 112px;
     background: var(--mission-bg);
     color: var(--mission-ink);
     font-family: 'Inter', sans-serif;
   }
   .mission-stack-wrap { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
-  .mission-stack-kicker, .mission-stack-label {
-    margin: 0 0 14px;
+  .mission-stack-heading { max-width: 850px; margin-bottom: 46px; }
+  .mission-stack-kicker {
+    margin: 0 0 18px;
     color: var(--mission-accent);
-    font-size: .92rem;
-    font-weight: 650;
-    letter-spacing: .3em;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2em;
     line-height: 1.5;
-    text-transform: capitalize;
   }
-  .mission-stack-section h2, .mission-stack-card h3 {
+  .mission-stack-section h2,
+  .mission-stage-panel h3 {
     margin: 0;
     font-family: 'Inter', sans-serif;
     font-weight: 650;
-    line-height: 1.04;
-    letter-spacing: -.055em;
+    line-height: 1.06;
+    letter-spacing: -.045em;
   }
   .mission-stack-section h2 {
     max-width: 900px;
     font-size: var(--text-5xl);
     line-height: var(--tw-leading, var(--text-5xl--line-height));
   }
-  .mission-stack-section h2 em, .mission-stack-card h3 em { color: var(--mission-accent); font-style: normal; }
-  .mission-stack-intro { max-width: 680px; margin: 22px 0 36px; color: var(--mission-muted); font-size: 16px; line-height: 1.75; }
-  .mission-stack-list { position: relative; padding-bottom: 8px; }
-  .mission-stack-card {
-    position: sticky;
-    top: calc(88px + var(--stack-index) * 12px);
-    z-index: calc(1 + var(--stack-index));
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: clamp(24px, 5vw, 64px);
-    min-height: 270px;
-    margin: 0 0 22px;
-    padding: clamp(26px, 4vw, 48px);
-    border: 1px solid var(--mission-line);
-    background: var(--mission-card);
-    color: var(--mission-ink);
-    box-shadow: 0 0px 3px #0000001c;
+  .mission-stack-section h2 em,
+  .mission-stage-panel h3 em { color: var(--mission-accent); font-style: normal; }
+  .mission-stack-intro {
+    max-width: 650px;
+    margin: 20px 0 0;
+    color: var(--mission-muted);
+    font-size: 16px;
+    line-height: 1.75;
   }
-  .mission-stack-card:nth-child(even) { background: var(--mission-card-alt); }
-  .mission-stack-card-heading { min-width: 0; }
-  .mission-stack-label { margin-bottom: 20px; }
-  .mission-stack-card h3 { max-width: 520px; font-size: clamp(18px, 2vw, 35px); letter-spacing: 0; }
-  .mission-stack-card-detail p { margin: 0 0 20px; color: var(--mission-muted); font-size: 15px; line-height: 1.8; }
-  .mission-stack-card-detail a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--mission-ink); font-size: 14px; font-weight: 650; text-decoration: none; transition: gap .2s, color .2s; }
-  .mission-stack-card-detail a:hover { gap: 17px; color: var(--mission-accent); }
-  .mission-stack-card-detail a span { color: var(--mission-accent); }
+
+  .mission-journey {
+    display: grid;
+    grid-template-columns: minmax(230px, 290px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(28px, 5vw, 72px);
+  }
+  .mission-journey-nav {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    isolation: isolate;
+  }
+  .mission-journey-track,
+  .mission-journey-progress {
+    position: absolute;
+    z-index: -1;
+    top: 24px;
+    bottom: 24px;
+    left: 8px;
+    width: 1px;
+    background: var(--mission-line);
+  }
+  .mission-journey-progress {
+    bottom: auto;
+    height: var(--active-progress);
+    max-height: calc(100% - 48px);
+    background: var(--mission-accent);
+    box-shadow: 0 0 12px rgba(1, 138, 193, .55);
+    transition: height .45s cubic-bezier(.2,.75,.25,1);
+  }
+  .mission-journey-step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 12px 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--mission-muted);
+    cursor: pointer;
+    text-align: left;
+    transition: color .25s ease, transform .25s ease;
+  }
+  .mission-journey-step:hover { color: var(--mission-ink); transform: translateX(4px); }
+  .mission-journey-step[aria-current='step'] { color: var(--mission-ink); }
+  .mission-journey-dot {
+    position: relative;
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    border: 1px solid var(--mission-muted);
+    border-radius: 50%;
+    background: var(--mission-bg);
+    transition: border-color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .mission-journey-step[aria-current='step'] .mission-journey-dot {
+    border: 5px solid var(--mission-accent);
+    background: var(--mission-bg);
+    box-shadow: 0 0 0 5px rgba(1, 138, 193, .13), 0 0 18px rgba(1, 138, 193, .38);
+    transform: scale(1.08);
+  }
+  .mission-journey-step-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .095em;
+    line-height: 1.5;
+    transition: color .25s ease;
+  }
+
+  .mission-journey-content {
+    position: relative;
+    min-width: 0;
+    min-height: 390px;
+    overflow: hidden;
+    border: 1px solid var(--mission-line);
+    background:
+      radial-gradient(circle at 92% 8%, rgba(1, 138, 193, .14), transparent 34%),
+      linear-gradient(135deg, var(--mission-panel), color-mix(in srgb, var(--mission-panel) 78%, transparent));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .14);
+  }
+  .mission-stage-panel {
+    position: relative;
+    display: flex;
+    min-height: 390px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 64px);
+    isolation: isolate;
+  }
+  .mission-stage-panel[hidden] { display: none; }
+  .mission-stage-panel::before {
+    position: absolute;
+    z-index: -1;
+    right: -100px;
+    bottom: -150px;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(1, 138, 193, .14);
+    border-radius: 50%;
+    box-shadow: 0 0 0 36px rgba(1, 138, 193, .025), 0 0 0 72px rgba(1, 138, 193, .02);
+    content: '';
+    pointer-events: none;
+  }
+  .mission-stage-panel.is-entering { animation: mission-stage-in .42s cubic-bezier(.2,.75,.25,1) both; }
+  .mission-stage-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 24px;
+    color: var(--mission-accent);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .18em;
+    line-height: 1.5;
+  }
+  .mission-stage-pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--mission-accent);
+    box-shadow: 0 0 0 5px rgba(1, 138, 193, .13);
+  }
+  .mission-stage-panel h3 {
+    position: relative;
+    max-width: 650px;
+    font-size: clamp(30px, 4vw, 52px);
+    letter-spacing: -.04em;
+  }
+  .mission-stage-body {
+    position: relative;
+    max-width: 620px;
+    margin: 24px 0 28px;
+    color: var(--mission-muted);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+  .mission-stage-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    padding: 0 19px;
+    border: 1px solid rgba(1, 138, 193, .65);
+    background: rgba(1, 138, 193, .09);
+    color: var(--mission-ink);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+  }
+  .mission-stage-link span { color: var(--mission-accent); font-size: 17px; }
+  .mission-stage-link:hover {
+    gap: 20px;
+    transform: translateY(-2px);
+    border-color: var(--mission-accent);
+    background: rgba(1, 138, 193, .18);
+  }
+  .mission-stage-watermark {
+    position: absolute;
+    right: 26px;
+    bottom: 18px;
+    color: var(--mission-ink);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .28em;
+    opacity: .18;
+  }
+  .mission-journey-hint {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 18px 0 0 calc(min(290px, 24vw) + clamp(28px, 5vw, 72px));
+    color: var(--mission-muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .mission-journey-hint span { color: var(--mission-accent); font-size: 16px; }
 
   html[data-theme='light'] .mission-stack-section {
     --mission-bg: #F0F7FC;
-    --mission-card: #FFFFFF;
-    --mission-card-alt: #F8FBFE;
+    --mission-panel: #FFFFFF;
     --mission-ink: #111111;
     --mission-muted: #5F6F80;
-    --mission-line: rgba(3, 9, 26, .13);
+    --mission-line: rgba(3, 9, 26, .16);
   }
+  html[data-theme='light'] .mission-journey-content {
+    background:
+      radial-gradient(circle at 92% 8%, rgba(1, 138, 193, .09), transparent 36%),
+      linear-gradient(135deg, #FFFFFF, #F8FBFE);
+    box-shadow: 0 20px 60px rgba(3, 9, 26, .07);
+  }
+  html[data-theme='light'] .mission-journey-dot { background: var(--mission-bg); }
+  html[data-theme='light'] .mission-journey-step[aria-current='step'] .mission-journey-dot { background: var(--mission-bg); }
   html[data-theme='dark'] .mission-stack-section {
     --mission-bg: #03091A;
-    --mission-card: #060F26;
-    --mission-card-alt: #0C1B38;
+    --mission-panel: #07152B;
     --mission-ink: #FFFFFF;
     --mission-muted: #B7C5D8;
-    --mission-line: rgba(139, 155, 180, .22);
+    --mission-line: rgba(139, 155, 180, .24);
   }
 
+  @keyframes mission-stage-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   @media (max-width: 760px) {
-    .mission-stack-section { padding: 76px 0 84px; }
+    .mission-stack-section { padding: 76px 0 82px; }
     .mission-stack-wrap { width: min(100% - 32px, 600px); }
-    .mission-stack-intro { margin: 16px 0 26px; font-size: 14px; }
-    .mission-stack-card {
-      top: calc(70px + var(--stack-index) * 8px);
-      grid-template-columns: 1fr;
-      gap: 18px;
-      min-height: 0;
-      margin-bottom: 16px;
-      padding: 24px 20px;
+    .mission-stack-heading { margin-bottom: 30px; }
+    .mission-stack-kicker { margin-bottom: 14px; font-size: 10px; letter-spacing: .16em; }
+    .mission-stack-intro { margin-top: 15px; font-size: 14px; }
+    .mission-journey { grid-template-columns: 1fr; gap: 22px; }
+    .mission-journey-nav {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--mission-accent) transparent;
     }
-    .mission-stack-label { margin-bottom: 12px; font-size: .92rem; }
-    .mission-stack-card h3 { font-size: clamp(18px, 2vw, 35px); letter-spacing: 0; }
-    .mission-stack-card-detail p { margin-bottom: 12px; font-size: 14px; }
-    .mission-stack-card-detail a { min-height: 36px; font-size: 13px; }
+    .mission-journey-track,
+    .mission-journey-progress {
+      top: 12px;
+      bottom: auto;
+      left: 12px;
+      width: calc(100% - 24px);
+      height: 1px;
+      max-height: none;
+    }
+    .mission-journey-progress {
+      width: var(--active-progress);
+      height: 1px;
+      transition: width .4s cubic-bezier(.2,.75,.25,1);
+    }
+    .mission-journey-step {
+      flex: 0 0 142px;
+      min-height: 48px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 0 4px;
+    }
+    .mission-journey-step:hover { transform: translateY(-2px); }
+    .mission-journey-dot { flex-basis: 17px; }
+    .mission-journey-step-label { font-size: 9px; letter-spacing: .07em; }
+    .mission-journey-content,
+    .mission-stage-panel { min-height: 370px; }
+    .mission-stage-panel { padding: 30px 24px 38px; }
+    .mission-stage-eyebrow { margin-bottom: 18px; font-size: 10px; }
+    .mission-stage-panel h3 { font-size: clamp(29px, 8vw, 40px); }
+    .mission-stage-body { margin: 19px 0 23px; font-size: 14px; line-height: 1.75; }
+    .mission-stage-link { min-height: 45px; padding: 0 15px; font-size: 12px; }
+    .mission-journey-hint { margin: 14px 0 0; font-size: 11px; }
+  }
+  @media (max-width: 380px) {
+    .mission-journey-step { flex-basis: 128px; }
+    .mission-stage-panel { padding: 26px 20px 34px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .mission-stack-card-detail a { transition: none; }
+    .mission-journey-progress,
+    .mission-journey-step,
+    .mission-journey-dot,
+    .mission-stage-link { transition: none; }
+    .mission-stage-panel.is-entering { animation: none; }
   }
 </style>
