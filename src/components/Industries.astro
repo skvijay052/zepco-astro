@@ -112,20 +112,22 @@ const INDUSTRY_IMAGES: Record<string, string> = {
   html[data-theme='light'] #industries.section-industries { background:#F0F7FC !important; }
   html[data-theme='dark'] #industries.section-industries { background:#071A2B !important; }
   html[data-theme='light'] #industries .industry-card {
-    background:#FFFFFF !important;
+    background:rgba(255,255,255,.28) !important;
     border:1px solid #EEEEEE !important;
+    backdrop-filter:blur(3px);
   }
   html[data-theme='light'] #industries .industry-card:hover,
   html[data-theme='light'] #industries .industry-card:focus-within {
-    background:#F8FBFD !important;
+    background:rgba(255,255,255,.42) !important;
   }
   html[data-theme='dark'] #industries .industry-card {
-    background:#071A2B !important;
+    background:rgba(7,26,43,.28) !important;
     border:1px solid #29405B !important;
+    backdrop-filter:blur(3px);
   }
   html[data-theme='dark'] #industries .industry-card:hover,
   html[data-theme='dark'] #industries .industry-card:focus-within {
-    background:#0C1B38 !important;
+    background:rgba(12,27,56,.42) !important;
   }
   html[data-theme='light'] #industries .industry-card h3 {
     color:#111 !important;
