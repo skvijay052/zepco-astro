@@ -62,8 +62,8 @@ const applications = [
     <section class="d-overview" id="overview" data-reveal>
       <div class="d-wrap">
         <div class="d-heading-split"><div><h2>Engineering depth.<br /><em>Real-world execution.</em></h2></div><p>A multidisciplinary engineering company focused on advanced power electronics and electric propulsion — bringing design, development and manufacturing support together for demanding applications.</p></div>
-        <WhoWeAre metrics={defenceMetrics} sectionId="defence-metrics" ariaLabel="ZEPCO defence engineering metrics" />
       </div>
+      <WhoWeAre metrics={defenceMetrics} sectionId="defence-metrics" ariaLabel="ZEPCO defence engineering metrics" />
     </section>
 
     <DefenceMissionStack />
@@ -1002,11 +1002,6 @@ html[data-theme='dark'] .defence-page .d-cap-icon{background:rgba(1,138,193,.18)
 .defence-page .d-assurance-grid > div:nth-child(2) > p,
 .defence-page .d-cta-copy > p:not(.d-eyebrow) {
   font-size: clamp(14px, 1vw, 16px);
-}
-
-/* Keep the Defence metrics section flush with its surrounding layout. */
-:global(.defence-page #defence-metrics.zepco-metrics) {
-  padding: 0 !important;
 }
 
 :global(html[data-theme='light'] .defence-page #defence-metrics .metric dt) {
