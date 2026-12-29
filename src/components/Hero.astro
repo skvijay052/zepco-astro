@@ -74,6 +74,9 @@ import Icon from './Icon.astro';
   .hero-grid { background-image: linear-gradient(rgba(196,154,46,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(196,154,46,.03) 1px, transparent 1px); background-size: 80px 80px; }
   .hero-accent { background: linear-gradient(to bottom, transparent 10%, #C49A2E 50%, transparent 90%); }
   .hero .hero-content { padding-inline: 6rem; }
+  @media (max-width: 900px) {
+    .hero .hero-content { padding-inline: 20px; }
+  }
   .hero-content { opacity: var(--hero-opacity, 1); transform: translateY(var(--hero-offset, 0px)); transition: opacity .05s linear, transform .05s linear; }
   @media (min-width: 2001px) {
     .hero .hero-content { bottom: 80px; padding-inline: 10rem; }
