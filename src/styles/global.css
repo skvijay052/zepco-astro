@@ -311,3 +311,31 @@ html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) h3
 html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) p {
   color: #3F3F3F !important;
 }
+
+
+/* Keep all small section labels consistent across every page. */
+:where(
+  .hero-eyebrow,
+  .hero-intro,
+  .eyebrow,
+  .section-kicker,
+  .section-label,
+  .hero-label,
+  .trust-label,
+  .contact-kicker,
+  .d-kicker,
+  .d-eyebrow,
+  .about-page .eyebrow,
+  .about-page .section-label,
+  .our-story-page .eyebrow,
+  .our-story-page .section-kicker,
+  .contact-page .eyebrow,
+  .contact-page .section-kicker,
+  .contact-page .contact-kicker,
+  .technology-page .hero-label,
+  .technology-page .section-label,
+  .defence-page .d-kicker,
+  .defence-page .d-eyebrow
+) {
+  letter-spacing: 0px !important;
+}
