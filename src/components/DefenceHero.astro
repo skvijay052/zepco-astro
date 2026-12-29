@@ -30,7 +30,7 @@ const {
       </div>
     </div>
 
-    <div class="z-defence-radar z-rise z-delay-2" role="img" aria-label="Radar graphic: radar and communications, unmanned platforms, power conversion">
+    {Astro.slots.has('visual') ? <slot name="visual" /> : <div class="z-defence-radar z-rise z-delay-2" role="img" aria-label="Radar graphic: radar and communications, unmanned platforms, power conversion">
       <span class="z-radar-ring z-ring-outer"></span>
       <span class="z-radar-ring z-ring-middle"></span>
       <span class="z-radar-ring z-ring-inner"></span>
@@ -41,7 +41,7 @@ const {
       <span class="z-radar-tag" style="top:12%;left:0">Radar &amp; comms</span>
       <span class="z-radar-tag" style="top:44%;right:0;animation-delay:-2s">Unmanned platforms</span>
       <span class="z-radar-tag" style="bottom:9%;left:14%;animation-delay:-4s">Power conversion</span>
-    </div>
+    </div>}
   </div>
 </section>
 
