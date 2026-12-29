@@ -57,5 +57,10 @@ const {
     :global(#defence-metrics .metric dd) {
       font-size: clamp(15px, 7.5vw, 25.4px);
     }
+    /* Remove only the Defence metrics grid's horizontal inset on mobile. */
+    :global(#defence-metrics .metrics-grid) {
+      padding-left: 0;
+      padding-right: 0;
+    }
   }
 </style>
