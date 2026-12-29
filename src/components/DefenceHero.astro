@@ -1,17 +1,32 @@
 ---
-/**
- * ZEPCO Defence hero.
- * Kept as a standalone Astro component so the banner can evolve independently.
- */
+/** Shared ZEPCO hero used by Defence and Our Story pages. */
+interface Props {
+  titleBefore?: string;
+  titleAccent?: string;
+  titleAfter?: string;
+  lead?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  ariaLabel?: string;
+}
+const {
+  titleBefore = 'Engineering for',
+  titleAccent = 'mission-critical',
+  titleAfter = 'performance.',
+  lead = 'Indigenous power electronics, electric propulsion and engineering capabilities for demanding defence and aerospace applications.',
+  ctaLabel = 'Explore Capabilities',
+  ctaHref = '#capabilities',
+  ariaLabel = 'ZEPCO Defence',
+} = Astro.props;
 ---
 
-<section class="z-defence-hero" aria-label="ZEPCO Defence">
+<section class="z-defence-hero" aria-label={ariaLabel}>
   <div class="z-defence-wrap z-defence-split">
     <div class="z-defence-copy">
-      <h1 class="z-rise z-delay-1 font-bold">Engineering for <span>mission-critical</span> performance.</h1>
-      <p class="z-defence-lead z-rise z-delay-2">Indigenous power electronics, electric propulsion and engineering capabilities for demanding defence and aerospace applications.</p>
+      <h1 class="z-rise z-delay-1 font-bold">{titleBefore} <span>{titleAccent}</span> {titleAfter}</h1>
+      <p class="z-defence-lead z-rise z-delay-2">{lead}</p>
       <div class="z-defence-actions z-rise z-delay-3">
-        <a class="hero-primary inline-flex items-center gap-2 px-8 py-3.5 text-xs tracking-widest capitalize font-semibold transition-all duration-200" href="#capabilities">Explore Capabilities <span aria-hidden="true">↘</span></a>
+        <a class="hero-primary inline-flex items-center gap-2 px-8 py-3.5 text-xs tracking-widest capitalize font-semibold transition-all duration-200" href={ctaHref}>{ctaLabel} <span aria-hidden="true">↘</span></a>
       </div>
     </div>
 
