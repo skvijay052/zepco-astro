@@ -50,6 +50,25 @@
   form { display:grid; gap:18px; padding:clamp(20px,4vw,36px) }
   form p { font-size:14px }
   #dismiss { position:absolute; top:10px; right:10px; width:44px; font-size:26px }
+  #download form { display:grid; gap:22px; padding:clamp(24px,4vw,36px) }
+  #download form label { display:grid; gap:8px; color:var(--muted); font:700 11px/1.4 Inter,sans-serif; letter-spacing:.04em }
+  #download form input,
+  #download form textarea,
+  #download form select {
+    display:block; width:100%; min-width:0; min-height:50px; box-sizing:border-box;
+    padding:13px 2px; border:0; border-bottom:1px solid var(--line); border-radius:0;
+    outline:none; box-shadow:none; background:transparent; color:inherit;
+    font:400 13px/1.5 Inter,sans-serif; transition:none;
+  }
+  #download form input::placeholder,
+  #download form textarea::placeholder { color:#8a9bb0 }
+  #download form textarea { min-height:54px; resize:none; overflow-wrap:anywhere; color:var(--muted); font-size:13px }
+  #download form input:focus,
+  #download form textarea:focus,
+  #download form select:focus,
+  #download form input:focus-visible,
+  #download form textarea:focus-visible,
+  #download form select:focus-visible { outline:none; box-shadow:none; border-color:var(--line) }
   @media(max-width:960px) {
     .products-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
     .resources { grid-template-columns:1fr; gap:24px }
