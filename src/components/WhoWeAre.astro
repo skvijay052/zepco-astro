@@ -29,7 +29,7 @@ const {
     {metrics.map(({ value, label, description }) => (
       <div class="metric">
         <dt>{label}</dt>
-        <dd>{value}</dd>
+        <dd>{value.includes('250W') ? <><span class="motor-range-start">250W –</span><span class="motor-range-end">40kW</span></> : value}</dd>
         {description && <p>{description}</p>}
       </div>
     ))}
@@ -48,7 +48,10 @@ const {
   :global(html[data-theme='light']) .zepco-metrics { background: #fff !important; }
   :global(html[data-theme='light']) .metric dd { color: #018ac1; }
   :global(html[data-theme='light']) .metric dt { color: #3f3f3f; }
+  .motor-range-start, .motor-range-end { display: inline; }
   @media (max-width: 767px) {
+    .metric dd:has(.motor-range-start) .motor-range-start,
+    .metric dd:has(.motor-range-start) .motor-range-end { display: block; }
     .metric dd { margin-bottom: 8px; }
     :global(#about .metric dd),
     :global(#defence-metrics .metric dd) {
