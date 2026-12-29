@@ -3,7 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import FinalCTA from '../components/FinalCTA.astro';
-import OurStoryHero from '../components/OurStoryHero.astro';
+import DefenceHero from '../components/DefenceHero.astro';
+import OurStoryNetworkVisual from '../components/OurStoryNetworkVisual.astro';
 
 const imageTwo = '/images/engineering-compromise.png';
 const compromiseImage = '/images/photo-1518770660439-4636190af475-450.jpg';
@@ -17,7 +18,17 @@ const todayImage = '/images/photo-1581091226825-a6a2a5aee158-450.jpg';
   <Navbar />
 
   <main id="top" class="our-story-page">
-    <OurStoryHero />
+    <DefenceHero
+      titleBefore="Built on conviction."
+      titleAccent="Driven by people."
+      titleAfter=""
+      lead="From three people in a Bengaluru apartment to a multidisciplinary engineering team — discover the people, principles and ambition behind ZEPCO."
+      ctaLabel="Explore Our Story"
+      ctaHref="#story"
+      ariaLabel="Our story"
+    >
+      <OurStoryNetworkVisual slot="visual" />
+    </DefenceHero>
 <section class="story-section section-white" id="story" data-reveal>
       <div class="story-container two-column">
         <div class="section-heading">
