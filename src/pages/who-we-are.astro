@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import DefenceHero from '../components/DefenceHero.astro';
+import OurStoryNetworkVisual from '../components/OurStoryNetworkVisual.astro';
+
+const imageTwo = '/images/engineering-compromise.png';
+const compromiseImage = '/images/photo-1518770660439-4636190af475-450.jpg';
+const todayImage = '/images/photo-1581091226825-a6a2a5aee158-450.jpg';
+---
+
+<BaseLayout
+  title="Who We Are | Zepco Technologies"
+  description="The story of Zepco Technologies — built on conviction, driven by people, and focused on solving hard power electronics and electric propulsion challenges."
+>
+  <Navbar />
+
+  <main id="top" class="our-story-page">
+    <DefenceHero
+      titleBefore="Built on conviction."
+      titleAccent="Driven by people."
+      titleAfter=""
+      lead="From three people in a Bengaluru apartment to a multidisciplinary engineering team — discover the people, principles and ambition behind ZEPCO."
+      ctaLabel="Explore Our Story"
+      ctaHref="#story"
+      ariaLabel="Who we are"
+    >
+      <OurStoryNetworkVisual slot="visual" />
+    </DefenceHero>
+<section class="story-section section-white" id="story" data-reveal>
+      <div class="story-container two-column">
+        <div class="section-heading">
+          <div class="section-kicker">01 <i></i> A Conviction</div>
+          <h2>A conviction<br />became <em>Zepco.</em></h2>
+        </div>
+        <div class="section-content">
+          <p class="large-copy">In 2022, Zepco started with three people working out of a two-bedroom apartment in Bengaluru.</p>
+          <p>We didn't begin with a large office, a manufacturing facility or a long customer list.</p>
+          <p>What we had was a conviction: that the future would belong to technologies powered by advanced power electronics and electric propulsion, and that those technologies deserved uncompromising engineering. That conviction became Zepco.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section section-blue" data-reveal>
+      <div class="story-container people-grid">
+        <div class="people-image"><img src={imageTwo} alt="Engineers collaborating on electronics" loading="lazy" decoding="async" /></div>
+        <div class="section-content">
+          <div class="section-kicker light">02 <i></i> More Than Technology</div>
+          <h2>More Than<br />Technology</h2>
+          <p>Technology was only one part of the vision. The other was people. We set out to build a company where young engineers could work alongside industry veterans with decades of experience designing, developing and commercialising world-class power electronics and propulsion systems.</p>
+          <p>Our belief was simple: knowledge should not retire, it should be transferred. Every design review, prototype, customer interaction and engineering challenge became an opportunity to pass knowledge to the next generation — a culture that still defines Zepco today.</p>
+          <div class="people-callout"><span class="callout-icon">↗</span><span>Experience meets<br />tomorrow.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section section-white compromise-section" data-reveal>
+      <div class="story-container two-column compromise-grid">
+        <div class="section-content">
+          <div class="section-kicker">03 <i></i> Engineering Without Compromise</div>
+          <h2>Harder problems.<br /><em>Better solutions.</em></h2>
+          <p>From day one, we chose to work on difficult engineering problems — the kind where efficiency, thermal performance, power density, control and reliability are constantly challenged.</p>
+          <p>Rather than build products for their own sake, we engineer solutions that perform in demanding real-world environments.</p>
+          <p>Every project begins with understanding the problem. Every solution is validated with discipline. Every partnership is built for the long term.</p>
+          <div class="principles">
+            <div><b>01</b><span>Understand<br />the problem</span></div>
+            <div><b>02</b><span>Validate<br />with discipline</span></div>
+            <div><b>03</b><span>Build for<br />the long term</span></div>
+          </div>
+        </div>
+        <figure class="feature-image">
+          <img src={compromiseImage} alt="Close-up of an electronic circuit board and integrated components" loading="lazy" decoding="async" />
+          <figcaption><span>Engineering in practice</span><strong>Knowledge transferred.<br />Problems solved.</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="today-section" data-reveal>
+      <div class="today-image"><img src={todayImage} alt="Engineer working at a computer in an industrial engineering laboratory" loading="lazy" decoding="async" /><div class="today-image-overlay"></div></div>
+      <div class="today-content">
+        <div class="section-kicker light">04 <i></i> Zepco Today</div>
+        <h2>Zepco Today</h2>
+        <p class="large-copy">From a small apartment in Bengaluru, Zepco has grown into a multidisciplinary engineering company serving aerospace, defence, industrial and mobility customers.</p>
+        <p>Today we bring together 370+ years of combined leadership experience, 45+ design engineers, end-to-end engineering from concept to manufacturing, deep expertise in power electronics and electric propulsion, and long-term partnerships with customers developing mission-critical systems.</p>
+        <div class="stats">
+          <div><strong>370+</strong><span>years of combined<br />leadership experience</span></div>
+          <div><strong>45+</strong><span>design<br />engineers</span></div>
+          <div><strong>360°</strong><span>concept-to-manufacturing<br />engineering</span></div>
+          <div><strong>5</strong><span>core<br />industries</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="future-section" data-reveal>
+      <div class="future-shape shape-one"></div><div class="future-shape shape-two"></div>
+      <div class="story-container future-grid">
+        <div class="section-content">
+          <div class="section-kicker">05 <i></i> Looking Ahead</div>
+          <h2>The work<br /><em>moves forward.</em></h2>
+          <p>The boundaries of physics haven't stopped moving. Neither have we. As electrification reshapes industries worldwide, Zepco remains committed to solving increasingly complex engineering challenges while preparing the next generation of engineers to carry that mission forward.</p>
+          <p>We are not building products alone — we are building the engineering capability that will power the technologies of tomorrow.</p>
+        </div>
+        <div class="future-visual"><img src="https://zepco-astro.vercel.app/images/drone-motor-exploded-view.png" alt="Drone motor exploded view" loading="lazy" decoding="async" /></div>
+      </div>
+    </section>
+
+    <FinalCTA />
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .our-story-page{background:#fff;color:#111;overflow:hidden}
+  /* Remove letter spacing from every Our Story section heading and supporting subtitle. */
+  .our-story-page h1,
+  .our-story-page h2,
+  .our-story-page h3,
+  .our-story-page .z-defence-lead,
+  .our-story-page .section-content p,
+  .our-story-page .today-content p {
+    letter-spacing: 0;
+  }
+  .story-container{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.eyebrow,.section-kicker{display:flex;align-items:center;gap:12px;color:#c49a2e;font-size:.92rem;letter-spacing:normal;text-transform:capitalize;font-weight:400}.eyebrow span,.section-kicker i{display:block;width:32px;height:1px;background:#c49a2e}.section-kicker i{order:-1;flex:0 0 32px}.hero-copy h1{margin:0}.hero-copy h1 em,h2 em{color:#c49a2e;font-style:normal}.hero-copy p{max-width:650px;color:#aeb8c8;font-size:1rem;line-height:1.75;font-weight:300}.hero-copy .hero-kicker{white-space:nowrap}.hero-scroll{position:absolute;right:32px;bottom:38px;z-index:2;color:rgba(255,255,255,.55);font-size:9px;letter-spacing:.25em;text-transform:capitalize;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl}.hero-scroll span{width:1px;height:48px;background:#c49a2e}
+  .story-section{padding:7rem 0}.section-white{background:#fff}.section-blue{background:#071a2b;color:#fff}.two-column{display:grid;grid-template-columns:.85fr 1.15fr;gap:90px;align-items:start}.section-heading h2,.section-content h2,.today-content h2,.future-section h2{font-size:3rem;line-height:1.25;letter-spacing:.02em;margin:20px 0 30px;font-weight:700;text-transform:none}.section-content p{max-width:680px;color:#5f5f5f;font-size:.92rem;line-height:1.75;font-weight:400;margin:0 0 20px}.section-content .large-copy{font-size:1.125rem;line-height:1.625;font-weight:300;color:#1f1f1f}.section-blue .section-content p{color:rgba(255,255,255,.67)}.section-blue .section-content .large-copy{color:#fff}.section-kicker.light{color:#d4a93a}
+  .people-grid{display:grid;grid-template-columns:1fr 1fr;gap:85px;align-items:center}.people-image{height:510px;overflow:hidden}.people-image picture{display:block;width:100%;height:100%}.people-image img{display:block;width:100%;height:100%;object-fit:cover}.people-callout{display:flex;align-items:center;gap:18px;margin-top:31px;padding-top:23px;border-top:1px solid rgba(191,211,223,.35);color:#018ac1;font-size:11px;line-height:1.45;text-transform:capitalize;letter-spacing:.08em}.callout-icon{width:36px;height:36px;border:1px solid #018ac1;border-radius:50%;display:grid;place-items:center;font-size:15px}
+  .compromise-grid{align-items:stretch}.feature-image{position:relative;height:620px;margin:0;overflow:hidden;background:#061827;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}.feature-image picture{display:block;width:100%;height:100%}.feature-image img{display:block;width:100%;height:100%;object-fit:cover}.feature-image:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,17,28,.78),rgba(3,17,28,.12) 52%,rgba(3,17,28,.05)),linear-gradient(0deg,rgba(3,17,28,.2),transparent)}.feature-image figcaption{position:absolute;z-index:2;left:13%;bottom:38px;color:#fff;text-transform:capitalize;letter-spacing:.08em}.feature-image figcaption span{display:block;color:rgba(255,255,255,.62);font-size:10px;margin-bottom:10px}.feature-image figcaption strong{font-size:14px;line-height:1.55}.principles{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ddd;margin-top:34px;padding-top:22px;gap:20px}.principles div{display:flex;gap:9px;align-items:flex-start;font-size:10px;line-height:1.45;text-transform:capitalize;letter-spacing:.06em}.principles b{color:#9b7620}
+  .today-section{display:grid;grid-template-columns:1fr 1fr;height:700px;min-height:700px;max-height:700px;align-items:stretch;background:#03091a;color:#fff}.today-image{position:relative;height:100%;min-height:0;overflow:hidden}.today-image picture{display:block;width:100%;height:100%}.today-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}.today-image-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,16,28,.02),rgba(3,16,28,.8))}.today-content{padding:18px max(38px,4vw) 18px 52px;display:flex;flex-direction:column;justify-content:center}.today-content p{color:rgba(255,255,255,.66)}.today-content .large-copy{color:#fff}.stats{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(196,154,46,.2);margin-top:28px;padding-top:26px;gap:28px 35px}.stats div{display:flex;flex-direction:column}.stats strong{color:#018ac1;font-size:clamp(3.2rem,7vw,3.6rem);line-height:1;letter-spacing:-.01em;font-family:Outfit,'Helvetica Neue',Arial,sans-serif;font-weight:200}.stats span{margin-top:8px;color:rgba(255,255,255,.58);font-size:.92rem;line-height:1.4;text-transform:none;letter-spacing:normal;font-weight:400}
+  .future-section{position:relative;overflow:hidden;padding:120px 0;background:url('/images/4dc71eca503d5612749a08e55287c92c3f833745ed4d4301e4bceaaca1b3472a.png') center/cover no-repeat;color:#fff}.future-section:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,14,.88) 0%,rgba(5,8,14,.72) 42%,rgba(5,8,14,.28) 68%,rgba(5,8,14,.12) 100%);z-index:1}.future-section .story-container{position:relative;z-index:2}.future-grid{position:relative;z-index:2;display:grid;grid-template-columns:.9fr 1.1fr;gap:75px;align-items:center}.future-section .section-content p{color:rgba(255,255,255,.78)}.future-visual{position:relative;height:660px;overflow:hidden;background:transparent}.future-visual img{display:block;width:100%;height:100%;object-fit:contain}
+  [data-theme="dark"] .our-story-page{background:#03091a;color:#fff}.our-story-page{--story-heading:3rem;--story-body:1rem}.our-story-page h2{font-size:var(--story-heading)}.our-story-page .section-content p{font-size:var(--story-body)}
+  @media(max-width:900px){.story-container{width:min(100% - 32px,680px)}.two-column,.people-grid,.future-grid{grid-template-columns:1fr;gap:40px}.story-section{padding:5rem 0}.people-image,.feature-image{height:420px}.today-section{grid-template-columns:1fr;height:auto;min-height:0;max-height:none}.today-image{height:420px}.today-content{padding:50px 24px}.future-visual{height:520px}.section-heading h2,.section-content h2,.today-content h2,.future-section h2{font-size:clamp(38px,11vw,56px)}}
+  @media(max-width:600px){.story-container{width:calc(100% - 28px)}.story-section{padding:4rem 0}.section-heading h2,.section-content h2,.today-content h2,.future-section h2{font-size:clamp(38px,11vw,56px)}.stats strong{font-size:clamp(15px,7.5vw,25.4px)}.hero-copy p{font-size:.95rem}.people-image,.feature-image{height:340px}.principles{grid-template-columns:1fr}.future-visual{height:420px}.future-section{padding:70px 0}}
+</style>
