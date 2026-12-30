@@ -114,4 +114,57 @@ const heroImage = '/images/technology-hero.png';
 @media(max-width:1599px) and (min-width:901px){.tech-hero h1{font-size:clamp(2.8rem,6vw,5.3125rem)}}
 @media(max-width:600px){.technology-page .container{width:calc(100% - 36px)}.tech-hero{min-height:560px}.tech-hero>img{object-position:62% center}.tech-hero-overlay{background:linear-gradient(90deg,rgba(3,9,26,.76),rgba(3,9,26,.2) 75%),linear-gradient(0deg,rgba(3,9,26,.78),transparent 52%)}.tech-hero-content{bottom:30px;padding:0 18px}.tech-hero h1{font-size:clamp(2.5rem,10vw,4.5rem)}.tech-intro,.technology-grid-section,.propulsion{padding:58px 0 65px}.story-left h2,.section-head h2,.propulsion h2,.cta-content h2{font-size:clamp(38px,11vw,56px)}.section-head{margin-bottom:38px}.section-head>p,.section-intro{font-size:13px}.icon-card-grid,.propulsion-grid{grid-template-columns:1fr}.prop-card,.prop-card:nth-child(n){border-right:0;border-bottom:1px solid #eee;min-height:260px}.prop-card:last-child{border-bottom:0}.cta-content h2{font-size:52px}.contact-cta{min-height:480px}.cta-content p{padding:0 20px}}
 html[data-theme='dark'] .technology-page{background:#03091a;color:#EAF2FF}html[data-theme='dark'] .story-left h2,html[data-theme='dark'] .section-head h2,html[data-theme='dark'] .propulsion h2{color:#EAF2FF}html[data-theme='dark'] .tech-intro,html[data-theme='dark'] .technology-grid-section,html[data-theme='dark'] .services{background:#03091a}html[data-theme='dark'] .story-right{border-left-color:rgba(196,154,46,.18)}html[data-theme='dark'] .story-right p,html[data-theme='dark'] .section-head>p,html[data-theme='dark'] .section-intro,html[data-theme='dark'] .card-body p,html[data-theme='dark'] .prop-card p{color:#A3B6D1}html[data-theme='dark'] .quote-box{background:#0c1b38}html[data-theme='dark'] .quote-box p{color:#fff}html[data-theme='dark'] .icon-card-grid{border-color:#29405b}html[data-theme='dark'] .icon-card{background:#071a2b;border-color:#29405b}html[data-theme='dark'] .propulsion{background:#071A2B}html[data-theme='dark'] .propulsion-grid{background:#071a2b;border-color:#29405b}html[data-theme='dark'] .prop-card{border-color:#29405b}html[data-theme='dark'] .prop-card:hover{background:#0c1b38}
+
+/* Match paragraph rhythm and CTA typography to the Defence page. */
+.technology-page .story-right p,
+.technology-page .section-head > p,
+.technology-page .section-intro {
+  color:#617286;
+  font-size:14px;
+  line-height:1.9;
+}
+.technology-page .story-right p + p { margin-top:24px; }
+.technology-page .quote-box p {
+  margin:0;
+  font-size:12px;
+  line-height:1.8;
+}
+.technology-page .card-body p,
+.technology-page .prop-card p {
+  color:#68798a;
+  font-size:12px;
+  line-height:1.7;
+}
+.technology-page .section-cta {
+  min-height:54px;
+  padding:0 23px;
+  gap:30px;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:none;
+}
+.technology-page .section-cta b { font-size:17px; }
+.technology-page .section-cta:focus-visible {
+  outline:2px solid #018ac1;
+  outline-offset:3px;
+}
+html[data-theme='dark'] .technology-page .story-right p,
+html[data-theme='dark'] .technology-page .section-head > p,
+html[data-theme='dark'] .technology-page .section-intro {
+  color:#A3B6D1;
+}
+html[data-theme='dark'] .technology-page .card-body p,
+html[data-theme='dark'] .technology-page .prop-card p {
+  color:#A3B6D1;
+}
+@media(max-width:600px) {
+  .technology-page .story-right p,
+  .technology-page .section-head > p,
+  .technology-page .section-intro { font-size:12px; line-height:1.8; }
+  .technology-page .card-body p,
+  .technology-page .prop-card p { font-size:11px; line-height:1.7; }
+  .technology-page .section-cta { min-height:48px; padding:0 18px; gap:18px; font-size:10px; }
+}
+
 </style>
