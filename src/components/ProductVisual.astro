@@ -10,33 +10,33 @@ const {product, eager, variant = 'default'} = Astro.props;
 </div>
 
 <style>
+/* Match the Products catalogue HTML image treatment exactly. */
 .product-art--defence {
+  position: relative;
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
-  padding: 0;
+  aspect-ratio: 1.65;
+  padding: 7%;
   box-sizing: border-box;
   overflow: hidden;
-  background: transparent;
+  background: #f6f8fa;
 }
 .product-art--defence img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
+  position: absolute;
+  width: 84%;
+  height: 80%;
+  max-width: none;
+  max-height: none;
   padding: 0;
   object-fit: contain;
   object-position: center;
   mix-blend-mode: multiply;
   transform: none;
-  transition: transform .4s ease;
-}
-:global(.d-product-grid article:hover) .product-art--defence img {
-  transform: scale(1.08);
+  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .product-art--defence img { transition: none; }
