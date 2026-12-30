@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology banner</title>
+<style>
+body{margin:0}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:center;min-height:640px;box-sizing:border-box;padding:56px 72px;font-family:Inter,Arial,sans-serif;color:#EEF4FF;background-color:#070E18;background-image:linear-gradient(rgba(120,160,200,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,200,.09) 1px,transparent 1px);background-size:44px 44px;border-bottom:2px solid #1B2C45}
+h1{font-size:60px;line-height:1.14;letter-spacing:-1.5px;margin:0 0 24px}
+h1 em{color:#0A93CF;font-style:normal}
+p{font-size:17px;line-height:1.65;color:#93A3BC;margin:0 0 30px;max-width:420px}
+a.cta,a.cta:hover{display:inline-flex;gap:10px;align-items:center;min-height:48px;padding:0 28px;background:#00719F;color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.viz{width:100%;max-width:560px;justify-self:center}
+.viz svg{display:block;width:100%;overflow:visible}
+text{fill:#E6F0FF;font:600 14px Inter,Arial,sans-serif;text-anchor:middle}
+.top{fill:#0D1B30;stroke:#3E7FB3;stroke-width:1.5}
+.side{fill:#081322;stroke:#2A527A}
+.ln{fill:none;stroke:#4CC3F5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dim{fill:none;stroke:#2A527A;stroke-width:1.5}
+.dot{fill:#4CC3F5}
+.pill{fill:#0E1A2E;stroke:#2A4366}
+.sys{fill:rgba(76,195,245,.07);stroke:#8FE0FF;stroke-dasharray:7 7}
+.pulse{fill:none;stroke:#8FE0FF;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:6 94;animation:flow 2.4s linear infinite}
+.march{stroke-dasharray:14 10;animation:march 1s linear infinite}
+.lift{animation:lift 6s ease-in-out infinite}
+.g{animation:glow 8s infinite}
+.pl{animation:hi 8s infinite}
+.viz:hover *{animation-play-state:paused}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes march{to{stroke-dashoffset:-24}}
+@keyframes lift{50%{translate:0 -16px}}
+@keyframes glow{0%,22%{filter:drop-shadow(0 0 12px rgba(76,195,245,.85))}26%,100%{filter:none}}
+@keyframes hi{0%,22%{fill:#00719F;stroke:#8FE0FF}26%,100%{fill:#0E1A2E;stroke:#2A4366}}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:56px 24px 32px}
+h1{font-size:40px}
+text{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important}
+.pulse{display:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+<div>
+<h1>Engineering the<br>technology<br>
+<em>beneath</em> the<br>system.</h1>
+<p>The engineering foundation behind advanced power electronics, electric propulsion and dependable systems for demanding real-world applications.</p>
+<a class="cta" href="#domains">Explore Technology Domains <span aria-hidden="true">↘</span>
+</a>
+</div>
+<div class="viz">
+<svg viewBox="0 0 564 520" role="img" aria-label="Layers beneath a system: embedded systems, power electronics and electric propulsion">
+<path class="dim" d="M120 110V430"/>
+<path class="pulse" pathLength="100" d="M120 430V110"/>
+<path class="dim" d="M280 110V430"/>
+<path class="pulse" pathLength="100" d="M280 430V110"/>
+<g class="g" style="animation-delay:0s">
+<path class="side" d="M50 430L200 486L350 430v12L200 498L50 442Z"/>
+<path class="top" d="M200 374L350 430L200 486L50 430Z"/>
+<ellipse class="dim" cx="200" cy="430" rx="100" ry="37"/>
+<ellipse class="ln march" cx="200" cy="430" rx="68" ry="25"/>
+<ellipse class="dim" cx="200" cy="430" rx="36" ry="13"/>
+<ellipse class="dot" cx="200" cy="430" rx="14" ry="6"/>
+</g>
+<g class="g" style="animation-delay:2s">
+<path class="side" d="M50 320L200 376L350 320v12L200 388L50 332Z"/>
+<path class="top" d="M200 264L350 320L200 376L50 320Z"/>
+<path class="ln march" d="M92 320q12-22 24 0t24 0t24 0"/>
+<path class="ln" d="M164 320h30l18 14"/>
+<path class="side" d="M218 342l18 9 18-9v-18l-18 9-18-9z"/>
+<path class="top" d="M236 315l18 9-18 9-18-9z"/>
+<path class="side" d="M244 318l18 9 18-9v-18l-18 9-18-9z"/>
+<path class="top" d="M262 291l18 9-18 9-18-9z"/>
+<path class="side" d="M276 332l18 9 18-9v-18l-18 9-18-9z"/>
+<path class="top" d="M294 305l18 9-18 9-18-9z"/>
+</g>
+<g class="g" style="animation-delay:4s">
+<path class="side" d="M50 210L200 266L350 210v12L200 278L50 222Z"/>
+<path class="top" d="M200 154L350 210L200 266L50 210Z"/>
+<path class="dim" d="M244 210H318"/>
+<path class="pulse" pathLength="100" d="M244 210H318"/>
+<path class="dim" d="M156 210H82"/>
+<path class="pulse" pathLength="100" d="M156 210H82"/>
+<path class="dim" d="M200 188V166"/>
+<path class="pulse" pathLength="100" d="M200 188V166"/>
+<path class="dim" d="M200 232V254"/>
+<path class="pulse" pathLength="100" d="M200 232V254"/>
+<path class="dim" d="M222 199L262 179"/>
+<path class="pulse" pathLength="100" d="M222 199L262 179"/>
+<path class="dim" d="M178 221L138 241"/>
+<path class="pulse" pathLength="100" d="M178 221L138 241"/>
+<path class="ln" d="M200 188L244 210L200 232L156 210Z"/>
+<ellipse class="dot" cx="200" cy="210" rx="12" ry="6"/>
+</g>
+<g class="lift">
+<g class="g" style="animation-delay:6s">
+<path class="sys" d="M200 44L350 100L200 156L50 100Z"/>
+<path class="ln" d="M200 72L256 100L200 128L144 100Z"/>
+</g>
+</g>
+<path class="dim" stroke-dasharray="3 5" d="M350 430H392"/>
+<rect class="pill pl" style="animation-delay:0s" x="392" y="412" width="170" height="36" rx="18"/>
+<text x="477" y="435">Electric propulsion</text>
+<path class="dim" stroke-dasharray="3 5" d="M350 320H392"/>
+<rect class="pill pl" style="animation-delay:2s" x="392" y="302" width="170" height="36" rx="18"/>
+<text x="477" y="325">Power electronics</text>
+<path class="dim" stroke-dasharray="3 5" d="M350 210H392"/>
+<rect class="pill pl" style="animation-delay:4s" x="392" y="192" width="170" height="36" rx="18"/>
+<text x="477" y="215">Embedded systems</text>
+<path class="dim" stroke-dasharray="3 5" d="M350 100H392"/>
+<rect class="pill pl" style="animation-delay:6s" x="392" y="82" width="170" height="36" rx="18"/>
+<text x="477" y="105">The system</text>
+</svg>
+</div>
+</section>
+</body>
+</html>
