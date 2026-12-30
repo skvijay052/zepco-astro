@@ -68,12 +68,10 @@ export const navigation: readonly NavigationItem[] = [
   {
     id: 'technologies', label: 'Whom We Work For', href: '/technology',
     children: [
-      { label: 'Aerospace', href: '/#industry-aerospace' },
-      { label: 'Defence', href: '/defence' },
-      { label: 'Industrial', href: '/#industry-industrial' },
-      { label: 'Unmanned Systems', href: '/#industry-unmanned' },
-      { label: 'Mobility', href: '/#industry-mobility' },
-      { label: 'Energy', href: '/#industry-energy' },
+      { label: 'Advanced Power Electronics', href: '/technology' },
+      { label: 'Electric Propulsion', href: '/technology#propulsion' },
+      { label: 'Battery Systems', href: '/technology' },
+      { label: 'Engineering Services', href: '/technology#services' },
     ],
   },
   { id: 'contact', label: 'Contact', href: site.links.contact },
