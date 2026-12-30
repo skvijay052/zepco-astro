@@ -94,7 +94,7 @@ const applications = [
             <article data-reveal data-product-card data-category={product.group}>
               <a href={'/products/'+product.slug+'/'} aria-label={'View '+product.title+' product details'}>
                 <div class="d-product-image">
-                  <ProductVisual product={product} eager={index < 3} />
+                  <ProductVisual product={product} eager={index < 3} variant="defence" />
                   <span class="d-product-pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2h9l5 5v15H4V2h2M14 2v6h6M12 11v7m-3-3 3 3 3-3"/></svg>PDF</span>
                 </div>
                 <div class="d-product-copy">
@@ -1089,7 +1089,7 @@ html[data-theme='dark'] .defence-page .d-cap-icon{background:rgba(1,138,193,.18)
 }
 .defence-page .d-products-body { position: relative; }
 .defence-page .d-product-grid {
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 20px;
   margin-top: -56px;
 }

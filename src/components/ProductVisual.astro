@@ -1,10 +1,44 @@
 ---
 import type { products } from '../data/products';
-interface Props { product: typeof products[number]; eager?: boolean }
-const {product, eager} = Astro.props;
+interface Props { product: typeof products[number]; eager?: boolean; variant?: 'default' | 'defence' }
+const {product, eager, variant = 'default'} = Astro.props;
 ---
-<div class="product-art">
+<div class:list={["product-art", variant === "defence" && "product-art--defence"]}>
   {product.image ?
     <img loading={eager ? 'eager' : 'lazy'} src={product.image} alt={product.model + (product.image.includes('ajn-') ? ' diagram' : '')} /> :
     <div class="rating"><small>{product.specs[0][0]}</small><strong>{product.specs[0][1]}</strong></div>}
 </div>
+
+<style>
+.product-art--defence {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: transparent;
+}
+.product-art--defence img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 0;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+  transform: none;
+  transition: transform .4s ease;
+}
+:global(.d-product-grid article:hover) .product-art--defence img {
+  transform: scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-art--defence img { transition: none; }
+}
+</style>
