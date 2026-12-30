@@ -115,6 +115,100 @@ const heroImage = '/images/technology-hero.png';
 @media(max-width:600px){.technology-page .container{width:calc(100% - 36px)}.tech-hero{min-height:560px}.tech-hero>img{object-position:62% center}.tech-hero-overlay{background:linear-gradient(90deg,rgba(3,9,26,.76),rgba(3,9,26,.2) 75%),linear-gradient(0deg,rgba(3,9,26,.78),transparent 52%)}.tech-hero-content{bottom:30px;padding:0 18px}.tech-hero h1{font-size:clamp(2.5rem,10vw,4.5rem)}.tech-intro,.technology-grid-section,.propulsion{padding:58px 0 65px}.story-left h2,.section-head h2,.propulsion h2,.cta-content h2{font-size:clamp(38px,11vw,56px)}.section-head{margin-bottom:38px}.section-head>p,.section-intro{font-size:13px}.icon-card-grid,.propulsion-grid{grid-template-columns:1fr}.prop-card,.prop-card:nth-child(n){border-right:0;border-bottom:1px solid #eee;min-height:260px}.prop-card:last-child{border-bottom:0}.cta-content h2{font-size:52px}.contact-cta{min-height:480px}.cta-content p{padding:0 20px}}
 html[data-theme='dark'] .technology-page{background:#03091a;color:#EAF2FF}html[data-theme='dark'] .story-left h2,html[data-theme='dark'] .section-head h2,html[data-theme='dark'] .propulsion h2{color:#EAF2FF}html[data-theme='dark'] .tech-intro,html[data-theme='dark'] .propulsion{background:#03091a}html[data-theme='dark'] .technology-grid-section{background:#071a2b}html[data-theme='dark'] .services{background:#03091a}html[data-theme='dark'] .story-right{border-left-color:rgba(196,154,46,.18)}html[data-theme='dark'] .story-right p,html[data-theme='dark'] .section-head>p,html[data-theme='dark'] .section-intro,html[data-theme='dark'] .card-body p,html[data-theme='dark'] .prop-card p{color:#A3B6D1}html[data-theme='dark'] .quote-box{background:#0c1b38}html[data-theme='dark'] .quote-box p{color:#fff}html[data-theme='dark'] .icon-card-grid{border-color:#29405b}html[data-theme='dark'] .icon-card{background:#071a2b;border-color:#29405b}html[data-theme='dark'] .propulsion-grid{background:#071a2b;border-color:#29405b}html[data-theme='dark'] .prop-card{border-color:#29405b}html[data-theme='dark'] .prop-card:hover{background:#0c1b38}
 
+/* Match Advanced Power Electronics cards to the homepage Engineering that Powers Progress section. */
+.technology-page #power .section-head {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,480px);
+  align-items:end;
+  column-gap:32px;
+  row-gap:16px;
+  margin-bottom:48px;
+}
+.technology-page #power .section-head .section-label {
+  grid-column:1 / -1;
+  margin-bottom:0;
+}
+.technology-page #power .section-head h2 {
+  font-size:clamp(38px,5vw,56px);
+  line-height:1.08;
+}
+.technology-page #power .section-head > p {
+  max-width:480px;
+  margin:0 0 5px;
+  color:#018AC1;
+  font-size:14px;
+  line-height:1.8;
+  font-weight:500;
+  letter-spacing:0;
+  text-align:right;
+}
+.technology-page #power .icon-card-grid {
+  gap:1px;
+  border:0;
+  background:rgba(1,138,193,.14);
+}
+.technology-page #power .icon-card {
+  min-height:260px;
+  padding:32px 28px;
+  align-items:center;
+  text-align:center;
+  justify-content:flex-start;
+  background:#FFFFFF;
+  border:0;
+  transition:background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.technology-page #power .icon-card:hover,
+.technology-page #power .icon-card:focus-within {
+  background:#F8FBFD;
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(7,52,79,.08);
+  z-index:2;
+}
+.technology-page #power .card-top {
+  width:100%;
+  height:72px;
+  min-height:72px;
+  justify-content:center;
+  margin:0 0 22px;
+}
+.technology-page #power .card-body h3 {
+  color:#111111;
+  font-size:18px;
+  line-height:1.35;
+  font-weight:800;
+  margin:0 0 12px;
+}
+.technology-page #power .card-body p {
+  color:#3F3F3F;
+  font-size:14px;
+  line-height:1.7;
+  margin:0 auto;
+  max-width:330px;
+}
+html[data-theme='dark'] .technology-page #power .icon-card-grid {
+  background:#29405B;
+}
+html[data-theme='dark'] .technology-page #power .icon-card {
+  background:#071A2B;
+  border:1px solid #29405B;
+}
+html[data-theme='dark'] .technology-page #power .icon-card:hover,
+html[data-theme='dark'] .technology-page #power .icon-card:focus-within {
+  background:#0C1B38;
+}
+html[data-theme='dark'] .technology-page #power .card-body h3 { color:#FFFFFF; }
+html[data-theme='dark'] .technology-page #power .card-body p { color:#A3B6D1; }
+html[data-theme='dark'] .technology-page #power .section-head > p { color:#018AC1; }
+@media(max-width:900px) {
+  .technology-page #power .section-head { grid-template-columns:1fr; }
+  .technology-page #power .section-head > p { max-width:620px; text-align:left; }
+}
+@media(max-width:600px) {
+  .technology-page #power .section-head { margin-bottom:36px; }
+  .technology-page #power .icon-card { min-height:230px; padding:28px 22px; }
+  .technology-page #power .card-top { margin-bottom:16px; }
+}
+
 /* Match paragraph rhythm and CTA typography to the Defence page. */
 .technology-page .story-right p,
 .technology-page .section-head > p,
