@@ -5,7 +5,7 @@ export const site = {
   description: 'Advanced power electronics and electric propulsion systems for aerospace, defence, industrial, unmanned systems, mobility and energy applications.',
   links: {
     contact: '/contact',
-    companyStory: '/our-story',
+    companyStory: '/who-we-are',
     allStories: undefined as string | undefined,
     media: undefined as string | undefined,
     blogs: undefined as string | undefined,
