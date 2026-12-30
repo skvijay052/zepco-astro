@@ -83,19 +83,42 @@ const INDUSTRY_IMAGES: Record<string, string> = {
     const backdrops = Array.from(section.querySelectorAll<HTMLElement>('[data-backdrop]'));
     if (!cards.length || !backdrops.length) return;
 
+    const mobileOnly = window.matchMedia('(max-width: 767px)');
+    const hoverAvailable = window.matchMedia('(hover: hover) and (pointer: fine)');
+
     const setActiveBackdrop = (id: string | null) => {
       backdrops.forEach((backdrop) => {
         backdrop.classList.toggle('active', Boolean(id && backdrop.dataset.backdrop === id));
       });
+      cards.forEach((card) => {
+        card.setAttribute('aria-pressed', String(Boolean(id && card.dataset.industryCard === id)));
+      });
     };
 
     cards.forEach((card) => {
-      card.addEventListener('mouseenter', () => setActiveBackdrop(card.dataset.industryCard ?? null));
-      card.addEventListener('mouseleave', () => setActiveBackdrop(null));
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-pressed', 'false');
+
+      if (hoverAvailable.matches) {
+        card.addEventListener('mouseenter', () => setActiveBackdrop(card.dataset.industryCard ?? null));
+        card.addEventListener('mouseleave', () => setActiveBackdrop(null));
+      }
+
       card.addEventListener('focusin', () => setActiveBackdrop(card.dataset.industryCard ?? null));
       card.addEventListener('focusout', (event) => {
         const relatedTarget = event.relatedTarget as Node | null;
-        if (!card.contains(relatedTarget)) setActiveBackdrop(null);
+        if (!card.contains(relatedTarget) && !mobileOnly.matches) setActiveBackdrop(null);
+      });
+
+      card.addEventListener('click', () => {
+        if (mobileOnly.matches) setActiveBackdrop(card.dataset.industryCard ?? null);
+      });
+
+      card.addEventListener('keydown', (event) => {
+        if (!mobileOnly.matches || (event.key !== 'Enter' && event.key !== ' ')) return;
+        event.preventDefault();
+        setActiveBackdrop(card.dataset.industryCard ?? null);
       });
     });
   };
