@@ -305,6 +305,10 @@ html[data-theme='dark'] .d-assurance-grid>div:nth-child(2)>small{color:#9eacba}
 .defence-page .d-trust-badge>small{grid-column:1/-1;color:#8fa1b2;font-size:9px}
 .defence-page .d-scroll,.defence-page .d-hero-index{color:rgba(232,243,250,.55)}
 .defence-page .d-overview,.defence-page .d-products,.defence-page .d-capabilities,.defence-page .d-assurance{background:#070b14;color:#f2f7fb}
+/* Keep the shared homepage metrics component at its native spacing. */
+.defence-page .d-overview{padding-bottom:0}
+.defence-page #defence-metrics{margin:0}
+@media(max-width:760px){.defence-page .d-overview{padding-bottom:0}}
 .defence-page .d-heading-split h2,.defence-page .d-engineering-copy h2,.defence-page .d-assurance h2{color:#f2f7fb}
 .defence-page .d-heading-split h2 em,.defence-page .d-engineering-copy h2 em,.defence-page .d-assurance h2 em{color:var(--d-cyan)}
 .defence-page .d-eyebrow{color:#018ac1;letter-spacing:.3em}
