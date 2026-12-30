@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import FinalCTA from '../components/FinalCTA.astro';
 import TechnologyIcon from '../components/TechnologyIcon.astro';
 import DefenceHero from '../components/DefenceHero.astro';
+import TechnologyBannerVisual from '../components/TechnologyBannerVisual.astro';
 
 const heroImage = '/images/technology-hero.png';
 ---
@@ -24,7 +25,9 @@ const heroImage = '/images/technology-hero.png';
       ctaLabel="Explore Technology Domains"
       ctaHref="#power"
       ariaLabel="ZEPCO Technology"
-/>
+    >
+      <TechnologyBannerVisual slot="visual" />
+    </DefenceHero>
 
     <section class="tech-intro" id="story" data-reveal>
       <div class="container story-grid">
