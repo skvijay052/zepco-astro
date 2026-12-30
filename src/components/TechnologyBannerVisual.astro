@@ -1,0 +1,100 @@
+---
+/** Right-side animated systems-layer visualization for the Technology hero. */
+---
+<div class="technology-banner-visual" role="img" aria-label="Animated systems layers showing embedded systems, power electronics and electric propulsion beneath the system">
+  <svg viewBox="0 0 564 520" aria-hidden="true" focusable="false">
+    <path class="dim" d="M120 110V430"/>
+    <path class="pulse" pathLength="100" d="M120 430V110"/>
+    <path class="dim" d="M280 110V430"/>
+    <path class="pulse" pathLength="100" d="M280 430V110"/>
+    <g class="glow" style="animation-delay:0s">
+      <path class="side" d="M50 430L200 486L350 430v12L200 498L50 442Z"/>
+      <path class="top" d="M200 374L350 430L200 486L50 430Z"/>
+      <ellipse class="dim" cx="200" cy="430" rx="100" ry="37"/>
+      <ellipse class="line march" cx="200" cy="430" rx="68" ry="25"/>
+      <ellipse class="dim" cx="200" cy="430" rx="36" ry="13"/>
+      <ellipse class="dot" cx="200" cy="430" rx="14" ry="6"/>
+    </g>
+    <g class="glow" style="animation-delay:2s">
+      <path class="side" d="M50 320L200 376L350 320v12L200 388L50 332Z"/>
+      <path class="top" d="M200 264L350 320L200 376L50 320Z"/>
+      <path class="line march" d="M92 320q12-22 24 0t24 0t24 0"/>
+      <path class="line" d="M164 320h30l18 14"/>
+      <path class="side" d="M218 342l18 9 18-9v-18l-18 9-18-9z"/>
+      <path class="top" d="M236 315l18 9-18 9-18-9z"/>
+      <path class="side" d="M244 318l18 9 18-9v-18l-18 9-18-9z"/>
+      <path class="top" d="M262 291l18 9-18 9-18-9z"/>
+      <path class="side" d="M276 332l18 9 18-9v-18l-18 9-18-9z"/>
+      <path class="top" d="M294 305l18 9-18 9-18-9z"/>
+    </g>
+    <g class="glow" style="animation-delay:4s">
+      <path class="side" d="M50 210L200 266L350 210v12L200 278L50 222Z"/>
+      <path class="top" d="M200 154L350 210L200 266L50 210Z"/>
+      <path class="dim" d="M244 210H318M156 210H82M200 188V166M200 232V254M222 199L262 179M178 221L138 241"/>
+      <path class="pulse" pathLength="100" d="M244 210H318M156 210H82M200 188V166M200 232V254M222 199L262 179M178 221L138 241"/>
+      <path class="line" d="M200 188L244 210L200 232L156 210Z"/>
+      <ellipse class="dot" cx="200" cy="210" rx="12" ry="6"/>
+    </g>
+    <g class="lift">
+      <g class="glow" style="animation-delay:6s">
+        <path class="system" d="M200 44L350 100L200 156L50 100Z"/>
+        <path class="line" d="M200 72L256 100L200 128L144 100Z"/>
+      </g>
+    </g>
+    <path class="dim dotted" d="M350 430H392M350 320H392M350 210H392M350 100H392"/>
+    <rect class="pill highlight" style="animation-delay:0s" x="392" y="412" width="170" height="36" rx="18"/>
+    <text x="477" y="435">Electric propulsion</text>
+    <rect class="pill highlight" style="animation-delay:2s" x="392" y="302" width="170" height="36" rx="18"/>
+    <text x="477" y="325">Power electronics</text>
+    <rect class="pill highlight" style="animation-delay:4s" x="392" y="192" width="170" height="36" rx="18"/>
+    <text x="477" y="215">Embedded systems</text>
+    <rect class="pill highlight" style="animation-delay:6s" x="392" y="82" width="170" height="36" rx="18"/>
+    <text x="477" y="105">The system</text>
+  </svg>
+</div>
+
+<style>
+  .technology-banner-visual {
+    width:100%;
+    max-width:560px;
+    justify-self:center;
+    position:relative;
+    z-index:1;
+  }
+  .technology-banner-visual svg { display:block; width:100%; height:auto; overflow:visible; }
+  .technology-banner-visual text {
+    fill:#E6F0FF;
+    font:600 14px Inter,Arial,sans-serif;
+    text-anchor:middle;
+  }
+  .technology-banner-visual .top { fill:#0D1B30; stroke:#3E7FB3; stroke-width:1.5; }
+  .technology-banner-visual .side { fill:#081322; stroke:#2A527A; }
+  .technology-banner-visual .line { fill:none; stroke:#4CC3F5; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .technology-banner-visual .dim { fill:none; stroke:#2A527A; stroke-width:1.5; }
+  .technology-banner-visual .dot { fill:#4CC3F5; }
+  .technology-banner-visual .pill { fill:#0E1A2E; stroke:#2A4366; }
+  .technology-banner-visual .system { fill:rgba(76,195,245,.07); stroke:#8FE0FF; stroke-dasharray:7 7; }
+  .technology-banner-visual .pulse { fill:none; stroke:#8FE0FF; stroke-width:3.5; stroke-linecap:round; stroke-dasharray:6 94; animation:technology-flow 2.4s linear infinite; }
+  .technology-banner-visual .march { stroke-dasharray:14 10; animation:technology-march 1s linear infinite; }
+  .technology-banner-visual .lift { animation:technology-lift 6s ease-in-out infinite; }
+  .technology-banner-visual .glow { animation:technology-glow 8s infinite; }
+  .technology-banner-visual .highlight { animation:technology-highlight 8s infinite; }
+  .technology-banner-visual:hover * { animation-play-state:paused; }
+  @keyframes technology-flow { from { stroke-dashoffset:100; } to { stroke-dashoffset:0; } }
+  @keyframes technology-march { to { stroke-dashoffset:-24; } }
+  @keyframes technology-lift { 50% { translate:0 -16px; } }
+  @keyframes technology-glow { 0%,22% { filter:drop-shadow(0 0 12px rgba(76,195,245,.85)); } 26%,100% { filter:none; } }
+  @keyframes technology-highlight { 0%,22% { fill:#00719F; stroke:#8FE0FF; } 26%,100% { fill:#0E1A2E; stroke:#2A4366; } }
+  @media(max-width:760px) {
+    .technology-banner-visual { max-width:440px; }
+    .technology-banner-visual text { font-size:16px; }
+  }
+  @media(max-width:420px) {
+    .technology-banner-visual { max-width:100%; }
+    .technology-banner-visual text { font-size:14px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .technology-banner-visual * { animation:none!important; }
+    .technology-banner-visual .pulse { display:none; }
+  }
+</style>
