@@ -333,4 +333,127 @@ html[data-theme='dark'] .technology-page #services .card-body p { color:#A3B6D1;
   .technology-page #services .card-top { margin-bottom:16px; }
 }
 
+
+/* Match Electric Propulsion cards to the homepage "Built on Engineering. Proven Through Execution." section. */
+.technology-page #propulsion {
+  padding:85px 0 95px;
+  background:#FFFFFF;
+  color:#111111;
+}
+.technology-page #propulsion .section-label {
+  margin-bottom:0;
+}
+.technology-page #propulsion h2 {
+  font-size:3rem;
+  line-height:1.25;
+  letter-spacing:.02em;
+  margin:0;
+  font-weight:700;
+  color:#03091A;
+}
+.technology-page #propulsion .section-intro {
+  color:#3F3F3F;
+  font-size:.92rem;
+  line-height:1.75;
+  margin:8px 0 52px;
+  max-width:930px;
+}
+.technology-page #propulsion .propulsion-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  background:transparent;
+  border:1px solid #EEEEEE;
+}
+.technology-page #propulsion .prop-card {
+  min-height:315px;
+  padding:30px 20px 27px;
+  border-right:1px solid #EEEEEE;
+  border-bottom:0;
+  background:#F0F7FC;
+  display:flex;
+  flex-direction:column;
+  transition:background .25s ease, transform .25s ease;
+}
+.technology-page #propulsion .prop-card:last-child { border-right:0; }
+.technology-page #propulsion .prop-card:hover {
+  background:rgba(247,247,247,.68);
+  transform:translateY(-3px);
+}
+.technology-page #propulsion .prop-icon-row {
+  min-height:0;
+  margin-bottom:42px;
+  align-items:flex-start;
+}
+.technology-page #propulsion .prop-icon-row strong {
+  color:#018AC1;
+  font-size:clamp(2rem,4vw,3.2rem);
+  line-height:1;
+  font-weight:300;
+  letter-spacing:-.04em;
+}
+.technology-page #propulsion .prop-card h3 {
+  color:#111111;
+  font-size:18px;
+  line-height:1.35;
+  text-transform:none;
+  margin:0 0 11px;
+  font-weight:800;
+}
+.technology-page #propulsion .prop-card p {
+  color:#3F3F3F;
+  font-size:.92rem;
+  line-height:1.62;
+  margin:0;
+}
+html[data-theme='dark'] .technology-page #propulsion {
+  background:#03091A;
+  color:#FFFFFF;
+}
+html[data-theme='dark'] .technology-page #propulsion h2 { color:#FFFFFF; }
+html[data-theme='dark'] .technology-page #propulsion .section-intro,
+html[data-theme='dark'] .technology-page #propulsion .prop-card p { color:#AEB8C8; }
+html[data-theme='dark'] .technology-page #propulsion .propulsion-grid { border-color:#29405B; }
+html[data-theme='dark'] .technology-page #propulsion .prop-card {
+  background:rgba(255,255,255,0%);
+  border-color:#29405B;
+}
+html[data-theme='dark'] .technology-page #propulsion .prop-card:hover {
+  background:rgba(247,247,247,.05);
+}
+html[data-theme='dark'] .technology-page #propulsion .prop-card h3 { color:#FFFFFF; }
+html[data-theme='dark'] .technology-page #propulsion .prop-icon-row strong { color:#FFFFFF; }
+@media(max-width:1050px) {
+  .technology-page #propulsion .propulsion-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .technology-page #propulsion .prop-card:nth-child(3) { border-right:0; }
+  .technology-page #propulsion .prop-card:nth-child(-n+3) { border-bottom:1px solid #EEEEEE; }
+  .technology-page #propulsion .prop-card:nth-child(4) { border-right:1px solid #EEEEEE; }
+  html[data-theme='dark'] .technology-page #propulsion .prop-card:nth-child(-n+3) { border-bottom-color:#29405B; }
+}
+@media(max-width:900px) {
+  .technology-page #propulsion .propulsion-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .technology-page #propulsion .prop-card:nth-child(3) { border-right:1px solid #EEEEEE; }
+  .technology-page #propulsion .prop-card:nth-child(2n) { border-right:0; }
+  .technology-page #propulsion .prop-card:nth-child(3),
+  .technology-page #propulsion .prop-card:nth-child(4) { border-bottom:1px solid #EEEEEE; }
+  html[data-theme='dark'] .technology-page #propulsion .prop-card:nth-child(3),
+  html[data-theme='dark'] .technology-page #propulsion .prop-card:nth-child(4) { border-bottom-color:#29405B; }
+}
+@media(max-width:600px) {
+  .technology-page #propulsion { padding:58px 0 65px; }
+  .technology-page #propulsion h2 { font-size:clamp(38px,11vw,56px); line-height:1.08; }
+  .technology-page #propulsion .section-intro { font-size:12px; line-height:1.8; margin:24px 0 36px; }
+  .technology-page #propulsion .propulsion-grid { grid-template-columns:1fr; }
+  .technology-page #propulsion .prop-card,
+  .technology-page #propulsion .prop-card:nth-child(n) {
+    min-height:260px;
+    padding:28px 22px;
+    border-right:0;
+    border-bottom:1px solid #EEEEEE;
+  }
+  .technology-page #propulsion .prop-card:last-child { border-bottom:0; }
+  .technology-page #propulsion .prop-icon-row { margin-bottom:32px; }
+  .technology-page #propulsion .prop-card p { font-size:11px; line-height:1.7; }
+  html[data-theme='dark'] .technology-page #propulsion .prop-card:nth-child(n) { border-bottom-color:#29405B; }
+}
+
 </style>
