@@ -1318,114 +1318,33 @@ html[data-theme='dark'] .defence-page .d-disclaimer { color: #a8bdd2; }
   color: #000000;
 }
 
-/* Match Defence product-image sizing and image fit to the main Products catalogue. */
+/* Single source of truth: match the main Product Catalogue image frame. */
 .defence-page .d-product-image {
   position: relative;
-  height: auto;
-  aspect-ratio: 1.65;
-  padding: 0;
-  overflow: hidden;
-  background: #ffffff;
-}
-.defence-page .d-product-image > .product-art {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 1.65;
-  padding: 3%;
-  box-sizing: border-box;
-  overflow: hidden;
-  background: #ffffff;
-}
-.defence-page .d-product-image > .product-art img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 56%;
-  height: 56%;
-  max-width: 56%;
-  max-height: 56%;
-  padding: 0;
-  object-fit: contain;
-  object-position: center;
-  mix-blend-mode: multiply;
-  filter: none;
-  transform: translate(-50%, -50%);
-  transition: none;
-}
-.defence-page .d-product-grid article:hover .d-product-image img {
-  transform: none;
-}
-html[data-theme='dark'] .defence-page .d-product-image,
-html[data-theme='dark'] .defence-page .d-product-image > .product-art {
-  background: #ffffff;
-}
-
-
-/* Match the Defence product cards to the main Product Catalogue reference. */
-.defence-page .d-product-image {
   height: 210px;
   aspect-ratio: auto;
   padding: 18px;
   box-sizing: border-box;
+  overflow: hidden;
   background-color: #F4F8FC;
   background-image:
     linear-gradient(#E3EDF6 1px, transparent 1px),
     linear-gradient(90deg,#E3EDF6 1px, transparent 1px);
   background-size: 22px 22px;
 }
-.defence-page .d-product-image > .product-art {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  padding: 0;
-  box-sizing: border-box;
-  background: transparent;
-}
-.defence-page .d-product-image > .product-art img {
-  position: relative;
-  top: auto;
-  left: auto;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  padding: 0;
-  object-fit: contain;
-  object-position: center;
-  mix-blend-mode: multiply;
-  transform: none;
-  transition: transform .4s;
-}
-.defence-page .d-product-grid article:hover .d-product-image img {
-  transform: scale(1.08);
-}
-html[data-theme='dark'] .defence-page .d-product-image,
-html[data-theme='dark'] .defence-page .d-product-image > .product-art {
-  background-color: #F4F8FC;
-  background-image:
-    linear-gradient(#E3EDF6 1px, transparent 1px),
-    linear-gradient(90deg,#E3EDF6 1px, transparent 1px);
-}
-html[data-theme='dark'] .defence-page .d-product-image > .product-art img {
-  mix-blend-mode: multiply;
-}
-
-/* ProductVisual is a child Astro component, so target its markup globally from this page. */
-.defence-page .d-product-image > :global(.product-art) {
+.defence-page .d-product-image > :global(.product-art--defence) {
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
+  min-width: 0;
+  min-height: 0;
   padding: 0;
   box-sizing: border-box;
+  overflow: hidden;
   background: transparent;
 }
-.defence-page .d-product-image > :global(.product-art img) {
-  position: relative;
+.defence-page .d-product-image > :global(.product-art--defence img) {
   display: block;
   width: 100%;
   height: 100%;
@@ -1436,19 +1355,18 @@ html[data-theme='dark'] .defence-page .d-product-image > .product-art img {
   object-position: center;
   mix-blend-mode: multiply;
   transform: none;
-  transition: transform .4s;
+  transition: transform .4s ease;
 }
-.defence-page .d-product-grid article:hover .d-product-image :global(img) {
+.defence-page .d-product-grid article:hover .d-product-image :global(.product-art--defence img) {
   transform: scale(1.08);
 }
-html[data-theme='dark'] .defence-page .d-product-image,
-html[data-theme='dark'] .defence-page .d-product-image > :global(.product-art) {
+html[data-theme='dark'] .defence-page .d-product-image {
   background-color: #F4F8FC;
   background-image:
     linear-gradient(#E3EDF6 1px, transparent 1px),
     linear-gradient(90deg,#E3EDF6 1px, transparent 1px);
 }
-html[data-theme='dark'] .defence-page .d-product-image > :global(.product-art img) {
+html[data-theme='dark'] .defence-page .d-product-image > :global(.product-art--defence img) {
   mix-blend-mode: multiply;
 }
 
