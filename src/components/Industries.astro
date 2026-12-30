@@ -20,17 +20,21 @@ const INDUSTRY_IMAGES: Record<string, string> = {
 };
 ---
 <section id="industries" class="section-industries py-28 relative overflow-hidden" data-reveal>
+  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="industry-glow-blue absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full"></div>
+    <div class="industry-glow-gold absolute -bottom-40 -right-20 w-[700px] h-[700px] rounded-full"></div>
+    <div class="industry-haze absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[400px]"></div>
+    <div class="industry-horizon absolute bottom-0 left-0 right-0 h-px"></div>
+  </div>
+
   <div class="industry-backdrops absolute inset-0 pointer-events-none" aria-hidden="true">
     {INDUSTRIES.map((ind) => (
       <div class="industry-backdrop absolute inset-0" data-backdrop={ind.id}>
-        <img
-          class="industry-photo"
-          src={INDUSTRY_HOVER_IMAGES[ind.id]}
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="industry-image-top-gradient absolute inset-0"></div>
+        <div
+          class="industry-photo w-full h-full"
+          style={{ backgroundImage: `url('${INDUSTRY_HOVER_IMAGES[ind.id]}')` }}
+        ></div>
+        <div class="industry-vignette absolute inset-0"></div>
       </div>
     ))}
   </div>
@@ -50,14 +54,9 @@ const INDUSTRY_IMAGES: Record<string, string> = {
       </p>
     </div>
 
-    <div class="industry-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px">
       {INDUSTRIES.map((ind) => (
-        <div
-          id={ind.id}
-          class="industry-card p-8 transition-all duration-300 text-center"
-          data-industry-card={ind.id}
-          tabindex="0"
-        >
+        <div id={ind.id} class="industry-card p-8 transition-all duration-300 text-center" data-industry-card={ind.id}>
           <div class="industry-icon-wrap flex items-center justify-center mb-6 mx-auto" aria-hidden="true">
             <img
               src={INDUSTRY_IMAGES[ind.icon]}
@@ -74,125 +73,76 @@ const INDUSTRY_IMAGES: Record<string, string> = {
       ))}
     </div>
   </div>
-</section>
+
+<script>
+  const initIndustryHover = () => {
+    const section = document.querySelector('#industries');
+    if (!section) return;
+
+    const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-industry-card]'));
+    const backdrops = Array.from(section.querySelectorAll<HTMLElement>('[data-backdrop]'));
+    if (!cards.length || !backdrops.length) return;
+
+    const setActiveBackdrop = (id: string | null) => {
+      backdrops.forEach((backdrop) => {
+        backdrop.classList.toggle('active', Boolean(id && backdrop.dataset.backdrop === id));
+      });
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('mouseenter', () => setActiveBackdrop(card.dataset.industryCard ?? null));
+      card.addEventListener('mouseleave', () => setActiveBackdrop(null));
+      card.addEventListener('focusin', () => setActiveBackdrop(card.dataset.industryCard ?? null));
+      card.addEventListener('focusout', (event) => {
+        const relatedTarget = event.relatedTarget as Node | null;
+        if (!card.contains(relatedTarget)) setActiveBackdrop(null);
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initIndustryHover, { once: true });
+  } else {
+    initIndustryHover();
+  }
+</script>
 
 <style is:global>
-  /* Industries hover reveal: each card owns one independently animated image layer. */
-  html[data-theme='light'] #industries.section-industries {
-    isolation: isolate;
-    background: #F0F7FD !important;
-  }
-  html[data-theme='light'] #industries .industry-backdrops {
-    z-index: 0;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  html[data-theme='light'] #industries .industry-backdrop {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: opacity .6s ease;
-    will-change: opacity;
-  }
-  html[data-theme='light'] #industries .industry-photo {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transform: scale(1.07);
-    transition: transform .6s ease;
-    will-change: transform;
-  }
-  html[data-theme='light'] #industries .industry-image-top-gradient {
-    background: linear-gradient(
-      to bottom,
-      rgba(255,255,255,.96) 0%,
-      rgba(255,255,255,.68) 25%,
-      rgba(255,255,255,.22) 48%,
-      rgba(255,255,255,0) 68%
-    );
-  }
-  html[data-theme='light'] #industries > .max-w-7xl {
-    position: relative;
-    z-index: 2;
-  }
-  html[data-theme='light'] #industries .industry-grid {
-    position: relative;
-    z-index: 2;
-    background: transparent !important;
-    gap: 1.25rem;
-  }
+  /* Explicit theme-aware Industry card fills and borders. */
+  html[data-theme='light'] #industries.section-industries { background:#F0F7FC !important; }
+  html[data-theme='dark'] #industries.section-industries { background:#071A2B !important; }
   html[data-theme='light'] #industries .industry-card {
-    position: relative;
-    border: 1px solid #EEEEEE !important;
-    border-top: 3px solid transparent !important;
-    background: #FFFFFF !important;
-    box-shadow: 0 0 0 rgba(0,0,0,0);
-    transform: translateY(0);
-    transition:
-      background-color .35s ease,
-      border-color .35s ease,
-      box-shadow .35s ease,
-      transform .35s ease,
-      backdrop-filter .35s ease;
-    outline-offset: 4px;
+    background:#FFFFFF !important;
+    border:1px solid #EEEEEE !important;
   }
-  html[data-theme='light'] #industries .industry-icon {
-    transform: scale(1);
-    transition: transform .35s ease;
+  html[data-theme='light'] #industries .industry-card:hover,
+  html[data-theme='light'] #industries .industry-card:focus-within {
+    background:#F8FBFD !important;
   }
-
-  /* The six :has() states reveal the matching full-section image without JS. */
-  html[data-theme='light'] #industries:has(#industry-aerospace:is(:hover, :focus)) [data-backdrop="industry-aerospace"],
-  html[data-theme='light'] #industries:has(#industry-defence:is(:hover, :focus)) [data-backdrop="industry-defence"],
-  html[data-theme='light'] #industries:has(#industry-industrial:is(:hover, :focus)) [data-backdrop="industry-industrial"],
-  html[data-theme='light'] #industries:has(#industry-unmanned:is(:hover, :focus)) [data-backdrop="industry-unmanned"],
-  html[data-theme='light'] #industries:has(#industry-mobility:is(:hover, :focus)) [data-backdrop="industry-mobility"],
-  html[data-theme='light'] #industries:has(#industry-energy:is(:hover, :focus)) [data-backdrop="industry-energy"] {
-    opacity: 1;
+  html[data-theme='dark'] #industries .industry-card {
+    background:#071A2B !important;
+    border:1px solid #29405B !important;
   }
-  html[data-theme='light'] #industries:has(.industry-card:is(:hover, :focus)) .industry-photo {
-    transform: scale(1);
+  html[data-theme='dark'] #industries .industry-card:hover,
+  html[data-theme='dark'] #industries .industry-card:focus-within {
+    background:#0C1B38 !important;
   }
-
-  /* Non-active cards become frosted glass while one card is active. */
-  html[data-theme='light'] #industries:has(.industry-card:is(:hover, :focus)) .industry-card:not(:is(:hover, :focus)) {
-    background: rgba(255,255,255,.62) !important;
-    border-color: rgba(255,255,255,.78) !important;
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+  html[data-theme='light'] #industries .industry-card h3 {
+    color:#111 !important;
+    font-size:18px !important;
+    font-weight:800 !important;
+    line-height:1.35 !important;
   }
-  html[data-theme='light'] #industries .industry-card:is(:hover, :focus) {
-    background: #E3F3FD !important;
-    border: 1px solid rgba(0,124,176,.22) !important;
-    border-top: 3px solid #007CB0 !important;
-    box-shadow: 0 14px 34px rgba(0,54,82,.16) !important;
-    transform: translateY(-8px);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
+  html[data-theme='dark'] #industries .industry-card h3 {
+    color:#fff !important;
+    font-size:18px !important;
+    font-weight:800 !important;
+    line-height:1.35 !important;
   }
-  html[data-theme='light'] #industries .industry-card:is(:hover, :focus) .industry-icon {
-    transform: scale(1.12);
-  }
-  html[data-theme='light'] #industries .industry-card h3 { color: #111111 !important; }
-  html[data-theme='light'] #industries .industry-card p { color: #3F3F3F !important; }
-
-  @media (max-width: 767px) {
-    html[data-theme='light'] #industries .industry-grid { grid-template-columns: minmax(0, 1fr) !important; }
-  }
-  @media (min-width: 768px) and (max-width: 1023px) {
-    html[data-theme='light'] #industries .industry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html[data-theme='light'] #industries .industry-backdrop,
-    html[data-theme='light'] #industries .industry-photo,
-    html[data-theme='light'] #industries .industry-card,
-    html[data-theme='light'] #industries .industry-icon {
-      transition: none !important;
-      transform: none !important;
-    }
+  html[data-theme='light'] #industries .industry-card p,
+  html[data-theme='dark'] #industries .industry-card p {
+    font-size:.92rem !important;
   }
 </style>
+
+</section>
