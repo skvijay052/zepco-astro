@@ -1368,4 +1368,11 @@ html[data-theme='dark'] .defence-page .d-product-grid article .d-product-image >
 html[data-theme='dark'] .defence-page .d-product-grid article .d-product-image > :global(.product-art--defence) > :global(img) {
   mix-blend-mode: multiply;
 }
+
+/* Defence overview title — 20px left inset on laptop and larger screens only. */
+@media (min-width: 1024px) {
+  .defence-page .d-overview .d-heading-split h2 {
+    padding-left: 20px;
+  }
+}
 </style>
