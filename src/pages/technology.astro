@@ -46,7 +46,6 @@ const heroImage = '/images/technology-hero.png';
         <div class="section-head">
           <div class="section-label">Core Technology</div>
           <h2>Advanced Power Electronics</h2>
-          <p>Power electronics sits at the heart of every modern electric system. From efficient energy conversion to intelligent power management, our technologies enable reliable, high-performance operation across diverse applications.</p>
         </div>
         <div class="icon-card-grid">
           <article class="icon-card"><div class="card-top"><TechnologyIcon name="acdc" /></div><div class="card-body"><h3>AC-DC Power Supplies</h3><p>Efficient, dependable conversion architectures for demanding systems.</p></div></article>
@@ -118,7 +117,7 @@ html[data-theme='dark'] .technology-page{background:#03091a;color:#EAF2FF}html[d
 /* Match Advanced Power Electronics cards to the homepage Engineering that Powers Progress section. */
 .technology-page #power .section-head {
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(280px,480px);
+  grid-template-columns:minmax(0,1fr);
   align-items:end;
   column-gap:32px;
   row-gap:16px;
@@ -131,16 +130,6 @@ html[data-theme='dark'] .technology-page{background:#03091a;color:#EAF2FF}html[d
 .technology-page #power .section-head h2 {
   font-size:clamp(38px,5vw,56px);
   line-height:1.08;
-}
-.technology-page #power .section-head > p {
-  max-width:480px;
-  margin:0 0 5px;
-  color:#018AC1;
-  font-size:14px;
-  line-height:1.8;
-  font-weight:500;
-  letter-spacing:0;
-  text-align:right;
 }
 .technology-page #power .icon-card-grid {
   gap:1px;
@@ -198,10 +187,8 @@ html[data-theme='dark'] .technology-page #power .icon-card:focus-within {
 }
 html[data-theme='dark'] .technology-page #power .card-body h3 { color:#FFFFFF; }
 html[data-theme='dark'] .technology-page #power .card-body p { color:#A3B6D1; }
-html[data-theme='dark'] .technology-page #power .section-head > p { color:#018AC1; }
 @media(max-width:900px) {
   .technology-page #power .section-head { grid-template-columns:1fr; }
-  .technology-page #power .section-head > p { max-width:620px; text-align:left; }
 }
 @media(max-width:600px) {
   .technology-page #power .section-head { margin-bottom:36px; }
