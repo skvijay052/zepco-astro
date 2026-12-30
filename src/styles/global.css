@@ -339,3 +339,11 @@ html[data-theme='light'] #industries .industry-card:is(:hover, :focus-within) p 
 ) {
   letter-spacing: 0px !important;
 }
+
+/* Our Story: hard reset letter spacing for every element and generated label. */
+.our-story-page,
+.our-story-page *,
+.our-story-page *::before,
+.our-story-page *::after {
+  letter-spacing: 0 !important;
+}
