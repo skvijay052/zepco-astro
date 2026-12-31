@@ -5,14 +5,14 @@ import { products } from '../../data/products';
 const categories = [...new Set(products.map(p => p.category))].sort();
 ---
 <ProductLayout title="Products" description="Explore Zepco power supplies, rectifiers, converters, motors and controllers by model and specification.">
-  <div class="catalog-banner">
+  <div class="catalog-banner" data-reveal>
     <div class="wrap">
       <p>Power electronics & electric propulsion</p>
       <h1>Our <em>products.</em></h1>
     </div>
   </div>
   <div class="wrap inventory">
-    <div class="filters">
+    <div class="filters" data-reveal>
       <label>Search products<input type="search" id="query" placeholder="Product, model or rating" /></label>
       <label>Category<select id="category">
         <option value="">All categories</option>
@@ -23,7 +23,7 @@ const categories = [...new Set(products.map(p => p.category))].sort();
     <p role="status" id="count">{products.length} products</p>
     <div class="products-grid">
       {products.map((p,i) => (
-        <a class="product-card" href={'/products/'+p.slug+'/'} data-category={p.category}
+        <a class="product-card" data-reveal href={'/products/'+p.slug+'/'} data-category={p.category}
            data-search={[p.title,p.model,p.category,...p.specs.flat()].join(' ')}>
           <ProductVisual product={p} eager={i<3}/>
           <div class="card-copy">

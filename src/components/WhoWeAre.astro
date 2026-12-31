@@ -24,7 +24,7 @@ const {
   ariaLabel = 'Zepco in numbers',
 } = Astro.props;
 ---
-<section id={sectionId} class="section-about zepco-metrics" aria-label={ariaLabel}>
+<section id={sectionId} class="section-about zepco-metrics" aria-label={ariaLabel} data-reveal>
   <dl class="metrics-grid">
     {metrics.map(({ value, label, description }) => (
       <div class="metric">
