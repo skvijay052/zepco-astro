@@ -1378,7 +1378,12 @@ html[data-theme='dark'] .defence-page .d-product-grid article .d-product-image >
     padding-left: 20px;
   }
 }
-</style>
 
-/* Keep the product action legible in the Defence dark theme. */
-html[data-theme='dark'] .defence-page .d-product-copy>b{color:#fff}
+/* Final theme-specific override for the Defence product action label. */
+:global(html[data-theme='light']) .defence-page .d-product-grid article > a .d-product-copy > b.d-product-link {
+  color: #000000;
+}
+:global(html[data-theme='dark']) .defence-page .d-product-grid article > a .d-product-copy > b.d-product-link {
+  color: #ffffff;
+}
+</style>
