@@ -20,7 +20,7 @@ import FinalCTA from '../components/FinalCTA.astro';
         <div class="intro-grid">
           <div class="intro-copy">
             <p class="contact-kicker"><span></span> Reach Us</p>
-            <h1 id="contact-title">Engineering <em>from Bengaluru.</em></h1>
+            <h1 id="contact-title">Engineering<br /><em>from<br />Bengaluru.</em></h1>
             <p class="intro-lead">Our engineering and product development work is based in Bengaluru, Karnataka.</p>
             <div class="intro-actions">
               <a class="contact-button" href="#talk">Talk to an Engineer <span aria-hidden="true">→</span></a>
@@ -28,7 +28,10 @@ import FinalCTA from '../components/FinalCTA.astro';
           </div>
 
           <div class="intro-visual">
-            <img src="/images/ZEPCO_BUILDING.png" alt="ZEPCO Technologies building in Bengaluru" fetchpriority="high" />
+            <div class="intro-photo">
+              <img src="/images/ZEPCO_BUILDING.png" alt="ZEPCO Technologies building in Bengaluru" fetchpriority="high" />
+            </div>
+            <span class="intro-map-pin" aria-hidden="true"></span>
             <div class="address-float">
               <span>Our Location</span>
               <strong>Zepco Technologies Private Limited</strong>
@@ -36,7 +39,6 @@ import FinalCTA from '../components/FinalCTA.astro';
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
@@ -187,27 +189,37 @@ import FinalCTA from '../components/FinalCTA.astro';
     --contact-cyan: #018ac1;
   }
   .contact-shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
-  .contact-intro { padding: 96px 0 72px; background: var(--contact-bg); }
-  :global(html[data-theme='dark']) .contact-intro { background: linear-gradient(180deg, #0b2441 0%, #06172d 78%, #030d20 100%); }
-  .intro-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 56px; align-items: center; }
-  .contact-kicker { color: var(--contact-accent); letter-spacing: normal; text-transform: capitalize; align-items: center; gap: 12px; margin: 0 0 18px; font-size: .92rem; font-weight: 400; display: flex; }
-  .contact-kicker > span { width: 30px; height: 2px; background: var(--contact-cyan); }
-  .intro-copy h1, .conversation-aside h2 { margin: 0 0 20px; color: var(--contact-ink); font-family: 'Inter', sans-serif; font-weight: 700; }
-  .intro-copy h1 { font-size: clamp(3rem, 7.5vw, 5.3125rem); letter-spacing: .02em; line-height: .95; }
+  .contact-intro { position: relative; isolation: isolate; overflow: hidden; padding: 72px 0 80px; background: #070E18; color: #EEF4FF; }
+  .contact-intro::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(120,160,200,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(120,160,200,.09) 1px, transparent 1px); background-size: 44px 44px; }
+  .contact-intro .contact-shell { position: relative; z-index: 1; }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+  .contact-intro .contact-kicker { color: #4CC3F5; letter-spacing: normal; text-transform: none; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 14px; font-weight: 600; display: flex; }
+  .contact-intro .contact-kicker > span { width: 28px; height: 2px; background: currentColor; }
+  .intro-copy h1, .conversation-aside h2 { margin: 0 0 24px; color: var(--contact-ink); font-family: 'Inter', sans-serif; font-weight: 700; }
+  .contact-intro .intro-copy h1 { color: #EEF4FF; font-size: clamp(3.1rem, 5.4vw, 4.25rem); letter-spacing: -.035em; line-height: 1.08; }
   .conversation-aside h2 { font-size: var(--text-5xl); letter-spacing: 0; line-height: 1.08; }
-  .intro-copy h1 em, .conversation-aside h2 em { color: var(--contact-cyan); font-style: normal; }
-  .intro-lead { max-width: 490px; margin: 0; color: #3f3f3f; font-size: 18px; line-height: 1.7; }
+  .contact-intro .intro-copy h1 em { color: #0A93CF; font-style: normal; }
+  .intro-copy h1 em, .conversation-aside h2 em { font-style: normal; }
+  .contact-intro .intro-lead { max-width: 430px; margin: 0; color: #93A3BC; font-size: 17px; line-height: 1.7; }
   .intro-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .contact-intro .contact-button { border-color: #00719F; border-radius: 0; background: #00719F; color: #fff; }
+  .contact-intro .contact-button:hover { background: #0088bb; color: #fff; }
   .contact-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 24px; border: 1px solid var(--contact-accent); border-radius: 10px; background: var(--contact-accent); color: #fff; font: 600 15px/1 Inter, sans-serif; text-decoration: none; transition: translate .2s ease, box-shadow .2s ease, background .2s ease; cursor: pointer; }
   .contact-button:hover { translate: 0 -3px; box-shadow: 0 12px 32px rgba(1, 138, 193, , .2); color: #fff; }
   .contact-button--outline { border-color: var(--contact-line); background: transparent; color: var(--contact-ink); }
   .contact-button--outline:hover { border-color: var(--contact-cyan); background: rgba(1, 138, 193, , .07); color: var(--contact-ink); }
-  .intro-visual { position: relative; min-height: 360px; }
-  .intro-visual > img { display: block; width: 100%; height: 390px; border-radius: 22px; object-fit: cover; object-position: center; box-shadow: 0 24px 55px rgba(8, 32, 74, .13); }
-  .address-float { position: absolute; left: -24px; bottom: -25px; width: min(360px, 82%); padding: 20px 22px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: #08204a; color: #fff; box-shadow: 0 18px 42px rgba(8,32,74,.25); }
-  .address-float > span, .location-caption > div > span { display: block; margin-bottom: 8px; color: #018ac1; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+  .intro-visual { position: relative; min-width: 0; padding: 0 0 24px 18px; }
+  .intro-photo { position: relative; aspect-ratio: 453 / 296; overflow: hidden; border: 1px solid rgba(76,195,245,.22); border-radius: 18px; background: #0D1B30; box-shadow: 0 28px 64px rgba(0,0,0,.42); }
+  .intro-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(7,14,24,.04), rgba(7,14,24,.22)); }
+  .intro-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .intro-map-pin { position: absolute; left: 47%; top: 39%; z-index: 2; width: 16px; height: 16px; border: 3px solid #fff; border-radius: 50%; background: #007CB0; box-shadow: 0 0 0 8px rgba(0,124,176,.22); }
+  .intro-map-pin::before, .intro-map-pin::after { content: ""; position: absolute; inset: -18px; border: 2px solid #fff; border-radius: 50%; animation: contact-intro-ripple 2.4s ease-out infinite; }
+  .intro-map-pin::after { animation-delay: 1.2s; }
+  .address-float { position: absolute; left: 0; bottom: 0; z-index: 3; width: min(350px, 78%); padding: 18px 20px; border: 1px solid #2A4A7C; border-radius: 14px; background: #0A1F47; color: #fff; box-shadow: 0 18px 42px rgba(0,0,0,.38); }
+  .address-float > span { display: block; margin-bottom: 7px; color: #4CC3F5; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
   .address-float strong { display: block; margin-bottom: 7px; font-size: 14px; }
-  .address-float p { margin: 0; color: #d1dfef; font-size: 11px; line-height: 1.6; }
+  .address-float p { margin: 0; color: #C9D8EE; font-size: 11px; line-height: 1.6; }
+  @keyframes contact-intro-ripple { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
   .contact-cards { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin-top: 78px; }
   .contact-card { position: relative; display: flex; min-width: 0; min-height: 172px; flex-direction: column; align-items: flex-start; padding: 22px; border: 1px solid var(--contact-line); border-radius: 16px; background: var(--contact-card); box-shadow: 0 12px 30px rgba(8,32,74,.055); color: var(--contact-ink); text-decoration: none; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
   .contact-card:hover { transform: translateY(-5px); border-color: var(--contact-cyan); box-shadow: 0 18px 38px rgba(8,32,74,.1); color: var(--contact-ink); }
@@ -308,13 +320,13 @@ import FinalCTA from '../components/FinalCTA.astro';
   }
   @media (max-width: 650px) {
     .contact-shell { width: calc(100% - 36px); }
-    .contact-intro { padding: 72px 0 56px; }
-    .intro-grid { grid-template-columns: 1fr; gap: 28px; }
-    .intro-copy h1 { font-size: clamp(2.8rem, 7.5vw, 5.3125rem); }
-    .intro-lead { font-size: 18px; }
-    .intro-visual { min-height: 260px; margin-bottom: 18px; }
-    .intro-visual > img { height: 280px; border-radius: 16px; }
-    .address-float { left: 12px; bottom: -18px; width: calc(100% - 24px); padding: 15px 16px; }
+    .contact-intro { padding: 64px 0 70px; }
+    .intro-grid { grid-template-columns: 1fr; gap: 34px; }
+    .contact-intro .intro-copy h1 { font-size: clamp(2.8rem, 10vw, 4rem); }
+    .contact-intro .intro-lead { font-size: 16px; }
+    .intro-visual { padding: 0 0 22px 8px; }
+    .intro-photo { border-radius: 14px; }
+    .address-float { left: 0; bottom: 0; width: min(350px, 88%); padding: 15px 16px; }
     .contact-cards { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 48px; }
     .contact-card { min-height: 150px; padding: 14px 12px; border-radius: 12px; }
     .contact-icon { width: 38px; height: 38px; margin-bottom: 10px; }
