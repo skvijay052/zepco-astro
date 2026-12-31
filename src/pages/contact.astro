@@ -187,30 +187,8 @@ import FinalCTA from '../components/FinalCTA.astro';
     --contact-cyan: #018ac1;
   }
   .contact-shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
-  /* Contact hero: isolated adaptation of the Defence hero background treatment. */
-  .contact-intro {
-    position: relative;
-    isolation: isolate;
-    padding: 96px 0 72px;
-    overflow: hidden;
-    background: #060E1A;
-    color: #EAF2FF;
-  }
-  .contact-intro::before {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background:
-      linear-gradient(rgba(160,190,230,.18) 1px,transparent 1px) 0 0/56px 56px,
-      linear-gradient(90deg,rgba(160,190,230,.18) 1px,transparent 1px) 0 0/56px 56px;
-    -webkit-mask-image: radial-gradient(circle at 70% 40%,#000,transparent 70%);
-    mask-image: radial-gradient(circle at 70% 40%,#000,transparent 70%);
-    content: "";
-    pointer-events: none;
-  }
-  .contact-intro > .contact-shell { position: relative; z-index: 1; }
-  .contact-intro .intro-copy h1 { color: #EAF2FF; }
-  .contact-intro .intro-lead { color: #A3B6D1; }
+  .contact-intro { padding: 96px 0 72px; background: var(--contact-bg); }
+  :global(html[data-theme='dark']) .contact-intro { background: linear-gradient(180deg, #0b2441 0%, #06172d 78%, #030d20 100%); }
   .intro-grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 56px; align-items: center; }
   .contact-kicker { color: var(--contact-accent); letter-spacing: normal; text-transform: capitalize; align-items: center; gap: 12px; margin: 0 0 18px; font-size: .92rem; font-weight: 400; display: flex; }
   .contact-kicker > span { width: 30px; height: 2px; background: var(--contact-cyan); }
