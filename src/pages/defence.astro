@@ -68,7 +68,7 @@ const applications = [
 
     <DefenceMissionStack />
 
-    <section class="d-applications">
+    <section class="d-applications" data-reveal>
       <div class="d-wrap">
         <div class="d-heading-split d-light-heading" data-reveal><div><h2>Engineering across<br /><em>critical sectors.</em></h2></div><p>Power and propulsion technologies shaped around the needs of aerospace, defence, unmanned, industrial, mobility and energy applications.</p></div>
         <div class="d-app-grid">{applications.map((app,index)=><article class="d-app-card" data-reveal><img src={app.img} alt="" loading="lazy" decoding="async" /><div class="d-app-shade"></div><span class="d-app-index">0{index+1}</span><div class="d-app-copy"><small>{app.label}</small><h3>{app.title}</h3><p>{app.desc}</p><a href="#capabilities">Explore <b>↗</b></a></div></article>)}</div>
